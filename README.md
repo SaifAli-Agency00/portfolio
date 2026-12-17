@@ -1,0 +1,61 @@
+# Saif Ali — Portfolio
+
+Personal portfolio of **Saif Ali**, Web Developer & Technical SEO Specialist (Karachi, Pakistan).
+
+It shows selected client work as anonymized case studies, the services I offer, my experience and the tools I use. Every client project is anonymized: no client names, logos or screenshots of client sites.
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) + React + TypeScript
+- Plain CSS in one file (`app/globals.css`), no UI framework
+- Self-hosted variable font (Schibsted Grotesk via Fontsource)
+- Fully static export (`output: "export"`), so it can be hosted anywhere
+
+## Performance first
+
+Performance is my specialty, so the site is built to stay fast:
+
+- Static HTML for every page, including all case studies (`generateStaticParams`)
+- No animation library: motion is CSS plus a few small client components
+  (`IntersectionObserver` reveals, a rAF-throttled scroll bar)
+- One font file, self-hosted, no third-party requests
+- All illustrations are inline SVG, so there are no image downloads
+- Every animation respects `prefers-reduced-motion`
+
+## Project structure
+
+```
+app/
+  layout.tsx            Root layout, metadata, font
+  page.tsx              Home page (hero, work, services, about, experience, skills)
+  work/[slug]/page.tsx  Case study pages
+  globals.css           All styles and design tokens
+components/             Header, Footer, hero console, work index, case visuals, reveal
+content/site.ts         ALL site copy lives here
+```
+
+## Editing content
+
+All text, links, case studies, skills and experience live in **`content/site.ts`**.
+Change it there and the pages update. Links still marked `TODO` (Calendly, GitHub, LinkedIn)
+should be filled in before going live.
+
+To add a case study, add an object to `caseStudies`. Its `slug` becomes the URL
+(`/work/<slug>`) and `kind` picks the illustration.
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in ./out
+npm run typecheck
+```
+
+## Deploy
+
+Import the repository in [Vercel](https://vercel.com/new). Next.js is detected automatically and no settings or environment variables are needed. Because the build is a static export, `out/` can also be served from any static host.
+
+## Confidentiality
+
+Client names and identities are kept confidential. Results shown are only the metrics recorded during the work.
