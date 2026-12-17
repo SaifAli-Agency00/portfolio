@@ -3,8 +3,6 @@ import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
 import { site } from "@/content/site";
 import Header from "@/components/Header";
-import Reveal from "@/components/Reveal";
-import ScrollBar from "@/components/ScrollBar";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -22,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#13233B",
+  themeColor: "#060B16",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -32,15 +30,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
         />
+        <script src="/fx.js" defer />
       </head>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <ScrollBar />
+        <div className="scrollbar" aria-hidden="true" />
+        <div className="spotlight" aria-hidden="true" />
         <Header />
         <main id="main">{children}</main>
-        <Reveal />
       </body>
     </html>
   );

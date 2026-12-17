@@ -16,8 +16,9 @@ It shows selected client work as anonymized case studies, the services I offer, 
 Performance is my specialty, so the site is built to stay fast:
 
 - Static HTML for every page, including all case studies (`generateStaticParams`)
-- No animation library: motion is CSS plus a few small client components
-  (`IntersectionObserver` reveals, a rAF-throttled scroll bar)
+- No animation library and no React client components: motion is CSS plus one small
+  script, `public/fx.js` (scroll reveals, XP scroll bar, card glow and tilt, and the
+  hero's bug-hunt mini game)
 - One font file, self-hosted, no third-party requests
 - All illustrations are inline SVG, so there are no image downloads
 - Every animation respects `prefers-reduced-motion`
@@ -30,7 +31,8 @@ app/
   page.tsx              Home page (hero, work, services, about, experience, skills)
   work/[slug]/page.tsx  Case study pages
   globals.css           All styles and design tokens
-components/             Header, Footer, hero console, work index, case visuals, reveal
+components/             Header, Footer, hero console, work index, case visuals
+public/fx.js            All interactive motion and the hero mini game
 content/site.ts         ALL site copy lives here
 ```
 

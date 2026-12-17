@@ -33,7 +33,10 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
               <Link href="/#work" className="back">
                 All work
               </Link>
-              <p className="case-cat">{c.category}</p>
+              <p className="case-cat">
+                <b>Mission {String(index + 1).padStart(2, "0")}</b>
+                {c.category}
+              </p>
               <h1 className="case-title">{c.title}</h1>
               <p className="case-lede">{c.overview}</p>
               <dl className="facts">
@@ -55,7 +58,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                 </div>
               </dl>
             </div>
-            <div className="case-visual is-in">
+            <div className="case-visual glow" data-tilt>
               <CaseVisual kind={c.kind} />
             </div>
           </div>
@@ -82,6 +85,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
 
           {c.results && (
             <section className="case-block case-wide" data-reveal>
+              <p className="kicker">Score</p>
               <h2>Verified results</h2>
               <div className="results">
                 {c.results.map((r) => {
@@ -131,7 +135,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
             </section>
           )}
 
-          <section className="case-block case-wide case-outcome" data-reveal>
+          <section className="case-block case-wide case-outcome glow" data-reveal>
             <h2>Outcome</h2>
             <p>{c.outcome}</p>
             <h3>My role</h3>
