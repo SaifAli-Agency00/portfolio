@@ -358,6 +358,62 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+// My own products, kept apart from client work.
+export type Project = {
+  name: string;
+  status: "Live" | "Built" | "In development";
+  tagline: string;
+  points: string[];
+  stack: string[];
+  art: string;
+  link?: { href: string; label: string; external?: boolean };
+};
+
+export const projects: Project[] = [
+  {
+    name: "PerfPilot",
+    status: "Live",
+    tagline:
+      "A free speed testing tool that finds out why a website is slow, then explains it to the person who owns it.",
+    points: [
+      "Runs a Lighthouse audit on any page, for phone or desktop",
+      "Ranks fixes by what visitors actually feel",
+      "Shows where each fix lives on WordPress, Shopify, Kajabi, Webflow and more",
+      "Client-ready reports, plus a command-line version for many sites",
+    ],
+    stack: ["Lighthouse", "Vercel", "CLI"],
+    art: "/art/project-perfpilot.svg",
+    link: { href: "https://perfpilot-eight.vercel.app/", label: "Open PerfPilot", external: true },
+  },
+  {
+    name: "Smart Media Optimizer",
+    status: "Built",
+    tagline: "A WordPress plugin that makes image compression, WebP conversion and media cleanup simple.",
+    points: [
+      "Automatic WebP conversion and bulk optimization",
+      "Smart compression and size reduction",
+      "Finds unused images and cleans up the media library",
+    ],
+    stack: ["PHP", "WordPress APIs"],
+    art: "/art/case-plugin.svg",
+    link: { href: "/work/smart-media-optimizer-plugin", label: "See the plugin" },
+  },
+  {
+    name: "Nexa AI",
+    status: "In development",
+    tagline:
+      "An AI chatbot plugin for WordPress that answers visitors from the business's own information and captures leads.",
+    points: [
+      "Business information manager and a knowledge base with WooCommerce sync",
+      "Lead capture forms built into the chat",
+      "Appearance builder to match any site",
+      "Several AI providers, with replies that stream in as they are written",
+    ],
+    stack: ["PHP", "WordPress", "JavaScript", "AI APIs"],
+    art: "/art/project-nexa.svg",
+  },
+];
+
 export const skills = [
   { group: "Platforms", items: ["WordPress", "Elementor", "Elementor Pro", "Divi", "Brizy", "Oxygen Builder", "Shopify", "Kajabi", "Squarespace", "Webflow"] },
   { group: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "Responsive design", "UI/UX implementation"] },

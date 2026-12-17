@@ -6,12 +6,14 @@ import {
   experience,
   hero,
   platforms,
+  projects,
   services,
   site,
   skills,
 } from "@/content/site";
 import HeroConsole from "@/components/HeroConsole";
 import WorkIndex from "@/components/WorkIndex";
+import Projects from "@/components/Projects";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -84,11 +86,24 @@ export default function Home() {
               <h2 id="work-title">Selected work</h2>
             </div>
             <p>
-              Client projects across healthcare, energy, real estate and e-commerce, plus my own plugin.
-              Every client is anonymized.
+              Client projects across healthcare, energy, real estate and e-commerce. Every client is
+              anonymized.
             </p>
           </div>
-          <WorkIndex items={caseStudies} />
+          <WorkIndex items={caseStudies.filter((c) => c.kind !== "plugin")} />
+        </div>
+      </section>
+
+      <section className="section section-soft" id="projects" aria-labelledby="projects-title">
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <div>
+              <p className="kicker">02 / Side quests</p>
+              <h2 id="projects-title">Things I build for myself</h2>
+            </div>
+            <p>My own tools and plugins, built outside client work.</p>
+          </div>
+          <Projects items={projects} />
         </div>
       </section>
 
@@ -96,7 +111,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head" data-reveal>
             <div>
-              <p className="kicker">02 / Abilities</p>
+              <p className="kicker">03 / Abilities</p>
               <h2 id="services-title">What I can do for you</h2>
             </div>
             <p>From a new site to the tracking and speed work behind an existing one.</p>
@@ -121,13 +136,24 @@ export default function Home() {
       <section className="section" id="about" aria-labelledby="about-title">
         <div className="wrap about">
           <div className="about-text" data-reveal>
-            <p className="kicker">03 / Player profile</p>
+            <p className="kicker">04 / Player profile</p>
             <h2 id="about-title">About me</h2>
             {about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
-          <div className="about-list glow" data-reveal>
+          <div className="about-side" data-reveal>
+            <img
+              className="player-art"
+              src="/art/player.svg"
+              alt="Pixel-art avatar of Saif at his laptop"
+              width={320}
+              height={380}
+              loading="lazy"
+              decoding="async"
+              data-tilt
+            />
+          <div className="about-list glow">
             <p className="kicker">Daily quests</p>
             <h3>What I do day to day</h3>
             <ul className="checks">
@@ -136,6 +162,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
+          </div>
         </div>
       </section>
 
@@ -143,7 +170,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head" data-reveal>
             <div>
-              <p className="kicker">04 / Journey</p>
+              <p className="kicker">05 / Journey</p>
               <h2 id="exp-title">Experience</h2>
             </div>
           </div>
@@ -182,7 +209,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head" data-reveal>
             <div>
-              <p className="kicker">05 / Inventory</p>
+              <p className="kicker">06 / Inventory</p>
               <h2 id="skills-title">Tools and skills</h2>
             </div>
           </div>

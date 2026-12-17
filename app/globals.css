@@ -1012,14 +1012,6 @@ html:not(.js) .game-score {
 .work-preview-inner[hidden] {
   display: none;
 }
-.work-preview .visual {
-  width: 100%;
-  height: auto;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  margin-bottom: 1.25rem;
-}
 .work-preview-cat {
   font-size: var(--t-xs);
   font-weight: 600;
@@ -1048,98 +1040,149 @@ html:not(.js) .game-score {
   color: var(--text);
 }
 
-/* ---------- Visuals ---------- */
-.visual .v-frame {
-  fill: var(--panel);
-  stroke: var(--line-2);
-  stroke-width: 1.5;
+/* ---------- Artwork (drawn by scripts/generate-art.mjs) ---------- */
+.work-art,
+.case-visual img,
+.work-inline img,
+.project-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
 }
-.visual .v-fill {
-  fill: #20324f;
+.work-art {
+  margin-bottom: 1.25rem;
 }
-.visual .v-line {
-  fill: #2a3e60;
+
+/* ---------- Side projects ---------- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
-.visual .v-track {
-  fill: #18263f;
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  padding: 1.1rem 1.1rem 1.5rem;
+  transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.4s var(--ease);
 }
-.visual .v-ink {
-  fill: var(--violet);
+.project:hover {
+  transform: translateY(-6px);
+  border-color: rgba(63, 211, 138, 0.45);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), 0 0 40px -18px rgba(63, 211, 138, 0.55);
 }
-.visual .v-accent {
-  fill: var(--neon);
+.project-art {
+  position: relative;
+  margin-bottom: 0.4rem;
 }
-.visual .v-heat {
-  fill: var(--amber);
-  opacity: 0.65;
+.project-status {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(6, 11, 22, 0.85);
+  border: 1px solid currentColor;
 }
-.visual .v-heat2 {
-  fill: var(--red);
-  opacity: 0.4;
+.project-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
-.visual .v-wire {
-  fill: none;
-  stroke: var(--cyan);
-  stroke-width: 1.5;
-  stroke-dasharray: 260;
-  stroke-dashoffset: 260;
-  animation: wire 1.4s 0.2s var(--ease) forwards;
+.project-status.is-live {
+  color: var(--neon);
 }
-.visual .v-arrow {
-  fill: none;
-  stroke: var(--bg);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.project-status.is-live::before {
+  animation: blink 1.6s ease-in-out infinite;
 }
-.visual .v-grow {
-  transform-box: fill-box;
-  transform-origin: 0 50%;
-  animation: grow 1s var(--ease) both;
+.project-status.is-built {
+  color: var(--cyan);
 }
-.visual .v-pop {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: pop 0.7s var(--ease) both;
+.project-status.is-in-development {
+  color: var(--amber);
 }
-.visual .v-slide {
-  animation: slide 0.8s 0.3s var(--ease) both;
-}
-.visual .v-pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse 2.4s 0.8s ease-in-out infinite;
-}
-@keyframes wire {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.92);
-  }
-}
-@keyframes slide {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-}
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
+@keyframes blink {
   50% {
-    transform: scale(1.1);
+    opacity: 0.25;
   }
+}
+.project h3 {
+  font-size: var(--t-lg);
+  letter-spacing: -0.015em;
+}
+.project .service-num {
+  margin: 0;
+}
+.project-tagline {
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+.project .checks {
+  font-size: var(--t-sm);
+  gap: 0.45rem;
+}
+.project .tags {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+.project-link {
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: var(--t-sm);
+  color: var(--neon);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(63, 211, 138, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.3s, color 0.3s;
+}
+.project-link:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.js .project[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), border-color 0.3s, box-shadow 0.4s var(--ease);
+}
+.js .project[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+.js .project[data-reveal].is-in:hover {
+  transform: translateY(-6px);
+}
+
+/* ---------- Player card ---------- */
+.about-side {
+  display: grid;
+  gap: 1.25rem;
+  align-self: start;
+}
+.player-art {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  justify-self: center;
+  border-radius: 20px;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), 0 0 50px -20px rgba(167, 139, 250, 0.6);
 }
 
 /* ---------- Services ---------- */
@@ -1567,10 +1610,6 @@ html:not(.js) .timeline-item::before {
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 60px -25px rgba(47, 214, 240, 0.5);
   animation: float-in 1s 0.2s var(--ease) both;
 }
-.case-visual .visual {
-  width: 100%;
-  height: auto;
-}
 .case-body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1715,6 +1754,13 @@ html:not(.js) .bar::before {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+  }
+  .about-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .hero-grid,
   .work,
   .about,
@@ -1742,12 +1788,8 @@ html:not(.js) .bar::before {
     display: block;
     grid-column: 2;
     grid-row: 1 / span 3;
-    width: 92px;
+    width: 112px;
     align-self: center;
-  }
-  .work-inline .visual {
-    background: var(--bg-2);
-    border-radius: 8px;
   }
   .services,
   .skills {

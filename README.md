@@ -61,3 +61,16 @@ Import the repository in [Vercel](https://vercel.com/new). Next.js is detected a
 ## Confidentiality
 
 Client names and identities are kept confidential. Results shown are only the metrics recorded during the work.
+
+## Artwork
+
+Every picture on the site is drawn in code by `scripts/generate-art.mjs` and saved as small SVG
+files in `public/art/` (project scenes, case study covers and the pixel-art avatar). No stock images
+and nothing borrowed. To change a picture, edit the script and run:
+
+```bash
+node scripts/generate-art.mjs
+```
+
+`public/og.png` is the 1200x630 picture used when the site is shared, a screenshot of `public/art/og.svg`.
+

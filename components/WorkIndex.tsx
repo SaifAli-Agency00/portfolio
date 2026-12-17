@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { CaseStudy } from "@/content/site";
-import CaseVisual from "./CaseVisual";
 
 // The case study list. On wide screens, the visual for the row you point at or focus
 // shows in the panel beside it (public/fx.js switches the panel).
@@ -18,7 +17,7 @@ export default function WorkIndex({ items }: { items: CaseStudy[] }) {
               <span className="work-title">{c.title}</span>
               <span className="work-meta">{[c.industry, c.platform].filter(Boolean).join(", ")}</span>
               <span className="work-inline" aria-hidden="true">
-                <CaseVisual kind={c.kind} />
+                <img src={`/art/case-${c.kind}.svg`} alt="" width={640} height={400} loading="lazy" decoding="async" />
               </span>
             </Link>
           </li>
@@ -27,7 +26,15 @@ export default function WorkIndex({ items }: { items: CaseStudy[] }) {
       <div className="work-preview glow" data-tilt aria-hidden="true">
         {items.map((c, i) => (
           <div className="work-preview-inner" key={c.slug} data-preview={i} hidden={i !== 0}>
-            <CaseVisual kind={c.kind} />
+            <img
+              className="work-art"
+              src={`/art/case-${c.kind}.svg`}
+              alt=""
+              width={640}
+              height={400}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
             <p className="work-preview-cat">{c.category}</p>
             <p className="work-preview-text">{c.overview}</p>
             <ul className="tags">

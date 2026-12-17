@@ -16,6 +16,11 @@ export const metadata: Metadata = {
     title: `${site.name}, ${site.role}`,
     description: "Building websites. Improving performance. Solving technical problems.",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Saif Ali, Web Developer & Technical SEO" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og.png"],
   },
 };
 

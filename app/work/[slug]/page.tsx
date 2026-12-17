@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/content/site";
-import CaseVisual from "@/components/CaseVisual";
 import Footer from "@/components/Footer";
 
 type Params = { slug: string };
@@ -30,11 +29,11 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         <header className="case-hero">
           <div className="wrap case-hero-grid">
             <div>
-              <Link href="/#work" className="back">
-                All work
+              <Link href={c.kind === "plugin" ? "/#projects" : "/#work"} className="back">
+                {c.kind === "plugin" ? "All projects" : "All work"}
               </Link>
               <p className="case-cat">
-                <b>Mission {String(index + 1).padStart(2, "0")}</b>
+                <b>{c.kind === "plugin" ? "Side quest" : `Mission ${String(index + 1).padStart(2, "0")}`}</b>
                 {c.category}
               </p>
               <h1 className="case-title">{c.title}</h1>
@@ -59,7 +58,14 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
               </dl>
             </div>
             <div className="case-visual glow" data-tilt>
-              <CaseVisual kind={c.kind} />
+              <img
+                src={`/art/case-${c.kind}.svg`}
+                alt=""
+                width={640}
+                height={400}
+                fetchPriority="high"
+                decoding="async"
+              />
             </div>
           </div>
         </header>
