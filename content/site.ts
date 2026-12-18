@@ -15,7 +15,7 @@ export const site = {
   // Google Analytics 4 Measurement ID, like "G-ABC123XYZ". Empty = no analytics loaded.
   ga4Id: "",
   // Google Search Console "HTML tag" verification code (only the content="..." value).
-  googleVerification: "",
+  googleVerification: "jK9zHJG2BQPMleKJKzHOB842KlUWrsYDwLtgck8WNQU",
 };
 
 /** The free audit page; most "Book" buttons lead here first. */
