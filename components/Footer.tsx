@@ -1,4 +1,4 @@
-import { site, confidentiality } from "@/content/site";
+import { site, confidentiality, bookCall } from "@/content/site";
 
 // Closing credits, on the curtain.
 export default function Footer() {
@@ -11,7 +11,7 @@ export default function Footer() {
           Tell me what&apos;s going on and we&apos;ll work out the next step together.
         </p>
         <div className="actions">
-          <a className="btn" href={site.calendly} target="_blank" rel="noopener noreferrer">
+          <a className="btn" {...bookCall}>
             Book a call
           </a>
           <a className="btn btn-quiet" href={`mailto:${site.email}`}>
@@ -26,8 +26,12 @@ export default function Footer() {
           <div>
             <dt>Elsewhere</dt>
             <dd>
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              {" and "}
+              {site.linkedin && (
+                <>
+                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  {" and "}
+                </>
+              )}
               <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             </dd>
           </div>

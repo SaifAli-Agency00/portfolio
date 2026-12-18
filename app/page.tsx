@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   about,
+  bookCall,
   caseStudies,
   education,
   experience,
@@ -47,7 +48,7 @@ export default function Home() {
             <Link className="btn" href="#work">
               See my work
             </Link>
-            <a className="btn btn-quiet" href={site.calendly} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-quiet" {...bookCall}>
               Book a call
             </a>
           </div>

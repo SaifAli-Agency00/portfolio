@@ -6,12 +6,18 @@ export const site = {
   role: "Web Developer & Technical SEO Specialist",
   location: "Karachi, Pakistan",
   email: "saifalideveloper10@gmail.com",
-  // TODO: replace these with your real links before going live
-  calendly: "https://calendly.com/your-link",
-  github: "https://github.com/your-username",
-  linkedin: "https://www.linkedin.com/in/your-profile",
+  // Add your Calendly and LinkedIn links here. Until a Calendly link is set,
+  // every "Book a call" button opens an email instead, and LinkedIn is hidden.
+  calendly: "",
+  github: "https://github.com/SaifAli-Agency00",
+  linkedin: "",
   url: "https://saif-ali.vercel.app",
 };
+
+/** Where "Book a call" goes: Calendly when set, otherwise an email. */
+export const bookCall = site.calendly
+  ? { href: site.calendly, target: "_blank", rel: "noopener noreferrer" }
+  : { href: `mailto:${site.email}?subject=${encodeURIComponent("Booking a call")}` };
 
 export const hero = {
   lines: ["Building websites.", "Improving performance.", "Solving technical problems."],

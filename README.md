@@ -40,8 +40,8 @@ content/site.ts         ALL site copy lives here
 ## Editing content
 
 All text, links, case studies, skills and experience live in **`content/site.ts`**.
-Change it there and the pages update. Links still marked `TODO` (Calendly, GitHub, LinkedIn)
-should be filled in before going live.
+Change it there and the pages update. Until `calendly` is set, every "Book a call"
+button opens an email instead, and the LinkedIn link stays hidden until `linkedin` is set.
 
 To add a case study, add an object to `caseStudies`. Its `slug` becomes the URL
 (`/work/<slug>`) and `kind` picks the illustration.
@@ -57,7 +57,7 @@ npm run typecheck
 
 ## Deploy
 
-Import the repository in [Vercel](https://vercel.com/new). Next.js is detected automatically and no settings or environment variables are needed. Because the build is a static export, `out/` can also be served from any static host.
+The site is deployed on Vercel from this repository: every push to `main` deploys it again. Next.js is detected automatically and no settings or environment variables are needed. Because the build is a static export, `out/` can also be served from any static host.
 
 ## Confidentiality
 

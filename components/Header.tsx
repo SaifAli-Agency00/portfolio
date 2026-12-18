@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import { site, bookCall } from "@/content/site";
 
 export default function Header() {
   return (
@@ -16,7 +16,7 @@ export default function Header() {
             <li><Link href="/#about">About</Link></li>
           </ul>
         </nav>
-        <a className="btn btn-small" href={site.calendly} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn-small" {...bookCall}>
           Book a call
         </a>
       </div>
