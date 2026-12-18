@@ -1,0 +1,419 @@
+// Draws the blog's pictures as small SVG files in public/art/blog/,
+// plus a 1200x630 PNG per post for social sharing (public/art/blog/<slug>-og.png).
+// Every picture is made here from shapes, in the same palette as scripts/generate-art.mjs.
+// Run with: node scripts/generate-blog-art.mjs
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const OUT = join(process.cwd(), "public", "art", "blog");
+mkdirSync(OUT, { recursive: true });
+
+const C = {
+  bg: "#0a0807",
+  bg2: "#14100c",
+  panel: "#1f1914",
+  panel2: "#2a221b",
+  line: "rgba(233,210,170,.22)",
+  text: "#f1ebdf",
+  muted: "#a69c8d",
+  neon: "#e9a650",
+  cyan: "#5fa8a3",
+  violet: "#d7c4a0",
+  amber: "#f0c27a",
+  red: "#c4402c",
+  green: "#7fb069",
+  top: "#241a12",
+};
+const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace";
+const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif";
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// ---------- small drawing helpers ----------
+const t = (x, y, s, { size = 20, fill = C.text, anchor = "start", weight = 400, font = SANS, ls = 0 } = {}) =>
+  `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}"${ls ? ` letter-spacing="${ls}"` : ""}>${esc(s)}</text>`;
+const box = (x, y, w, h, { fill = C.panel, stroke = C.line, r = 12, sw = 1.5, dash = "" } = {}) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+const arrow = (x1, y1, x2, y2, color = C.muted) => {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  const L = 12, Wd = 7;
+  const bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a);
+  const p = (dx, dy) => `${(bx + dx).toFixed(1)} ${(by + dy).toFixed(1)}`;
+  const nx = -Math.sin(a) * Wd, ny = Math.cos(a) * Wd;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${color}" stroke-width="2.5"/><path d="M${x2} ${y2} L${p(nx, ny)} L${p(-nx, -ny)} Z" fill="${color}"/>`;
+};
+const pill = (x, y, w, label, color) =>
+  `${box(x, y, w, 34, { fill: color, stroke: "none", r: 17 })}${t(x + w / 2, y + 23, label, { size: 16, weight: 700, fill: C.bg, anchor: "middle", font: MONO })}`;
+const check = (x, y, color = C.neon) =>
+  `<circle cx="${x}" cy="${y}" r="13" fill="${color}"/><path d="M${x - 6} ${y} l4 5 l8 -10" fill="none" stroke="${C.bg}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross = (x, y) =>
+  `<circle cx="${x}" cy="${y}" r="13" fill="${C.red}"/><path d="M${x - 5} ${y - 5} l10 10 M${x + 5} ${y - 5} l-10 10" stroke="${C.text}" stroke-width="3" stroke-linecap="round"/>`;
+const win = (x, y, w, h) =>
+  `${box(x, y, w, h, { fill: C.panel })}<path d="M${x} ${y + 30} H${x + w}" stroke="${C.line}"/>
+<circle cx="${x + 18}" cy="${y + 15}" r="5" fill="${C.red}"/><circle cx="${x + 34}" cy="${y + 15}" r="5" fill="${C.amber}"/><circle cx="${x + 50}" cy="${y + 15}" r="5" fill="${C.neon}"/>
+${box(x + 70, y + 9, Math.min(220, w - 100), 12, { fill: C.bg2, stroke: "none", r: 6 })}`;
+const pt = (cx, cy, r, a) => [cx + r * Math.cos((a * Math.PI) / 180), cy - r * Math.sin((a * Math.PI) / 180)];
+const arc = (cx, cy, r, a1, a2) => {
+  const [x1, y1] = pt(cx, cy, r, a1);
+  const [x2, y2] = pt(cx, cy, r, a2);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${Math.abs(a1 - a2) > 180 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+};
+const gauge = (cx, cy, r, needleAngle, sw = 20) => {
+  const [nx, ny] = pt(cx, cy, r - 26, needleAngle);
+  return `<path d="${arc(cx, cy, r, 180, 0)}" fill="none" stroke="${C.panel2}" stroke-width="${sw + 6}" stroke-linecap="round"/>
+<path d="${arc(cx, cy, r, 180, 122)}" fill="none" stroke="${C.red}" stroke-width="${sw}" stroke-linecap="round"/>
+<path d="${arc(cx, cy, r, 118, 62)}" fill="none" stroke="${C.amber}" stroke-width="${sw}"/>
+<path d="${arc(cx, cy, r, 58, 0)}" fill="none" stroke="${C.green}" stroke-width="${sw}" stroke-linecap="round"/>
+<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${C.text}" stroke-width="6" stroke-linecap="round"/>
+<circle cx="${cx}" cy="${cy}" r="${sw * 0.7}" fill="${C.panel2}" stroke="${C.neon}" stroke-width="3"/>`;
+};
+
+const defs = `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.neon}"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}"/></linearGradient></defs>`;
+
+// Explainer figure: flat panel, big readable labels, no motion.
+function figure({ title, w = 720, h = 440, body }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(title)}">
+<title>${esc(title)}</title>${defs}
+<rect width="${w}" height="${h}" rx="18" fill="${C.bg2}"/>
+<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="17" fill="none" stroke="${C.line}"/>
+${body}
+</svg>`;
+}
+
+// Cover: the site's projection-room scene (glow, stars, floor grid, corner marks) at 1200x630.
+function cover({ title, label, accent, glowAt = [600, 280], body }) {
+  const W = 1200, H = 630;
+  const stars = [[90, 110], [240, 70], [1010, 90], [1110, 190], [70, 330], [1120, 380], [470, 50], [760, 60], [930, 30], [330, 160]]
+    .map(([x, y], i) => `<rect x="${x}" y="${y}" width="4" height="4" fill="${i % 3 ? C.muted : accent}" opacity="${i % 2 ? 0.5 : 0.9}"/>`)
+    .join("");
+  const vx = 600, vy = 400;
+  let floor = "";
+  for (let x = -900; x <= 2100; x += 130) floor += `<line x1="${vx}" y1="${vy}" x2="${x}" y2="${H}"/>`;
+  [470, 498, 536, 586].forEach((y) => (floor += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`));
+  const corner = (x, y, sx, sy) => `<path d="M${x} ${y + 30 * sy} V${y} H${x + 30 * sx}" fill="none" stroke="${accent}" stroke-opacity=".75" stroke-width="2.5"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(title)}">
+<title>${esc(title)}</title>${defs.replace("</defs>", "")}
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.top}"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
+<radialGradient id="glow" cx="${glowAt[0] / W}" cy="${glowAt[1] / H}" r=".55"><stop offset="0" stop-color="${accent}" stop-opacity=".3"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${accent}" stop-opacity="0"/><stop offset="1" stop-color="${accent}" stop-opacity=".35"/></linearGradient>
+<clipPath id="fc"><rect x="0" y="${vy + 60}" width="${W}" height="${H}"/></clipPath></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>
+<g clip-path="url(#fc)" stroke="url(#fade)" stroke-width="1.2">${floor}</g>
+<rect width="${W}" height="${H}" fill="url(#glow)"/>
+${stars}
+${body}
+${corner(24, 24, 1, 1)}${corner(W - 24, 24, -1, 1)}${corner(24, H - 24, 1, -1)}${corner(W - 24, H - 24, -1, -1)}
+${t(56, 70, label, { size: 18, fill: C.muted, font: MONO, ls: 3 })}
+<rect x="56" y="82" width="56" height="4" rx="2" fill="${accent}"/>
+</svg>`;
+}
+
+const posts = {};
+
+// ======================================================================
+// 1. Why is my WordPress site slow?
+// ======================================================================
+{
+  const slug = "why-is-my-wordpress-site-slow";
+  const bars = [
+    ["HTML", 0, 420, C.red],
+    ["hero.jpg", 120, 560, C.amber],
+    ["builder.js", 60, 380, C.amber],
+    ["fonts", 200, 260, C.muted],
+    ["chat widget", 320, 300, C.muted],
+  ]
+    .map(([n, off, len, col], i) => {
+      const y = 228 + i * 46;
+      return `${t(300, y + 20, n, { size: 18, fill: C.muted, font: MONO, anchor: "end" })}${box(320 + off * 0.75, y, len * 0.75, 26, { fill: col, stroke: "none", r: 6 })}`;
+    })
+    .join("");
+  posts[slug] = {
+    cover: cover({
+      title: "A slow WordPress page: a browser waterfall with long loading bars and a speed gauge in the slow zone",
+      label: "GUIDE · WORDPRESS SPEED",
+      accent: C.neon,
+      body: `${win(120, 140, 790, 330)}
+${t(160, 205, "Network", { size: 18, fill: C.text, font: MONO, weight: 700 })}${t(880, 205, "waiting…", { size: 18, fill: C.amber, font: MONO, anchor: "end" })}
+${bars}
+<g transform="translate(1035 380)">${gauge(0, 0, 92, 150, 18)}</g>
+${t(1035, 426, "SLOW", { size: 20, weight: 700, fill: C.red, font: MONO, anchor: "middle", ls: 3 })}`,
+    }),
+    figures: {
+      cache: figure({
+        title: "How page caching works: without a cache WordPress runs PHP and database queries for every visit; with a cache it sends a saved HTML copy",
+        h: 470,
+        body: `${t(40, 56, "Without page caching", { size: 24, weight: 700 })}
+${box(40, 80, 140, 64)}${t(110, 119, "Visitor", { size: 20, anchor: "middle" })}
+${arrow(186, 112, 232, 112)}
+${box(240, 80, 160, 64, { stroke: C.amber })}${t(320, 119, "PHP runs", { size: 20, anchor: "middle" })}
+${arrow(406, 112, 452, 112)}
+${box(460, 80, 220, 64, { stroke: C.amber })}${t(570, 119, "Database queries", { size: 20, anchor: "middle" })}
+${t(40, 186, "Repeated for every single visitor → slow first byte", { size: 19, fill: C.red })}
+<line x1="40" y1="222" x2="680" y2="222" stroke="${C.line}"/>
+${t(40, 270, "With page caching", { size: 24, weight: 700 })}
+${box(40, 294, 140, 64)}${t(110, 333, "Visitor", { size: 20, anchor: "middle" })}
+${arrow(186, 326, 232, 326, C.neon)}
+${box(240, 294, 260, 64, { stroke: C.neon, fill: "rgba(233,166,80,.12)" })}${t(370, 333, "Saved HTML copy", { size: 20, anchor: "middle" })}
+${check(540, 326)}${t(564, 333, "Fast", { size: 20, fill: C.neon, weight: 700 })}
+${t(40, 400, "WordPress builds the page once; the cache serves it.", { size: 19, fill: C.muted })}
+${t(40, 432, "Run one page cache, not two.", { size: 19, fill: C.muted })}`,
+      }),
+      images: figure({
+        title: "An oversized image: a 4000 pixel wide phone photo shown in a 600 pixel box, with the fixes resize, convert to WebP or AVIF, and lazy-load below the fold",
+        h: 460,
+        body: `${t(40, 56, "Ship the size you show", { size: 24, weight: 700 })}
+${box(40, 86, 360, 240, { fill: C.panel2, stroke: C.red, dash: "8 6" })}
+${t(220, 200, "4000 px photo", { size: 22, anchor: "middle", fill: C.red, weight: 700 })}
+${t(220, 230, "straight from a phone", { size: 18, anchor: "middle", fill: C.muted })}
+${box(64, 232, 120, 54, { fill: "url(#g)", stroke: "none", r: 8 })}
+${t(64, 310, "shown at 600 px", { size: 17, fill: C.neon, font: MONO })}
+${check(450, 120)}${t(476, 127, "Resize to display size", { size: 20 })}
+${check(450, 180)}${t(476, 187, "Convert to WebP or AVIF", { size: 20 })}
+${check(450, 240)}${t(476, 247, "Lazy-load below the fold", { size: 20 })}
+${cross(450, 300)}${t(476, 307, "Never lazy-load the hero", { size: 20 })}
+${t(40, 410, "The browser downloads every byte, even the pixels it throws away.", { size: 19, fill: C.muted })}`,
+      }),
+      order: figure({
+        title: "Where to start fixing a slow WordPress site: measure, fix hosting and caching, fix images and the main image, trim scripts and plugins, then measure again",
+        h: 400,
+        body: `${t(40, 56, "Fix in order of impact", { size: 24, weight: 700 })}
+${[
+  ["1", "Measure", "PageSpeed, mobile first", C.cyan],
+  ["2", "Server + cache", "TTFB, page caching", C.neon],
+  ["3", "Images + LCP", "size, format, priority", C.neon],
+  ["4", "Scripts + plugins", "delay, remove, replace", C.amber],
+  ["5", "Measure again", "same pages, same test", C.cyan],
+]
+  .map(([n, a, b, col], i) => {
+    const y = 84 + i * 60;
+    return `<circle cx="64" cy="${y + 22}" r="20" fill="${col}"/>${t(64, y + 29, n, { size: 20, weight: 700, fill: C.bg, anchor: "middle", font: MONO })}
+${t(100, y + 22, a, { size: 21, weight: 700 })}${t(100, y + 46, b, { size: 17, fill: C.muted })}${i < 4 ? `<line x1="64" y1="${y + 44}" x2="64" y2="${y + 62}" stroke="${C.line}" stroke-width="2"/>` : ""}`;
+  })
+  .join("")}
+<g transform="translate(560 230)">${gauge(0, 0, 100, 40, 18)}</g>
+${t(560, 280, "FAST", { size: 20, weight: 700, fill: C.green, font: MONO, anchor: "middle", ls: 3 })}`,
+      }),
+    },
+  };
+}
+
+// ======================================================================
+// 2. Core Web Vitals explained
+// ======================================================================
+{
+  const slug = "core-web-vitals-explained";
+  const mini = (cx, label, sub, angle, col) =>
+    `<g transform="translate(${cx} 360)">${gauge(0, 0, 120, angle, 20)}</g>${t(cx, 420, label, { size: 40, weight: 700, anchor: "middle", fill: col, font: MONO })}${t(cx, 456, sub, { size: 19, anchor: "middle", fill: C.muted })}`;
+  const band = (y, name, good, mid, poor) => {
+    const x = 210, w = 470;
+    return `${t(40, y + 34, name, { size: 26, weight: 700, font: MONO })}
+${box(x, y + 8, w * 0.45, 40, { fill: C.green, stroke: "none", r: 8 })}${box(x + w * 0.45, y + 8, w * 0.3, 40, { fill: C.amber, stroke: "none", r: 0 })}${box(x + w * 0.75, y + 8, w * 0.25, 40, { fill: C.red, stroke: "none", r: 8 })}
+${t(x + w * 0.225, y + 35, good, { size: 18, weight: 700, fill: C.bg, anchor: "middle" })}${t(x + w * 0.6, y + 35, mid, { size: 18, weight: 700, fill: C.bg, anchor: "middle" })}${t(x + w * 0.875, y + 35, poor, { size: 18, weight: 700, fill: C.text, anchor: "middle" })}`;
+  };
+  posts[slug] = {
+    cover: cover({
+      title: "Three gauges for the Core Web Vitals: LCP for loading, INP for responsiveness and CLS for visual stability",
+      label: "GUIDE · CORE WEB VITALS",
+      accent: C.cyan,
+      glowAt: [600, 320],
+      body: `${mini(270, "LCP", "loading", 40, C.neon)}${mini(600, "INP", "responsiveness", 60, C.cyan)}${mini(930, "CLS", "visual stability", 30, C.violet)}`,
+    }),
+    figures: {
+      thresholds: figure({
+        title: "Core Web Vitals thresholds: LCP good at 2.5 seconds or less, poor over 4 seconds; INP good at 200 milliseconds or less, poor over 500 milliseconds; CLS good at 0.1 or less, poor over 0.25",
+        h: 400,
+        body: `${t(40, 56, "What counts as good", { size: 24, weight: 700 })}
+${t(210 + 470 * 0.225, 92, "Good", { size: 17, fill: C.green, anchor: "middle", weight: 700 })}${t(210 + 470 * 0.6, 92, "Needs work", { size: 17, fill: C.amber, anchor: "middle", weight: 700 })}${t(210 + 470 * 0.875, 92, "Poor", { size: 17, fill: C.red, anchor: "middle", weight: 700 })}
+${band(104, "LCP", "≤ 2.5 s", "≤ 4 s", "> 4 s")}
+${band(178, "INP", "≤ 200 ms", "≤ 500 ms", "> 500 ms")}
+${band(252, "CLS", "≤ 0.1", "≤ 0.25", "> 0.25")}
+${t(40, 360, "Google judges each one at the 75th percentile of real visits.", { size: 19, fill: C.muted })}`,
+      }),
+      "lab-field": figure({
+        title: "Lab data versus field data: Lighthouse lab data is one simulated load and shows fixes at once; field data is real Chrome users over 28 days and is what Google uses",
+        h: 450,
+        body: `${t(40, 56, "Lab data vs field data", { size: 24, weight: 700 })}
+${box(40, 84, 310, 300, { stroke: C.cyan })}
+${t(66, 124, "LAB · Lighthouse", { size: 18, weight: 700, fill: C.cyan, font: MONO })}
+${win(66, 142, 258, 90)}${box(86, 186, 150, 10, { fill: C.cyan, stroke: "none", r: 5 })}${box(86, 206, 100, 10, { fill: C.muted, stroke: "none", r: 5 })}
+${t(66, 270, "One simulated load", { size: 19 })}${t(66, 300, "Shows a fix right away", { size: 19 })}${t(66, 330, "Uses TBT in place of INP", { size: 19, fill: C.muted })}
+${box(370, 84, 310, 300, { stroke: C.neon })}
+${t(396, 124, "FIELD · CrUX", { size: 18, weight: 700, fill: C.neon, font: MONO })}
+${Array.from({ length: 18 }, (_, i) => `<circle cx="${410 + (i % 6) * 44}" cy="${160 + Math.floor(i / 6) * 28}" r="9" fill="${i % 5 === 0 ? C.amber : C.neon}" opacity="${0.55 + (i % 3) * 0.15}"/>`).join("")}
+${t(396, 270, "Real Chrome visitors", { size: 19 })}${t(396, 300, "Last 28 days", { size: 19 })}${t(396, 330, "What Google uses", { size: 19, fill: C.neon, weight: 700 })}
+${t(40, 420, "Fix in the lab, then give field data a few weeks to catch up.", { size: 19, fill: C.muted })}`,
+      }),
+      cls: figure({
+        title: "Layout shift explained: an image without width and height pushes the text down when it loads; reserving the space keeps the layout still",
+        h: 440,
+        body: `${t(40, 56, "Why layouts jump (CLS)", { size: 24, weight: 700 })}
+${box(40, 84, 300, 280, { fill: C.panel })}${t(60, 116, "No size set", { size: 18, fill: C.red, weight: 700, font: MONO })}
+${box(60, 132, 260, 110, { fill: C.panel2, stroke: C.red, dash: "6 5", r: 8 })}${t(190, 194, "image arrives late", { size: 17, anchor: "middle", fill: C.muted })}
+${box(60, 262, 220, 14, { fill: C.text, stroke: "none", r: 7 })}${box(60, 288, 180, 12, { fill: C.muted, stroke: "none", r: 6 })}${box(60, 310, 200, 12, { fill: C.muted, stroke: "none", r: 6 })}
+${arrow(300, 180, 300, 262, C.red)}${t(190, 352, "text jumps down", { size: 18, anchor: "middle", fill: C.red })}
+${box(380, 84, 300, 280, { fill: C.panel })}${t(400, 116, "width + height set", { size: 18, fill: C.neon, weight: 700, font: MONO })}
+${box(400, 132, 260, 110, { fill: "url(#g)", stroke: "none", r: 8 })}
+${box(400, 262, 220, 14, { fill: C.text, stroke: "none", r: 7 })}${box(400, 288, 180, 12, { fill: C.muted, stroke: "none", r: 6 })}${box(400, 310, 200, 12, { fill: C.muted, stroke: "none", r: 6 })}
+${check(650, 334)}${t(630, 340, "space reserved", { size: 18, anchor: "end", fill: C.neon })}
+${t(40, 410, "The same goes for ads, embeds, banners and late-loading fonts.", { size: 19, fill: C.muted })}`,
+      }),
+    },
+  };
+}
+
+// ======================================================================
+// 3. Technical SEO checklist
+// ======================================================================
+{
+  const slug = "technical-seo-checklist-small-business";
+  const items = ["Indexable pages", "robots.txt", "XML sitemap", "One URL per page", "Titles + headings", "Internal links", "Structured data", "No broken links", "Mobile + speed", "Search Console"];
+  posts[slug] = {
+    cover: cover({
+      title: "A technical SEO checklist on a clipboard next to a magnifying glass over a search result",
+      label: "GUIDE · TECHNICAL SEO",
+      accent: C.violet,
+      body: `${box(250, 120, 380, 400, { fill: C.panel, r: 18 })}${box(370, 104, 140, 34, { fill: C.panel2, r: 10 })}
+${items.slice(0, 6).map((s, i) => `${check(300, 180 + i * 54, i < 5 ? C.neon : C.cyan)}${t(328, 187 + i * 54, s, { size: 22 })}`).join("")}
+${box(690, 170, 320, 150, { fill: C.panel })}${box(712, 196, 200, 14, { fill: C.cyan, stroke: "none", r: 7 })}${box(712, 224, 150, 10, { fill: C.neon, stroke: "none", r: 5 })}${box(712, 248, 260, 9, { fill: C.muted, stroke: "none", r: 4.5 })}${box(712, 268, 220, 9, { fill: C.muted, stroke: "none", r: 4.5 })}
+<circle cx="900" cy="330" r="78" fill="rgba(95,168,163,.12)" stroke="${C.violet}" stroke-width="10"/><line x1="956" y1="386" x2="1030" y2="460" stroke="${C.violet}" stroke-width="18" stroke-linecap="round"/>`,
+    }),
+    figures: {
+      pipeline: figure({
+        title: "How a page gets into Google: crawl, index, rank. robots.txt can block crawling and a noindex tag blocks indexing",
+        h: 400,
+        body: `${t(40, 56, "Crawl → index → rank", { size: 24, weight: 700 })}
+${[["Crawl", "Googlebot fetches", C.cyan], ["Index", "Google stores it", C.neon], ["Rank", "shown in results", C.violet]]
+  .map(([a, b, col], i) => {
+    const x = 40 + i * 230;
+    return `${box(x, 90, 190, 100, { stroke: col })}${t(x + 95, 132, a, { size: 26, weight: 700, anchor: "middle", fill: col })}${t(x + 95, 164, b, { size: 17, anchor: "middle", fill: C.muted })}${i < 2 ? arrow(x + 196, 140, x + 226, 140) : ""}`;
+  })
+  .join("")}
+${cross(70, 246)}${t(96, 253, "robots.txt Disallow stops crawling", { size: 19 })}
+${cross(70, 296)}${t(96, 303, "a noindex tag keeps it out of the index", { size: 19 })}
+${check(70, 346)}${t(96, 353, "Search Console's Pages report shows why", { size: 19 })}`,
+      }),
+      canonical: figure({
+        title: "One version of every page: http, www and non-www versions redirect with a 301 to a single https URL, which the canonical tag points to",
+        h: 420,
+        body: `${t(40, 56, "One address per page", { size: 24, weight: 700 })}
+${["http://example.com/page", "http://www.example.com/page", "https://www.example.com/page", "…/page?utm_source=x"]
+  .map((u, i) => `${box(40, 86 + i * 62, 340, 46, { fill: C.panel })}${t(56, 116 + i * 62, u, { size: 16, font: MONO, fill: C.muted })}${arrow(386, 109 + i * 62, 446, 200 + (i - 1.5) * 10, i < 3 ? C.amber : C.cyan)}`)
+  .join("")}
+${box(452, 160, 228, 92, { stroke: C.neon, fill: "rgba(233,166,80,.12)" })}${t(566, 198, "https://example.com", { size: 16, font: MONO, anchor: "middle" })}${t(566, 226, "/page", { size: 16, font: MONO, anchor: "middle" })}
+${t(452, 290, "301 redirect", { size: 18, fill: C.amber, weight: 700 })}${t(452, 316, "for other hosts", { size: 17, fill: C.muted })}
+${t(452, 348, "canonical tag", { size: 18, fill: C.cyan, weight: 700 })}${t(452, 374, "for URL parameters", { size: 17, fill: C.muted })}`,
+      }),
+      checklist: figure({
+        title: "The 10-point technical SEO checklist: indexable pages, robots.txt, XML sitemap, one URL per page, titles and headings, internal links, structured data, no broken links, mobile and speed, Search Console",
+        h: 420,
+        body: `${t(40, 56, "The 10-point checklist", { size: 24, weight: 700 })}
+${items
+  .map((s, i) => {
+    const col = i < 5 ? 0 : 1;
+    const row = i % 5;
+    const x = 40 + col * 340, y = 96 + row * 60;
+    return `<circle cx="${x + 20}" cy="${y + 18}" r="20" fill="${C.panel2}" stroke="${C.neon}" stroke-width="2"/>${t(x + 20, y + 25, String(i + 1), { size: 18, weight: 700, anchor: "middle", fill: C.neon, font: MONO })}${t(x + 52, y + 25, s, { size: 21 })}`;
+  })
+  .join("")}`,
+      }),
+    },
+  };
+}
+
+// ======================================================================
+// 4. Track leads with GA4 and Google Tag Manager
+// ======================================================================
+{
+  const slug = "track-leads-with-ga4-and-google-tag-manager";
+  posts[slug] = {
+    cover: cover({
+      title: "Lead tracking: form, phone, email and booking actions flowing through Google Tag Manager into GA4 key events on a chart",
+      label: "GUIDE · GA4 + GTM",
+      accent: C.amber,
+      body: `${[["Form sent", C.neon], ["Phone tap", C.cyan], ["Email click", C.violet], ["Booking", C.amber]]
+  .map(([s, col], i) => `${box(120, 140 + i * 82, 230, 60, { fill: C.panel, stroke: col })}${t(235, 178 + i * 82, s, { size: 22, anchor: "middle" })}${arrow(356, 170 + i * 82, 476, 310, col)}`)
+  .join("")}
+${box(484, 262, 170, 96, { fill: C.panel2, stroke: C.text })}${t(569, 304, "GTM", { size: 30, weight: 700, anchor: "middle", font: MONO })}${t(569, 334, "triggers", { size: 17, anchor: "middle", fill: C.muted })}
+${arrow(660, 310, 726, 310, C.neon)}
+${box(734, 160, 340, 300, { fill: C.panel })}${t(760, 200, "GA4 · key events", { size: 20, weight: 700, fill: C.neon, font: MONO })}
+${[70, 110, 90, 150, 130, 190, 210].map((v, i) => `${box(770 + i * 42, 430 - v, 28, v, { fill: i > 4 ? C.neon : C.panel2, stroke: "none", r: 5 })}`).join("")}`,
+    }),
+    figures: {
+      flow: figure({
+        title: "How lead tracking flows: a visitor action fires a Google Tag Manager trigger, which sends a GA4 event such as generate_lead, which you mark as a key event",
+        h: 400,
+        body: `${t(40, 56, "From click to key event", { size: 24, weight: 700 })}
+${[["Visitor acts", "form, tap, booking", C.cyan], ["GTM trigger", "fires once", C.text], ["GA4 event", "generate_lead", C.amber], ["Key event", "counted as a lead", C.neon]]
+  .map(([a, b, col], i) => {
+    const y = 84 + i * 74;
+    return `${box(40, y, 400, 58, { stroke: col })}${t(64, y + 37, a, { size: 21, weight: 700, fill: col })}${t(420, y + 37, b, { size: 17, anchor: "end", fill: C.muted, font: i === 2 ? MONO : SANS })}${i < 3 ? arrow(240, y + 60, 240, y + 72) : ""}`;
+  })
+  .join("")}
+${t(480, 120, "Also sent", { size: 18, fill: C.muted })}
+${t(480, 152, "phone_click", { size: 18, font: MONO, fill: C.cyan })}${t(480, 182, "email_click", { size: 18, font: MONO, fill: C.violet })}
+${t(480, 230, "Parameter", { size: 18, fill: C.muted })}${t(480, 262, "form_name", { size: 18, font: MONO, fill: C.amber })}`,
+      }),
+      triggers: figure({
+        title: "Which Google Tag Manager trigger to use: thank-you message or data layer event for forms, a link click starting with tel: for phone, mailto: for email, and the calendly.event_scheduled message for embedded bookings",
+        h: 460,
+        body: `${t(40, 56, "One trigger per lead action", { size: 24, weight: 700 })}
+${[["Form", "thank-you shown / data layer event", C.neon], ["Phone", "link click, URL starts tel:", C.cyan], ["Email", "link click, URL starts mailto:", C.violet], ["Booking", "calendly.event_scheduled", C.amber]]
+  .map(([a, b, col], i) => {
+    const y = 86 + i * 78;
+    return `${box(40, y, 640, 62, { fill: C.panel })}${box(40, y, 8, 62, { fill: col, stroke: "none", r: 4 })}${t(68, y + 39, a, { size: 21, weight: 700 })}${t(660, y + 39, b, { size: 17, anchor: "end", fill: C.muted, font: MONO })}`;
+  })
+  .join("")}
+${t(40, 428, "Fire on success, not on the button press.", { size: 19, fill: C.muted })}`,
+      }),
+      test: figure({
+        title: "Test before you trust the numbers: GTM Preview mode, then GA4 DebugView, then mark the lead events as key events in GA4 Admin",
+        h: 360,
+        body: `${t(40, 56, "Test, then mark key events", { size: 24, weight: 700 })}
+${[["GTM Preview", "each trigger fires once", C.cyan], ["DebugView", "events arrive in GA4", C.amber], ["Key events", "mark them in Admin", C.neon]]
+  .map(([a, b, col], i) => {
+    const x = 40 + i * 226;
+    return `${box(x, 96, 196, 150, { stroke: col })}<circle cx="${x + 98}" cy="${140}" r="22" fill="${col}"/>${t(x + 98, 148, String(i + 1), { size: 22, weight: 700, anchor: "middle", fill: C.bg, font: MONO })}${t(x + 98, 196, a, { size: 21, weight: 700, anchor: "middle" })}${t(x + 98, 224, b, { size: 16, anchor: "middle", fill: C.muted })}${i < 2 ? arrow(x + 200, 171, x + 222, 171) : ""}`;
+  })
+  .join("")}
+${t(40, 306, "Then watch Traffic acquisition and Landing page reports", { size: 19, fill: C.muted })}
+${t(40, 334, "with key events added.", { size: 19, fill: C.muted })}`,
+      }),
+    },
+  };
+}
+
+// ---------- write files ----------
+const min = (svg) => svg.replace(/\n\s*/g, "\n").trim() + "\n";
+for (const [slug, { cover: c, figures }] of Object.entries(posts)) {
+  writeFileSync(join(OUT, `${slug}.svg`), min(c));
+  console.log(`${slug}.svg  ${(Buffer.byteLength(min(c)) / 1024).toFixed(1)} KB`);
+  for (const [name, svg] of Object.entries(figures)) {
+    writeFileSync(join(OUT, `${slug}-${name}.svg`), min(svg));
+    console.log(`${slug}-${name}.svg  ${(Buffer.byteLength(min(svg)) / 1024).toFixed(1)} KB`);
+  }
+}
+
+// Social share PNGs: the cover with the post title on a dark band (sharp ships with Next.js).
+const titles = {
+  "why-is-my-wordpress-site-slow": ["Why is my WordPress site slow?", "10 common causes and how to fix them"],
+  "core-web-vitals-explained": ["Core Web Vitals explained", "LCP, INP and CLS in plain English"],
+  "technical-seo-checklist-small-business": ["A technical SEO checklist", "for small business websites"],
+  "track-leads-with-ga4-and-google-tag-manager": ["Track leads with GA4 + GTM", "forms, calls and bookings"],
+};
+try {
+  const { default: sharp } = await import("sharp");
+  for (const [slug, { cover: c }] of Object.entries(posts)) {
+    const [a, b] = titles[slug];
+    const band = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+<rect y="470" width="1200" height="160" fill="${C.bg}" opacity=".92"/>
+<text x="56" y="540" font-family="Bitstream Charter, DejaVu Serif, serif" font-size="54" font-weight="700" fill="${C.text}">${esc(a)}</text>
+<text x="56" y="592" font-family="Bitstream Charter, DejaVu Serif, serif" font-style="italic" font-size="32" fill="${C.neon}">${esc(b)}</text>
+<text x="1144" y="592" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="22" fill="${C.muted}">Saif Ali</text></svg>`;
+    await sharp(Buffer.from(c))
+      .composite([{ input: Buffer.from(band) }])
+      .png({ compressionLevel: 9, palette: true, quality: 90 })
+      .toFile(join(OUT, `${slug}-og.png`));
+    console.log(`${slug}-og.png`);
+  }
+} catch (e) {
+  console.warn("Skipped PNGs:", e.message);
+}

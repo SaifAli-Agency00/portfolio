@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { posts } from "@/content/posts";
+import { coverOf, posts } from "@/content/posts";
 import { site } from "@/content/site";
 import { abs, breadcrumbs, person } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -47,9 +47,21 @@ export default function BlogIndex() {
       <section className="section">
         <div className="wrap">
           <ol className="post-list">
-            {list.map((p) => (
+            {list.map((p, i) => (
               <li key={p.slug}>
-                <article className="post-card">
+                <article className="post-card post-card-img">
+                  <Link href={`/blog/${p.slug}/`} className="post-thumb" tabIndex={-1} aria-hidden="true">
+                    <img
+                      src={coverOf(p.slug)}
+                      width={1200}
+                      height={630}
+                      alt=""
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : undefined}
+                      decoding="async"
+                    />
+                  </Link>
+                  <div className="post-card-text">
                   <p className="post-meta">
                     <time dateTime={p.date}>{fmt(p.date)}</time> · {p.minutes} min read · {p.tags.join(", ")}
                   </p>
@@ -57,6 +69,7 @@ export default function BlogIndex() {
                     <Link href={`/blog/${p.slug}/`}>{p.title}</Link>
                   </h2>
                   <p>{p.description}</p>
+                  </div>
                 </article>
               </li>
             ))}

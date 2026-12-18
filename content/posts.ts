@@ -1,7 +1,14 @@
 // Blog articles. Each one is plain data: the pages in app/blog read from here.
 // Inline formatting inside text: **bold** and [link text](/path or https://...).
 
-export type Block = string | { ul: string[] } | { ol: string[] } | { tip: string };
+// fig: an explainer picture from public/art/blog/<slug>-<name>.svg (drawn by scripts/generate-blog-art.mjs).
+export type Figure = { fig: string; w: number; h: number; alt: string; caption?: string };
+export type Block = string | { ul: string[] } | { ol: string[] } | { tip: string } | Figure;
+
+// Each post has a cover at /art/blog/<slug>.svg and a share picture at /art/blog/<slug>-og.png.
+export const coverOf = (slug: string) => `/art/blog/${slug}.svg`;
+export const ogOf = (slug: string) => `/art/blog/${slug}-og.png`;
+export const figSrc = (slug: string, name: string) => `/art/blog/${slug}-${name}.svg`;
 
 export type Post = {
   slug: string;
@@ -12,12 +19,14 @@ export type Post = {
   minutes: number;
   tags: string[];
   intro: string[];
+  coverAlt: string;
   sections: { h: string; blocks: Block[] }[];
 };
 
 export const posts: Post[] = [
   {
     slug: "why-is-my-wordpress-site-slow",
+    coverAlt: "Why a WordPress site is slow: a browser network waterfall with long loading bars next to a speed gauge in the slow zone",
     title: "Why is my WordPress site slow? 10 common causes and how to fix them",
     description:
       "The usual reasons a WordPress site loads slowly, from hosting and caching to images, page builders and third-party scripts, and what to do about each one.",
@@ -41,12 +50,14 @@ export const posts: Post[] = [
         blocks: [
           "Without page caching, WordPress runs PHP and database queries for every visitor. A caching plugin saves a ready-made HTML copy and serves that instead.",
           "Use the cache that matches your server. On LiteSpeed hosting, LiteSpeed Cache works at the server level. On other hosts, a plugin such as WP Rocket or your host's built-in cache is usually the simplest choice. Run one page cache, not two.",
+          { fig: "cache", w: 720, h: 470, alt: "How WordPress page caching works: without a cache PHP and database queries run for every visitor, with a cache a saved HTML copy is served", caption: "Page caching lets WordPress build a page once and serve the saved copy to every visitor." },
         ],
       },
       {
         h: "3. Images that are far too big",
         blocks: [
           "A 4000-pixel photo straight from a phone, shown in a 600-pixel box, is one of the most common problems I see. The browser downloads every byte of it.",
+          { fig: "images", w: 720, h: 460, alt: "Oversized WordPress image: a 4000 pixel phone photo shown at 600 pixels, fixed by resizing, WebP or AVIF and lazy-loading below the fold", caption: "Resize, convert and lazy-load, but keep the hero image eager." },
           {
             ul: [
               "Resize images to the largest size they are actually shown at.",
@@ -109,6 +120,7 @@ export const posts: Post[] = [
         h: "Where to start",
         blocks: [
           "Measure first, then fix in order of impact. Run your key pages through PageSpeed Insights, or through [PerfPilot](https://perfpilot-eight.vercel.app/), the free tool I built that explains each fix and where it lives on WordPress.",
+          { fig: "order", w: 720, h: 400, alt: "Order to fix a slow WordPress site: measure, server and caching, images and LCP, scripts and plugins, then measure again", caption: "Work from the biggest wins down, and measure the same pages before and after." },
           { tip: "If you'd rather have someone look at it with you, I offer a [free website audit](/free-audit/) covering speed, SEO and tracking." },
         ],
       },
@@ -116,6 +128,7 @@ export const posts: Post[] = [
   },
   {
     slug: "core-web-vitals-explained",
+    coverAlt: "Core Web Vitals gauges for LCP (loading), INP (responsiveness) and CLS (visual stability)",
     title: "Core Web Vitals explained in plain English: LCP, INP and CLS",
     description:
       "What Google's Core Web Vitals measure, the scores that count as good, why lab and field data disagree, and the fixes that usually move each metric.",
@@ -131,6 +144,7 @@ export const posts: Post[] = [
         h: "LCP: how fast the main content appears",
         blocks: [
           "**Largest Contentful Paint** is the time until the biggest image or text block in the first view is drawn. Good is **2.5 seconds or less**. Over 4 seconds is poor.",
+          { fig: "thresholds", w: 720, h: 400, alt: "Core Web Vitals thresholds: LCP good at 2.5 seconds or less, INP good at 200 milliseconds or less, CLS good at 0.1 or less", caption: "Good, needs improvement and poor ranges for all three Core Web Vitals." },
           {
             ul: [
               "Speed up the server response with caching and better hosting.",
@@ -153,6 +167,7 @@ export const posts: Post[] = [
         h: "CLS: how stable the layout is",
         blocks: [
           "**Cumulative Layout Shift** scores how much content jumps around while the page loads. You've felt it when a button moves just as you tap it. Good is **0.1 or less**. Over 0.25 is poor.",
+          { fig: "cls", w: 720, h: 440, alt: "Cumulative Layout Shift example: an image without width and height pushes text down, while a sized image keeps the layout stable", caption: "Reserving space for images and embeds stops the page from jumping." },
           {
             ul: [
               "Set width and height on images, videos and iframes so space is reserved.",
@@ -166,6 +181,7 @@ export const posts: Post[] = [
         h: "Lab data versus field data",
         blocks: [
           "PageSpeed Insights shows two kinds of numbers, which often confuses people.",
+          { fig: "lab-field", w: 720, h: 450, alt: "Lab data versus field data in PageSpeed Insights: Lighthouse runs one simulated load, CrUX field data comes from real Chrome visitors over 28 days", caption: "Lab data finds problems; field data is what Google uses." },
           {
             ul: [
               "**Field data** comes from real Chrome users over the last 28 days (the Chrome UX Report). This is what Google uses for Core Web Vitals, measured at the 75th percentile of visits.",
@@ -199,6 +215,7 @@ export const posts: Post[] = [
   },
   {
     slug: "technical-seo-checklist-small-business",
+    coverAlt: "Technical SEO checklist for a small business website with a magnifying glass over a search result",
     title: "A technical SEO checklist for small business websites",
     description:
       "A practical technical SEO checklist for small business sites: indexing, sitemaps, canonicals, titles, structured data, internal links and speed.",
@@ -227,6 +244,7 @@ export const posts: Post[] = [
         blocks: [
           "Visit yourdomain.com/robots.txt. It should not block important folders, your CSS or JavaScript files. It should point to your XML sitemap.",
           "Remember that robots.txt stops crawling, not indexing. To keep a page out of search results, use a `noindex` tag instead.",
+          { fig: "pipeline", w: 720, h: 400, alt: "How Google finds pages: crawl, index, rank, where robots.txt blocks crawling and a noindex tag blocks indexing", caption: "robots.txt controls crawling; noindex controls indexing." },
         ],
       },
       {
@@ -241,6 +259,7 @@ export const posts: Post[] = [
         blocks: [
           "Your site should answer on one address only: https, with or without www, but not all four combinations. The others should redirect with a 301.",
           "Each page should have a canonical tag pointing to its own preferred URL. This stops duplicate versions, such as URLs with tracking parameters, from competing with each other.",
+          { fig: "canonical", w: 720, h: 420, alt: "Canonical URLs: http and www versions redirect with a 301 to one https address, and the canonical tag handles URLs with tracking parameters", caption: "Every page should answer on one address only." },
         ],
       },
       {
@@ -285,6 +304,7 @@ export const posts: Post[] = [
         h: "10. Keep watching in Search Console",
         blocks: [
           "Technical SEO isn't a one-time job. Plugin updates, redesigns and new pages break things quietly. Check the Pages, Core Web Vitals and Performance reports in Search Console every month.",
+          { fig: "checklist", w: 720, h: 420, alt: "Technical SEO checklist for small business websites: indexable pages, robots.txt, XML sitemap, one URL per page, titles and headings, internal links, structured data, no broken links, mobile and speed, Search Console", caption: "The whole checklist on one page." },
           { tip: "Not sure where your site stands? A [free website audit](/free-audit/) covers this checklist along with speed and tracking." },
         ],
       },
@@ -292,6 +312,7 @@ export const posts: Post[] = [
   },
   {
     slug: "track-leads-with-ga4-and-google-tag-manager",
+    coverAlt: "Lead tracking with GA4 and Google Tag Manager: form, phone, email and booking actions flowing into GA4 key events",
     title: "How to track leads with GA4 and Google Tag Manager: forms, calls and bookings",
     description:
       "Set up lead tracking in Google Analytics 4 with Google Tag Manager: form submissions, phone and email clicks, and booking tools like Calendly, marked as key events.",
@@ -309,6 +330,7 @@ export const posts: Post[] = [
           "Before touching any tags, list the actions that mean someone wants to do business with you. For most service businesses that is:",
           { ul: ["A contact or quote form sent", "A tap on the phone number", "A click on the email address", "A booked call or appointment", "A WhatsApp or chat started"] },
           "Each of these becomes an event in GA4. The most important ones get marked as **key events** (what GA4 used to call conversions).",
+          { fig: "flow", w: 720, h: 400, alt: "GA4 lead tracking flow: a visitor action fires a Google Tag Manager trigger, which sends a GA4 event such as generate_lead, marked as a key event", caption: "Every lead action becomes a GA4 event, and the important ones become key events." },
         ],
       },
       {
@@ -349,6 +371,7 @@ export const posts: Post[] = [
         blocks: [
           "If the booking widget is embedded on your page, Calendly sends a message to the page when someone completes a booking. A small listener can catch the `calendly.event_scheduled` message and send a `generate_lead` event to GA4.",
           "If the button sends people to the booking tool's own site instead, track the click on that link, and use the tool's own redirect-after-booking setting to send people to a thank-you page you control.",
+          { fig: "triggers", w: 720, h: 460, alt: "Google Tag Manager triggers for lead tracking: thank-you message for forms, tel: link clicks for phone, mailto: link clicks for email and the Calendly booking message", caption: "One trigger for each kind of lead." },
         ],
       },
       {
@@ -362,6 +385,7 @@ export const posts: Post[] = [
               "If you run Google Ads, import those key events so campaigns optimise for real leads.",
             ],
           },
+          { fig: "test", w: 720, h: 360, alt: "Testing GA4 lead tracking: GTM Preview mode, then GA4 DebugView, then marking lead events as key events in GA4 Admin", caption: "Test every trigger before you trust the numbers." },
         ],
       },
       {

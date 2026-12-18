@@ -20,6 +20,7 @@ import Footer from "@/components/Footer";
 import AuditCta from "@/components/AuditCta";
 import JsonLd from "@/components/JsonLd";
 import { posts } from "@/content/posts";
+import PostThumbList from "@/components/PostThumbList";
 import { abs, person } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -269,13 +270,7 @@ export default function Home() {
               Guides on speed, SEO and tracking. <Link href="/blog/">All articles</Link>
             </p>
           </header>
-          <ul className="post-list post-list-small">
-            {posts.slice(0, 4).map((p) => (
-              <li key={p.slug}>
-                <Link href={`/blog/${p.slug}/`}>{p.title}</Link>
-              </li>
-            ))}
-          </ul>
+          <PostThumbList list={posts.slice(0, 4)} />
         </div>
       </section>
 
