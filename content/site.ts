@@ -13,7 +13,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/saifali-webdev",
   url: "https://saifali-webdev.vercel.app",
   // Google Analytics 4 Measurement ID, like "G-ABC123XYZ". Empty = no analytics loaded.
-  ga4Id: "",
+  ga4Id: "G-W2NKEB0YM5",
   // Google Search Console "HTML tag" verification code (only the content="..." value).
   googleVerification: "jK9zHJG2BQPMleKJKzHOB842KlUWrsYDwLtgck8WNQU",
 };
