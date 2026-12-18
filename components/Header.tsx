@@ -5,9 +5,8 @@ export default function Header() {
   return (
     <header className="header">
       <div className="wrap header-inner">
-        <Link href="/" className="brand">
-          <span className="brand-mark" aria-hidden="true">SA</span>
-          <span>{site.name}</span>
+        <Link href="/" className="brand" aria-label={`${site.name}, home`}>
+          {site.name}
         </Link>
         <nav aria-label="Main">
           <ul>

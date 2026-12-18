@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/bodoni-moda/opsz.css";
+import "@fontsource-variable/bodoni-moda/opsz-italic.css";
 import "./globals.css";
 import { site } from "@/content/site";
 import Header from "@/components/Header";
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060B16",
+  themeColor: "#17120E",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -41,8 +43,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <div className="scrollbar" aria-hidden="true" />
-        <div className="spotlight" aria-hidden="true" />
         <Header />
         <main id="main">{children}</main>
       </body>

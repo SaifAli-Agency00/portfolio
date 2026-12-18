@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Product cards on a shelf with a shopping cart">
 <title>Product cards on a shelf with a shopping cart</title>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1830"/><stop offset="1" stop-color="#060b16"/></linearGradient>
-<radialGradient id="glow" cx="0.5" cy="0.45" r=".55"><stop offset="0" stop-color="#3fd38a" stop-opacity=".32"/><stop offset="1" stop-color="#3fd38a" stop-opacity="0"/></radialGradient>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd38a"/><stop offset=".5" stop-color="#2fd6f0"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd38a" stop-opacity="0"/><stop offset="1" stop-color="#3fd38a" stop-opacity=".35"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a12"/><stop offset="1" stop-color="#0a0807"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.45" r=".55"><stop offset="0" stop-color="#e9a650" stop-opacity=".32"/><stop offset="1" stop-color="#e9a650" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a650"/><stop offset=".5" stop-color="#5fa8a3"/><stop offset="1" stop-color="#d7c4a0"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a650" stop-opacity="0"/><stop offset="1" stop-color="#e9a650" stop-opacity=".35"/></linearGradient>
 <clipPath id="fc"><rect x="0" y="290" width="640" height="400"/></clipPath>
 </defs>
 <style>
@@ -20,30 +20,30 @@
 <rect width="640" height="400" fill="url(#bg)"/>
 <g clip-path="url(#fc)" stroke="url(#fade)" stroke-width="1"><line x1="320" y1="250" x2="-480" y2="400"/><line x1="320" y1="250" x2="-400" y2="400"/><line x1="320" y1="250" x2="-320" y2="400"/><line x1="320" y1="250" x2="-240" y2="400"/><line x1="320" y1="250" x2="-160" y2="400"/><line x1="320" y1="250" x2="-80" y2="400"/><line x1="320" y1="250" x2="0" y2="400"/><line x1="320" y1="250" x2="80" y2="400"/><line x1="320" y1="250" x2="160" y2="400"/><line x1="320" y1="250" x2="240" y2="400"/><line x1="320" y1="250" x2="320" y2="400"/><line x1="320" y1="250" x2="400" y2="400"/><line x1="320" y1="250" x2="480" y2="400"/><line x1="320" y1="250" x2="560" y2="400"/><line x1="320" y1="250" x2="640" y2="400"/><line x1="320" y1="250" x2="720" y2="400"/><line x1="320" y1="250" x2="800" y2="400"/><line x1="320" y1="250" x2="880" y2="400"/><line x1="320" y1="250" x2="960" y2="400"/><line x1="320" y1="250" x2="1040" y2="400"/><line x1="320" y1="250" x2="1120" y2="400"/><line x1="0" y1="300" x2="640" y2="300"/><line x1="0" y1="318" x2="640" y2="318"/><line x1="0" y1="342" x2="640" y2="342"/><line x1="0" y1="372" x2="640" y2="372"/></g>
 <rect width="640" height="400" fill="url(#glow)"/>
-<rect class="tw" x="60" y="76" width="3" height="3" fill="#3fd38a" style="animation-delay:0.00s"/><rect class="tw" x="150" y="84" width="3" height="3" fill="#98aac6" style="animation-delay:0.37s"/><rect class="tw" x="560" y="60" width="3" height="3" fill="#98aac6" style="animation-delay:0.74s"/><rect class="tw" x="600" y="130" width="3" height="3" fill="#3fd38a" style="animation-delay:1.11s"/><rect class="tw" x="40" y="200" width="3" height="3" fill="#98aac6" style="animation-delay:1.48s"/><rect class="tw" x="590" y="230" width="3" height="3" fill="#98aac6" style="animation-delay:1.85s"/><rect class="tw" x="250" y="30" width="3" height="3" fill="#3fd38a" style="animation-delay:2.22s"/><rect class="tw" x="420" y="36" width="3" height="3" fill="#98aac6" style="animation-delay:2.59s"/><rect class="tw" x="510" y="18" width="3" height="3" fill="#98aac6" style="animation-delay:2.96s"/>
+<rect class="tw" x="60" y="76" width="3" height="3" fill="#e9a650" style="animation-delay:0.00s"/><rect class="tw" x="150" y="84" width="3" height="3" fill="#a69c8d" style="animation-delay:0.37s"/><rect class="tw" x="560" y="60" width="3" height="3" fill="#a69c8d" style="animation-delay:0.74s"/><rect class="tw" x="600" y="130" width="3" height="3" fill="#e9a650" style="animation-delay:1.11s"/><rect class="tw" x="40" y="200" width="3" height="3" fill="#a69c8d" style="animation-delay:1.48s"/><rect class="tw" x="590" y="230" width="3" height="3" fill="#a69c8d" style="animation-delay:1.85s"/><rect class="tw" x="250" y="30" width="3" height="3" fill="#e9a650" style="animation-delay:2.22s"/><rect class="tw" x="420" y="36" width="3" height="3" fill="#a69c8d" style="animation-delay:2.59s"/><rect class="tw" x="510" y="18" width="3" height="3" fill="#a69c8d" style="animation-delay:2.96s"/>
 <g >
-<rect x="120" y="104" width="120" height="164" rx="14" fill="#0e192d" stroke="rgba(146,178,222,.26)" stroke-width="1.5"/>
-<rect x="132" y="116" width="96" height="78" rx="9" fill="#13213a"/>
-<rect x="160" y="145" width="40" height="34" rx="6" fill="#a78bfa"/><path d="M170 145 v-6 a10 10 0 0 1 20 0 v6" fill="none" stroke="#a78bfa" stroke-width="4"/>
-<rect x="132" y="206" width="70" height="8" rx="4" fill="#e9f1fd" opacity=".8"/>
-<rect x="132" y="220" width="42" height="7" rx="3.5" fill="#98aac6" opacity=".6"/>
-<rect x="132" y="238" width="96" height="20" rx="10" fill="#13213a"/></g><g class="fl">
-<rect x="260" y="84" width="120" height="164" rx="14" fill="#0e192d" stroke="#3fd38a" stroke-width="2.5"/>
-<rect x="272" y="96" width="96" height="78" rx="9" fill="#13213a"/>
-<path d="M298 127 L310 113 H330 L342 127 L320 159 Z" fill="#3fd38a"/><path d="M298 127 H342" stroke="#060b16" stroke-opacity=".4" stroke-width="2"/>
-<rect x="272" y="186" width="70" height="8" rx="4" fill="#e9f1fd" opacity=".8"/>
-<rect x="272" y="200" width="42" height="7" rx="3.5" fill="#98aac6" opacity=".6"/>
-<rect x="272" y="218" width="96" height="20" rx="10" fill="#3fd38a"/></g><g >
-<rect x="400" y="104" width="120" height="164" rx="14" fill="#0e192d" stroke="rgba(146,178,222,.26)" stroke-width="1.5"/>
-<rect x="412" y="116" width="96" height="78" rx="9" fill="#13213a"/>
-<path d="M432 169 v-18 l14 -10 l8 10 q18 4 34 10 v8 z" fill="#2fd6f0"/><rect x="432" y="167" width="56" height="6" rx="3" fill="#e9f1fd" opacity=".85"/>
-<rect x="412" y="206" width="70" height="8" rx="4" fill="#e9f1fd" opacity=".8"/>
-<rect x="412" y="220" width="42" height="7" rx="3.5" fill="#98aac6" opacity=".6"/>
-<rect x="412" y="238" width="96" height="20" rx="10" fill="#13213a"/></g>
-<rect x="100" y="284" width="440" height="10" rx="5" fill="#13213a"/>
-<g transform="translate(548 300)"><path d="M-30 -40 h10 l10 40 h40 l8 -28 h-52" fill="none" stroke="#e9f1fd" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-4" cy="10" r="5" fill="#e9f1fd"/><circle cx="24" cy="10" r="5" fill="#e9f1fd"/>
-<g class="co"><circle cx="6" cy="-58" r="9" fill="#ffb547"/><text x="6" y="-54" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#060b16">$</text></g></g>
-<path d="M16 38 V16 H38" fill="none" stroke="#3fd38a" stroke-opacity=".7" stroke-width="2"/><path d="M624 38 V16 H602" fill="none" stroke="#3fd38a" stroke-opacity=".7" stroke-width="2"/><path d="M16 362 V384 H38" fill="none" stroke="#3fd38a" stroke-opacity=".7" stroke-width="2"/><path d="M624 362 V384 H602" fill="none" stroke="#3fd38a" stroke-opacity=".7" stroke-width="2"/>
-<text x="34" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="2.5" fill="#98aac6">STAGE · STORE</text>
-<rect x="34" y="52" width="38" height="3" rx="1.5" fill="#3fd38a"/>
+<rect x="120" y="104" width="120" height="164" rx="14" fill="#1f1914" stroke="rgba(233,210,170,.22)" stroke-width="1.5"/>
+<rect x="132" y="116" width="96" height="78" rx="9" fill="#2a221b"/>
+<rect x="160" y="145" width="40" height="34" rx="6" fill="#d7c4a0"/><path d="M170 145 v-6 a10 10 0 0 1 20 0 v6" fill="none" stroke="#d7c4a0" stroke-width="4"/>
+<rect x="132" y="206" width="70" height="8" rx="4" fill="#f1ebdf" opacity=".8"/>
+<rect x="132" y="220" width="42" height="7" rx="3.5" fill="#a69c8d" opacity=".6"/>
+<rect x="132" y="238" width="96" height="20" rx="10" fill="#2a221b"/></g><g class="fl">
+<rect x="260" y="84" width="120" height="164" rx="14" fill="#1f1914" stroke="#e9a650" stroke-width="2.5"/>
+<rect x="272" y="96" width="96" height="78" rx="9" fill="#2a221b"/>
+<path d="M298 127 L310 113 H330 L342 127 L320 159 Z" fill="#e9a650"/><path d="M298 127 H342" stroke="#0a0807" stroke-opacity=".4" stroke-width="2"/>
+<rect x="272" y="186" width="70" height="8" rx="4" fill="#f1ebdf" opacity=".8"/>
+<rect x="272" y="200" width="42" height="7" rx="3.5" fill="#a69c8d" opacity=".6"/>
+<rect x="272" y="218" width="96" height="20" rx="10" fill="#e9a650"/></g><g >
+<rect x="400" y="104" width="120" height="164" rx="14" fill="#1f1914" stroke="rgba(233,210,170,.22)" stroke-width="1.5"/>
+<rect x="412" y="116" width="96" height="78" rx="9" fill="#2a221b"/>
+<path d="M432 169 v-18 l14 -10 l8 10 q18 4 34 10 v8 z" fill="#5fa8a3"/><rect x="432" y="167" width="56" height="6" rx="3" fill="#f1ebdf" opacity=".85"/>
+<rect x="412" y="206" width="70" height="8" rx="4" fill="#f1ebdf" opacity=".8"/>
+<rect x="412" y="220" width="42" height="7" rx="3.5" fill="#a69c8d" opacity=".6"/>
+<rect x="412" y="238" width="96" height="20" rx="10" fill="#2a221b"/></g>
+<rect x="100" y="284" width="440" height="10" rx="5" fill="#2a221b"/>
+<g transform="translate(548 300)"><path d="M-30 -40 h10 l10 40 h40 l8 -28 h-52" fill="none" stroke="#f1ebdf" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-4" cy="10" r="5" fill="#f1ebdf"/><circle cx="24" cy="10" r="5" fill="#f1ebdf"/>
+<g class="co"><circle cx="6" cy="-58" r="9" fill="#f0c27a"/><text x="6" y="-54" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#0a0807">$</text></g></g>
+<path d="M16 38 V16 H38" fill="none" stroke="#e9a650" stroke-opacity=".7" stroke-width="2"/><path d="M624 38 V16 H602" fill="none" stroke="#e9a650" stroke-opacity=".7" stroke-width="2"/><path d="M16 362 V384 H38" fill="none" stroke="#e9a650" stroke-opacity=".7" stroke-width="2"/><path d="M624 362 V384 H602" fill="none" stroke="#e9a650" stroke-opacity=".7" stroke-width="2"/>
+<text x="34" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="2.5" fill="#a69c8d">SCENE · STORE</text>
+<rect x="34" y="52" width="38" height="3" rx="1.5" fill="#e9a650"/>
 </svg>

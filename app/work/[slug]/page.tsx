@@ -33,7 +33,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                 {c.kind === "plugin" ? "All projects" : "All work"}
               </Link>
               <p className="case-cat">
-                <b>{c.kind === "plugin" ? "Side quest" : `Mission ${String(index + 1).padStart(2, "0")}`}</b>
+                <b>{c.kind === "plugin" ? "My own plugin" : "Client project"}</b>
                 {c.category}
               </p>
               <h1 className="case-title">{c.title}</h1>
@@ -57,7 +57,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                 </div>
               </dl>
             </div>
-            <div className="case-visual glow" data-tilt>
+            <div className="case-visual">
               <img
                 src={`/art/case-${c.kind}.svg`}
                 alt=""
@@ -71,7 +71,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         </header>
 
         <div className="wrap case-body">
-          <section className="case-block" data-reveal>
+          <section className="case-block">
             <h2>The problem</h2>
             <ul className="dashes">
               {c.challenges.map((x) => (
@@ -80,7 +80,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
             </ul>
           </section>
 
-          <section className="case-block" data-reveal>
+          <section className="case-block">
             <h2>{c.solutionsHeading ?? "What I did"}</h2>
             <ul className="checks">
               {c.solutions.map((x) => (
@@ -90,8 +90,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           </section>
 
           {c.results && (
-            <section className="case-block case-wide" data-reveal>
-              <p className="kicker">Score</p>
+            <section className="case-block case-wide">
               <h2>Verified results</h2>
               <div className="results">
                 {c.results.map((r) => {
@@ -118,7 +117,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           )}
 
           {c.events && (
-            <section className="case-block case-wide" data-reveal>
+            <section className="case-block case-wide">
               <h2>Events tracked</h2>
               <ul className="events">
                 {c.events.map((e) => (
@@ -131,7 +130,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           )}
 
           {c.reviewed && (
-            <section className="case-block case-wide" data-reveal>
+            <section className="case-block case-wide">
               <h2>Metrics reviewed</h2>
               <ul className="tags">
                 {c.reviewed.map((e) => (
@@ -141,7 +140,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
             </section>
           )}
 
-          <section className="case-block case-wide case-outcome glow" data-reveal>
+          <section className="case-block case-wide case-outcome">
             <h2>Outcome</h2>
             <p>{c.outcome}</p>
             <h3>My role</h3>

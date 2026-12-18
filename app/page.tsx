@@ -11,7 +11,6 @@ import {
   site,
   skills,
 } from "@/content/site";
-import HeroConsole from "@/components/HeroConsole";
 import WorkIndex from "@/components/WorkIndex";
 import Projects from "@/components/Projects";
 import Footer from "@/components/Footer";
@@ -19,107 +18,75 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="hero-bg" aria-hidden="true">
-          <span className="orb orb-a" />
-          <span className="orb orb-b" />
-          <span className="floor" />
-        </div>
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <ul className="hud" aria-label="Profile">
-              <li>
-                <span>Player</span>
-                {site.name}
-              </li>
-              <li>
-                <span>Class</span>
-                {site.role}
-              </li>
-              <li>
-                <span>Base</span>
-                {site.location}
-              </li>
-            </ul>
-            <h1 className="hero-title">
-              {hero.lines.map((line, i) => (
-                <span className="line" key={line}>
-                  <span style={{ animationDelay: `${150 + i * 140}ms` }}>{line}</span>
-                </span>
-              ))}
-            </h1>
-            <p className="hero-intro">{hero.intro}</p>
-            <p className="hero-detail">{hero.detail}</p>
-            <div className="actions">
-              <Link className="btn btn-start" href="#work">
-                <span className="btn-play" aria-hidden="true" />
-                View my projects
-              </Link>
-              <a className="btn btn-ghost" href={site.calendly} target="_blank" rel="noopener noreferrer">
-                Book a call
-              </a>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <HeroConsole />
+      {/* Opening title card. The load time in the corner is measured by public/fx.js. */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-frame">
+          <p className="hero-place">{site.location}</p>
+          <h1 className="hero-title" id="hero-title">
+            {site.name}
+          </h1>
+          <p className="hero-sub">
+            {hero.lines.map((line) => (
+              <span key={line}>{line} </span>
+            ))}
+          </p>
+          <p className="hero-intro">{hero.intro}</p>
+          <div className="actions">
+            <Link className="btn" href="#work">
+              See my work
+            </Link>
+            <a className="btn btn-quiet" href={site.calendly} target="_blank" rel="noopener noreferrer">
+              Book a call
+            </a>
           </div>
         </div>
+        <p className="hero-time" aria-live="polite">
+          <span className="hero-time-label">This page loaded in</span>
+          <span data-loadtime suppressHydrationWarning>
+            a moment
+          </span>
+        </p>
       </section>
 
-      <div className="marquee" aria-label="Platforms and tools I work with">
-        <div className="marquee-track">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1}>
-              {platforms.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      <section className="platforms" aria-label="Platforms and tools I work with">
+        <p>
+          <span className="platforms-lead">{hero.detail}</span>
+          <span className="platforms-list">{platforms.join(", ")}.</span>
+        </p>
+      </section>
 
       <section className="section" id="work" aria-labelledby="work-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <div>
-              <p className="kicker">01 / Missions</p>
-              <h2 id="work-title">Selected work</h2>
-            </div>
+          <header className="section-head">
+            <h2 id="work-title">Selected work</h2>
             <p>
               Client projects across healthcare, energy, real estate and e-commerce. Every client is
-              anonymized.
+              kept anonymous.
             </p>
-          </div>
+          </header>
           <WorkIndex items={caseStudies.filter((c) => c.kind !== "plugin")} />
         </div>
       </section>
 
-      <section className="section section-soft" id="projects" aria-labelledby="projects-title">
+      <section className="section" id="projects" aria-labelledby="projects-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <div>
-              <p className="kicker">02 / Side quests</p>
-              <h2 id="projects-title">Things I build for myself</h2>
-            </div>
-            <p>My own tools and plugins, built outside client work.</p>
-          </div>
+          <header className="section-head">
+            <h2 id="projects-title">Things I build for myself</h2>
+            <p>My own tools and plugins, made outside client work.</p>
+          </header>
           <Projects items={projects} />
         </div>
       </section>
 
-      <section className="section section-ink" id="services" aria-labelledby="services-title">
+      <section className="section" id="services" aria-labelledby="services-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <div>
-              <p className="kicker">03 / Abilities</p>
-              <h2 id="services-title">What I can do for you</h2>
-            </div>
+          <header className="section-head">
+            <h2 id="services-title">What I can do for you</h2>
             <p>From a new site to the tracking and speed work behind an existing one.</p>
-          </div>
-          <div className="services" data-reveal>
-            {services.map((s, i) => (
-              <article className="service glow" key={s.title} style={{ transitionDelay: `${i * 90}ms` }}>
-                <p className="service-num">Ability {String(i + 1).padStart(2, "0")}</p>
+          </header>
+          <div className="services">
+            {services.map((s) => (
+              <article className="service" key={s.title}>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 <ul>
@@ -135,48 +102,42 @@ export default function Home() {
 
       <section className="section" id="about" aria-labelledby="about-title">
         <div className="wrap about">
-          <div className="about-text" data-reveal>
-            <p className="kicker">04 / Player profile</p>
+          <div className="about-text">
             <h2 id="about-title">About me</h2>
             {about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
-          <div className="about-side" data-reveal>
-            <img
-              className="player-art"
-              src="/art/player.svg"
-              alt="Pixel-art avatar of Saif at his laptop"
-              width={320}
-              height={380}
-              loading="lazy"
-              decoding="async"
-              data-tilt
-            />
-          <div className="about-list glow">
-            <p className="kicker">Daily quests</p>
+          <aside className="about-side">
+            <figure className="still">
+              <img
+                src="/art/player.svg"
+                alt="Illustration of Saif at his laptop"
+                width={320}
+                height={380}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Saif, at work in Karachi</figcaption>
+            </figure>
             <h3>What I do day to day</h3>
             <ul className="checks">
               {about.doing.map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ul>
-          </div>
-          </div>
+          </aside>
         </div>
       </section>
 
-      <section className="section section-soft" aria-labelledby="exp-title">
+      <section className="section" aria-labelledby="exp-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <div>
-              <p className="kicker">05 / Journey</p>
-              <h2 id="exp-title">Experience</h2>
-            </div>
-          </div>
+          <header className="section-head">
+            <h2 id="exp-title">Experience</h2>
+          </header>
           <div className="timeline">
-            <article className="timeline-item" data-reveal>
-              <p className="timeline-when"><span>Level up</span>Now</p>
+            <article className="timeline-item">
+              <p className="timeline-when">Now</p>
               <div>
                 <h3>
                   {experience.title}
@@ -190,8 +151,8 @@ export default function Home() {
                 </ul>
               </div>
             </article>
-            <article className="timeline-item" data-reveal>
-              <p className="timeline-when"><span>Side quest</span>Studying</p>
+            <article className="timeline-item">
+              <p className="timeline-when">Studying</p>
               <div>
                 <h3>
                   {education.degree}
@@ -207,25 +168,14 @@ export default function Home() {
 
       <section className="section" aria-labelledby="skills-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <div>
-              <p className="kicker">06 / Inventory</p>
-              <h2 id="skills-title">Tools and skills</h2>
-            </div>
-          </div>
+          <header className="section-head">
+            <h2 id="skills-title">Tools and skills</h2>
+          </header>
           <dl className="skills">
             {skills.map((g) => (
-              <div className="skill-group" key={g.group} data-reveal>
+              <div className="skill-group" key={g.group}>
                 <dt>{g.group}</dt>
-                <dd>
-                  <ul className="tags">
-                    {g.items.map((it, i) => (
-                      <li key={it} style={{ transitionDelay: `${i * 35}ms` }}>
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
+                <dd>{g.items.join(", ")}</dd>
               </div>
             ))}
           </dl>

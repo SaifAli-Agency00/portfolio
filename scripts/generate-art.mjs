@@ -8,19 +8,21 @@ const OUT = join(process.cwd(), "public", "art");
 mkdirSync(OUT, { recursive: true });
 
 const C = {
-  bg: "#060b16",
-  bg2: "#0a1222",
-  panel: "#0e192d",
-  panel2: "#13213a",
-  line: "rgba(146,178,222,.26)",
-  text: "#e9f1fd",
-  muted: "#98aac6",
-  dim: "#6b7f9f",
-  neon: "#3fd38a",
-  cyan: "#2fd6f0",
-  violet: "#a78bfa",
-  amber: "#ffb547",
-  red: "#ff5d73",
+  // Warm projection-room tones with a teal and tungsten grade, to match the site.
+  bg: "#0a0807",
+  bg2: "#14100c",
+  panel: "#1f1914",
+  panel2: "#2a221b",
+  line: "rgba(233,210,170,.22)",
+  text: "#f1ebdf",
+  muted: "#a69c8d",
+  dim: "#7a7064",
+  neon: "#e9a650",
+  cyan: "#5fa8a3",
+  violet: "#d7c4a0",
+  amber: "#f0c27a",
+  red: "#c4402c",
+  top: "#241a12",
 };
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 const W = 640;
@@ -55,7 +57,7 @@ function frame({ label, accent, glowAt = [320, 190], body, style = "", title }) 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${title}">
 <title>${title}</title>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1830"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.top}"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
 <radialGradient id="glow" cx="${glowAt[0] / W}" cy="${glowAt[1] / H}" r=".55"><stop offset="0" stop-color="${accent}" stop-opacity=".32"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.neon}"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}"/></linearGradient>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${accent}" stop-opacity="0"/><stop offset="1" stop-color="${accent}" stop-opacity=".35"/></linearGradient>
@@ -92,7 +94,7 @@ const art = {};
 // 1. Website development: a page being assembled block by block.
 art["case-build"] = frame({
   title: "A website being built block by block",
-  label: "STAGE · BUILD",
+  label: "SCENE · BUILD",
   accent: C.cyan,
   style: `.dr{animation:dr 3.2s cubic-bezier(.22,1,.36,1) infinite}@keyframes dr{0%{transform:translateY(-70px);opacity:0}25%,80%{transform:translateY(0);opacity:1}100%{opacity:0}}`,
   body: `<g class="fl">${win(150, 70, 340, 226)}
@@ -124,7 +126,7 @@ art["case-build"] = frame({
     .join("");
   art["case-speed"] = frame({
     title: "A speed gauge moving into the fast zone",
-    label: "STAGE · SPEED",
+    label: "SCENE · SPEED",
     accent: C.neon,
     glowAt: [320, 230],
     style: `.nd{transform-origin:${cx}px ${cy}px;animation:nd 3.6s cubic-bezier(.22,1,.36,1) infinite}@keyframes nd{0%,8%{transform:rotate(-78deg)}45%,85%{transform:rotate(58deg)}100%{transform:rotate(-78deg)}}
@@ -160,7 +162,7 @@ ${streaks}
     .join("");
   art["case-tracking"] = frame({
     title: "Form, call, email and chat clicks flowing into an events dashboard",
-    label: "STAGE · TRACKING",
+    label: "SCENE · TRACKING",
     accent: C.violet,
     glowAt: [300, 194],
     style: `.bar{transform-box:fill-box;transform-origin:50% 100%;animation:bar 3s cubic-bezier(.22,1,.36,1) infinite}@keyframes bar{0%{transform:scaleY(.15)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}`,
@@ -204,7 +206,7 @@ ${shape(x + 60, y + 51, color)}
   const shoe = (x, y, c) => `<path d="M${x - 28} ${y + 14} v-18 l14 -10 l8 10 q18 4 34 10 v8 z" fill="${c}"/><rect x="${x - 28}" y="${y + 12}" width="56" height="6" rx="3" fill="${C.text}" opacity=".85"/>`;
   art["case-store"] = frame({
     title: "Product cards on a shelf with a shopping cart",
-    label: "STAGE · STORE",
+    label: "SCENE · STORE",
     accent: C.neon,
     glowAt: [320, 180],
     style: `.co{animation:co 1.8s ease-in-out infinite}@keyframes co{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}`,
@@ -218,7 +220,7 @@ ${shape(x + 60, y + 51, color)}
 // 5. UX / behaviour analytics: a heatmap with a cursor path and click ripples.
 art["case-ux"] = frame({
   title: "A page heatmap with a cursor path and clicks",
-  label: "STAGE · INSIGHT",
+  label: "SCENE · INSIGHT",
   accent: C.amber,
   glowAt: [300, 170],
   style: `.dp{stroke-dasharray:6 8;animation:dp 1.4s linear infinite}@keyframes dp{to{stroke-dashoffset:-28}}`,
@@ -242,7 +244,7 @@ ${win(130, 64, 380, 252)}
 // 6. Landing page: a phone with a glowing call-to-action and arrows pointing in.
 art["case-landing"] = frame({
   title: "A mobile landing page with a glowing call-to-action button",
-  label: "STAGE · LANDING",
+  label: "SCENE · LANDING",
   accent: C.neon,
   glowAt: [320, 300],
   style: `.ar{animation:ar 1.6s ease-in-out infinite}@keyframes ar{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}.al{animation:al 1.6s ease-in-out infinite}@keyframes al{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}`,
@@ -266,7 +268,7 @@ art["case-landing"] = frame({
 // 7. Technical SEO: a clean site tree, a magnifier and climbing rank bars.
 art["case-seo"] = frame({
   title: "A tidy site structure under a magnifying glass with rising bars",
-  label: "STAGE · SEO",
+  label: "SCENE · SEO",
   accent: C.cyan,
   glowAt: [300, 180],
   style: `.ln{stroke-dasharray:200;stroke-dashoffset:200;animation:ln 4s ease-in-out infinite}@keyframes ln{0%{stroke-dashoffset:200}35%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:200}}
@@ -289,7 +291,7 @@ ${[180, 250, 350, 420].map((x) => `<rect x="${x - 22}" y="246" width="44" height
 // 8. Smart Media Optimizer: a heavy image squeezed into a light WebP.
 art["case-plugin"] = frame({
   title: "A large image compressed into a small WebP file",
-  label: "SIDE QUEST · PLUGIN",
+  label: "PROJECT · PLUGIN",
   accent: C.violet,
   glowAt: [320, 190],
   style: `.gr{transform-origin:320px 190px;animation:gr 4s linear infinite}@keyframes gr{to{transform:rotate(360deg)}}
@@ -316,7 +318,7 @@ art["case-plugin"] = frame({
   const circ = 2 * Math.PI * r;
   art["project-perfpilot"] = frame({
     title: "PerfPilot: a speed score ring with a plane flying around it and a ranked list of fixes",
-    label: "SIDE QUEST · PERFPILOT",
+    label: "PROJECT · PERFPILOT",
     accent: C.neon,
     glowAt: [300, 200],
     style: `.ring{stroke-dasharray:${circ.toFixed(1)};animation:ring 4s cubic-bezier(.22,1,.36,1) infinite}@keyframes ring{0%{stroke-dashoffset:${circ.toFixed(1)}}45%,90%{stroke-dashoffset:${(circ * 0.08).toFixed(1)}}100%{stroke-dashoffset:${circ.toFixed(1)}}}
@@ -341,7 +343,7 @@ art["case-plugin"] = frame({
 // 10. Nexa AI: a chat widget answering, with a lead captured.
 art["project-nexa"] = frame({
   title: "Nexa AI: a website chat window answering a visitor and capturing a lead",
-  label: "SIDE QUEST · NEXA AI",
+  label: "PROJECT · NEXA AI",
   accent: C.violet,
   glowAt: [320, 200],
   style: `.dt{animation:dt 1.2s ease-in-out infinite}@keyframes dt{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
@@ -365,8 +367,8 @@ ${[0, 1, 2].map((i) => `<circle class="dt" cx="${190 + i * 20}" cy="249" r="5" f
 // 11. The player card: a pixel-art developer behind a laptop.
 {
   const P = {
-    H: "#16203a", h: "#2f4677", S: "#c98b5e", s: "#a56c45", E: "#060b16", M: "#6e3f27",
-    W: "#e9f1fd", B: "#a78bfa", b: "#7c5fe0", C: "#2fd6f0", L: "#98aac6", l: "#2a3a5e", G: "#3fd38a",
+    H: "#2b1f17", h: "#4a3626", S: "#c98b5e", s: "#a56c45", E: "#0a0807", M: "#6e3f27",
+    W: "#f1ebdf", B: "#5fa8a3", b: "#3f7c78", C: "#e9a650", L: "#a69c8d", l: "#3a3028", G: "#e9a650",
   };
   const map = [
     "......HHHHHHHH......",
@@ -412,21 +414,18 @@ ${[0, 1, 2].map((i) => `<circle class="dt" cx="${190 + i * 20}" cy="249" r="5" f
 <title>Pixel-art avatar of Saif at his laptop</title>
 <defs><radialGradient id="gl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="${C.violet}" stop-opacity=".35"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.neon}"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}"/></linearGradient>
-<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(146,178,222,.08)"/></pattern></defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(233,210,170,.07)"/></pattern></defs>
 <style>${baseStyle}
 .bob{animation:bob 1.2s steps(2) infinite}@keyframes bob{50%{transform:translateY(4px)}}
 .eye{animation:eye 4s steps(1) infinite}@keyframes eye{0%,92%{opacity:1}94%,98%{opacity:0}}</style>
 <rect width="320" height="380" rx="20" fill="${C.panel}"/>
 <rect width="320" height="380" rx="20" fill="url(#grid)"/>
 <rect width="320" height="380" rx="20" fill="url(#gl)"/>
-<text x="24" y="38" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="2.5" fill="${C.neon}">PLAYER 1</text>
-<text x="296" y="38" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${C.muted}">LV. DEV</text>
+<text x="24" y="38" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="2.5" fill="${C.neon}">TAKE 01</text>
+<text x="296" y="38" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${C.muted}">KARACHI</text>
 <rect x="40" y="56" width="10" height="10" fill="${C.amber}" class="tw"/><rect x="272" y="88" width="8" height="8" fill="${C.cyan}" class="tw" style="animation-delay:.8s"/><rect x="260" y="200" width="6" height="6" fill="${C.neon}" class="tw" style="animation-delay:1.5s"/>
 <g class="bob"><g transform="translate(40 58)" shape-rendering="crispEdges">${rects}</g></g>
-<rect x="24" y="334" width="36" height="12" rx="3" fill="${C.red}"/><text x="42" y="344" text-anchor="middle" font-family="${MONO}" font-size="9" font-weight="700" fill="${C.bg}">HP</text>
-<rect x="66" y="334" width="230" height="12" rx="6" fill="${C.bg2}"/><rect x="66" y="334" width="210" height="12" rx="6" fill="${C.red}"/>
-<rect x="24" y="352" width="36" height="12" rx="3" fill="${C.neon}"/><text x="42" y="362" text-anchor="middle" font-family="${MONO}" font-size="9" font-weight="700" fill="${C.bg}">XP</text>
-<rect x="66" y="352" width="230" height="12" rx="6" fill="${C.bg2}"/><rect x="66" y="352" width="168" height="12" rx="6" fill="url(#g)"/>
+<rect x="0" y="332" width="320" height="30" fill="${C.bg}"/><rect x="30" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="54" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="78" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="102" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="126" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="150" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="174" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="198" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="222" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="246" y="342" width="12" height="9" rx="2" fill="${C.panel}"/><rect x="270" y="342" width="12" height="9" rx="2" fill="${C.panel}"/>
 </svg>`;
   art["player"] = svg;
   // Kept for the social share picture, which places the sprite itself.
@@ -434,25 +433,19 @@ ${[0, 1, 2].map((i) => `<circle class="dt" cx="${190 + i * 20}" cy="249" r="5" f
 }
 
 // 12. The picture shown when the site is shared (public/og.png is a 1200x630 screenshot of og.svg).
+// A letterboxed title card, like the top of the home page.
 {
-  const sprite = art.__sprite;
   delete art.__sprite;
-  let floor = "";
-  for (let x = -600; x <= 1800; x += 100) floor += `<line x1="600" y1="380" x2="${x}" y2="630"/>`;
-  [450, 480, 520, 575].forEach((y) => (floor += `<line x1="0" y1="${y}" x2="1200" y2="${y}"/>`));
+  const SERIF = "Bodoni Moda Variable, Didot, Georgia, serif";
   art["og"] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1830"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.neon}"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}"/></linearGradient>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.cyan}" stop-opacity="0"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".35"/></linearGradient>
-<radialGradient id="gl" cx=".78" cy=".45" r=".5"><stop offset="0" stop-color="${C.violet}" stop-opacity=".4"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
-<clipPath id="fc"><rect x="0" y="430" width="1200" height="200"/></clipPath></defs>
-<rect width="1200" height="630" fill="url(#bg)"/><g clip-path="url(#fc)" stroke="url(#fade)">${floor}</g><rect width="1200" height="630" fill="url(#gl)"/>
-<text x="80" y="120" font-family="${MONO}" font-size="22" font-weight="700" letter-spacing="5" fill="${C.neon}">PLAYER 1 · READY</text>
-<text x="80" y="210" font-family="Schibsted Grotesk Variable, Arial, sans-serif" font-size="84" font-weight="800" fill="${C.text}">Saif Ali</text>
-<text x="80" y="268" font-family="Schibsted Grotesk Variable, Arial, sans-serif" font-size="34" font-weight="600" fill="${C.muted}">Web Developer &amp; Technical SEO</text>
-<rect x="80" y="300" width="460" height="8" rx="4" fill="url(#g)"/>
-<text x="80" y="370" font-family="Schibsted Grotesk Variable, Arial, sans-serif" font-size="28" fill="${C.text}">Fast websites · SEO · Conversion tracking</text>
-<g transform="translate(790 110) scale(1.5)" shape-rendering="crispEdges">${sprite}</g>
+<defs><radialGradient id="beam" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="${C.neon}" stop-opacity=".2"/><stop offset="1" stop-color="${C.neon}" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="630" fill="#17120e"/><rect width="1200" height="630" fill="url(#beam)"/>
+<rect width="1200" height="78" fill="${C.bg}"/><rect y="552" width="1200" height="78" fill="${C.bg}"/>
+<text x="600" y="190" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="30" fill="${C.muted}">Karachi, Pakistan</text>
+<text x="600" y="340" text-anchor="middle" font-family="${SERIF}" font-size="168" font-weight="500" fill="${C.text}">Saif Ali</text>
+<text x="600" y="420" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="38" fill="${C.neon}">Building websites. Improving performance.</text>
+<text x="600" y="470" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="38" fill="${C.neon}">Solving technical problems.</text>
+<text x="600" y="600" text-anchor="middle" font-family="Schibsted Grotesk Variable, Arial, sans-serif" font-size="22" fill="${C.muted}">Web Developer and Technical SEO Specialist</text>
 </svg>`;
 }
 

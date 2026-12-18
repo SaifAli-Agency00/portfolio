@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Nexa AI: a website chat window answering a visitor and capturing a lead">
 <title>Nexa AI: a website chat window answering a visitor and capturing a lead</title>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1830"/><stop offset="1" stop-color="#060b16"/></linearGradient>
-<radialGradient id="glow" cx="0.5" cy="0.5" r=".55"><stop offset="0" stop-color="#a78bfa" stop-opacity=".32"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd38a"/><stop offset=".5" stop-color="#2fd6f0"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity="0"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".35"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a12"/><stop offset="1" stop-color="#0a0807"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r=".55"><stop offset="0" stop-color="#d7c4a0" stop-opacity=".32"/><stop offset="1" stop-color="#d7c4a0" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a650"/><stop offset=".5" stop-color="#5fa8a3"/><stop offset="1" stop-color="#d7c4a0"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7c4a0" stop-opacity="0"/><stop offset="1" stop-color="#d7c4a0" stop-opacity=".35"/></linearGradient>
 <clipPath id="fc"><rect x="0" y="290" width="640" height="400"/></clipPath>
 </defs>
 <style>
@@ -22,21 +22,21 @@
 <rect width="640" height="400" fill="url(#bg)"/>
 <g clip-path="url(#fc)" stroke="url(#fade)" stroke-width="1"><line x1="320" y1="250" x2="-480" y2="400"/><line x1="320" y1="250" x2="-400" y2="400"/><line x1="320" y1="250" x2="-320" y2="400"/><line x1="320" y1="250" x2="-240" y2="400"/><line x1="320" y1="250" x2="-160" y2="400"/><line x1="320" y1="250" x2="-80" y2="400"/><line x1="320" y1="250" x2="0" y2="400"/><line x1="320" y1="250" x2="80" y2="400"/><line x1="320" y1="250" x2="160" y2="400"/><line x1="320" y1="250" x2="240" y2="400"/><line x1="320" y1="250" x2="320" y2="400"/><line x1="320" y1="250" x2="400" y2="400"/><line x1="320" y1="250" x2="480" y2="400"/><line x1="320" y1="250" x2="560" y2="400"/><line x1="320" y1="250" x2="640" y2="400"/><line x1="320" y1="250" x2="720" y2="400"/><line x1="320" y1="250" x2="800" y2="400"/><line x1="320" y1="250" x2="880" y2="400"/><line x1="320" y1="250" x2="960" y2="400"/><line x1="320" y1="250" x2="1040" y2="400"/><line x1="320" y1="250" x2="1120" y2="400"/><line x1="0" y1="300" x2="640" y2="300"/><line x1="0" y1="318" x2="640" y2="318"/><line x1="0" y1="342" x2="640" y2="342"/><line x1="0" y1="372" x2="640" y2="372"/></g>
 <rect width="640" height="400" fill="url(#glow)"/>
-<rect class="tw" x="60" y="76" width="3" height="3" fill="#a78bfa" style="animation-delay:0.00s"/><rect class="tw" x="150" y="84" width="3" height="3" fill="#98aac6" style="animation-delay:0.37s"/><rect class="tw" x="560" y="60" width="3" height="3" fill="#98aac6" style="animation-delay:0.74s"/><rect class="tw" x="600" y="130" width="3" height="3" fill="#a78bfa" style="animation-delay:1.11s"/><rect class="tw" x="40" y="200" width="3" height="3" fill="#98aac6" style="animation-delay:1.48s"/><rect class="tw" x="590" y="230" width="3" height="3" fill="#98aac6" style="animation-delay:1.85s"/><rect class="tw" x="250" y="30" width="3" height="3" fill="#a78bfa" style="animation-delay:2.22s"/><rect class="tw" x="420" y="36" width="3" height="3" fill="#98aac6" style="animation-delay:2.59s"/><rect class="tw" x="510" y="18" width="3" height="3" fill="#98aac6" style="animation-delay:2.96s"/>
-<rect x="150" y="56" width="300" height="276" rx="18" fill="#0e192d" stroke="rgba(146,178,222,.26)" stroke-width="1.5"/>
-<rect x="150" y="56" width="300" height="50" rx="18" fill="#13213a"/><rect x="150" y="88" width="300" height="18" fill="#13213a"/>
-<circle cx="180" cy="81" r="15" fill="url(#g)"/><path class="sp" d="M180 70 L183 78 L191 81 L183 84 L180 92 L177 84 L169 81 L177 78 Z" fill="#060b16"/>
-<rect x="204" y="72" width="70" height="8" rx="4" fill="#e9f1fd" opacity=".85"/><circle cx="210" cy="90" r="3.5" fill="#3fd38a"/><rect x="218" y="87" width="40" height="6" rx="3" fill="#98aac6" opacity=".6"/>
-<rect x="168" y="124" width="170" height="44" rx="14" fill="#13213a"/><rect x="182" y="136" width="130" height="7" rx="3.5" fill="#e9f1fd" opacity=".7"/><rect x="182" y="150" width="96" height="7" rx="3.5" fill="#e9f1fd" opacity=".45"/>
-<rect x="290" y="182" width="142" height="36" rx="14" fill="url(#g)"/><rect x="304" y="196" width="110" height="7" rx="3.5" fill="#060b16" opacity=".55"/>
-<rect x="168" y="232" width="86" height="34" rx="14" fill="#13213a"/>
-<circle class="dt" cx="190" cy="249" r="5" fill="#a78bfa" style="animation-delay:0s"/><circle class="dt" cx="210" cy="249" r="5" fill="#a78bfa" style="animation-delay:0.18s"/><circle class="dt" cx="230" cy="249" r="5" fill="#a78bfa" style="animation-delay:0.36s"/>
-<rect x="168" y="290" width="264" height="28" rx="14" fill="#0a1222" stroke="rgba(146,178,222,.26)"/><circle cx="416" cy="304" r="9" fill="#a78bfa"/>
-<g class="ld"><rect x="404" y="226" width="150" height="62" rx="12" fill="#0e192d" stroke="#3fd38a" stroke-width="2"/>
-<circle cx="428" cy="257" r="13" fill="#3fd38a"/><path d="M421 257 l5 5 l9 -10" fill="none" stroke="#060b16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="450" y="252" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#3fd38a">NEW LEAD</text><rect x="450" y="262" width="80" height="6" rx="3" fill="#98aac6" opacity=".6"/></g>
-<g class="fl" style="animation-delay:-1s"><path d="M520 96 L526 112 L542 118 L526 124 L520 140 L514 124 L498 118 L514 112 Z" fill="#2fd6f0"/><path d="M92 220 L96 230 L106 234 L96 238 L92 248 L88 238 L78 234 L88 230 Z" fill="#a78bfa"/></g>
-<path d="M16 38 V16 H38" fill="none" stroke="#a78bfa" stroke-opacity=".7" stroke-width="2"/><path d="M624 38 V16 H602" fill="none" stroke="#a78bfa" stroke-opacity=".7" stroke-width="2"/><path d="M16 362 V384 H38" fill="none" stroke="#a78bfa" stroke-opacity=".7" stroke-width="2"/><path d="M624 362 V384 H602" fill="none" stroke="#a78bfa" stroke-opacity=".7" stroke-width="2"/>
-<text x="34" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="2.5" fill="#98aac6">SIDE QUEST · NEXA AI</text>
-<rect x="34" y="52" width="38" height="3" rx="1.5" fill="#a78bfa"/>
+<rect class="tw" x="60" y="76" width="3" height="3" fill="#d7c4a0" style="animation-delay:0.00s"/><rect class="tw" x="150" y="84" width="3" height="3" fill="#a69c8d" style="animation-delay:0.37s"/><rect class="tw" x="560" y="60" width="3" height="3" fill="#a69c8d" style="animation-delay:0.74s"/><rect class="tw" x="600" y="130" width="3" height="3" fill="#d7c4a0" style="animation-delay:1.11s"/><rect class="tw" x="40" y="200" width="3" height="3" fill="#a69c8d" style="animation-delay:1.48s"/><rect class="tw" x="590" y="230" width="3" height="3" fill="#a69c8d" style="animation-delay:1.85s"/><rect class="tw" x="250" y="30" width="3" height="3" fill="#d7c4a0" style="animation-delay:2.22s"/><rect class="tw" x="420" y="36" width="3" height="3" fill="#a69c8d" style="animation-delay:2.59s"/><rect class="tw" x="510" y="18" width="3" height="3" fill="#a69c8d" style="animation-delay:2.96s"/>
+<rect x="150" y="56" width="300" height="276" rx="18" fill="#1f1914" stroke="rgba(233,210,170,.22)" stroke-width="1.5"/>
+<rect x="150" y="56" width="300" height="50" rx="18" fill="#2a221b"/><rect x="150" y="88" width="300" height="18" fill="#2a221b"/>
+<circle cx="180" cy="81" r="15" fill="url(#g)"/><path class="sp" d="M180 70 L183 78 L191 81 L183 84 L180 92 L177 84 L169 81 L177 78 Z" fill="#0a0807"/>
+<rect x="204" y="72" width="70" height="8" rx="4" fill="#f1ebdf" opacity=".85"/><circle cx="210" cy="90" r="3.5" fill="#e9a650"/><rect x="218" y="87" width="40" height="6" rx="3" fill="#a69c8d" opacity=".6"/>
+<rect x="168" y="124" width="170" height="44" rx="14" fill="#2a221b"/><rect x="182" y="136" width="130" height="7" rx="3.5" fill="#f1ebdf" opacity=".7"/><rect x="182" y="150" width="96" height="7" rx="3.5" fill="#f1ebdf" opacity=".45"/>
+<rect x="290" y="182" width="142" height="36" rx="14" fill="url(#g)"/><rect x="304" y="196" width="110" height="7" rx="3.5" fill="#0a0807" opacity=".55"/>
+<rect x="168" y="232" width="86" height="34" rx="14" fill="#2a221b"/>
+<circle class="dt" cx="190" cy="249" r="5" fill="#d7c4a0" style="animation-delay:0s"/><circle class="dt" cx="210" cy="249" r="5" fill="#d7c4a0" style="animation-delay:0.18s"/><circle class="dt" cx="230" cy="249" r="5" fill="#d7c4a0" style="animation-delay:0.36s"/>
+<rect x="168" y="290" width="264" height="28" rx="14" fill="#14100c" stroke="rgba(233,210,170,.22)"/><circle cx="416" cy="304" r="9" fill="#d7c4a0"/>
+<g class="ld"><rect x="404" y="226" width="150" height="62" rx="12" fill="#1f1914" stroke="#e9a650" stroke-width="2"/>
+<circle cx="428" cy="257" r="13" fill="#e9a650"/><path d="M421 257 l5 5 l9 -10" fill="none" stroke="#0a0807" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="252" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#e9a650">NEW LEAD</text><rect x="450" y="262" width="80" height="6" rx="3" fill="#a69c8d" opacity=".6"/></g>
+<g class="fl" style="animation-delay:-1s"><path d="M520 96 L526 112 L542 118 L526 124 L520 140 L514 124 L498 118 L514 112 Z" fill="#5fa8a3"/><path d="M92 220 L96 230 L106 234 L96 238 L92 248 L88 238 L78 234 L88 230 Z" fill="#d7c4a0"/></g>
+<path d="M16 38 V16 H38" fill="none" stroke="#d7c4a0" stroke-opacity=".7" stroke-width="2"/><path d="M624 38 V16 H602" fill="none" stroke="#d7c4a0" stroke-opacity=".7" stroke-width="2"/><path d="M16 362 V384 H38" fill="none" stroke="#d7c4a0" stroke-opacity=".7" stroke-width="2"/><path d="M624 362 V384 H602" fill="none" stroke="#d7c4a0" stroke-opacity=".7" stroke-width="2"/>
+<text x="34" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="2.5" fill="#a69c8d">PROJECT · NEXA AI</text>
+<rect x="34" y="52" width="38" height="3" rx="1.5" fill="#d7c4a0"/>
 </svg>

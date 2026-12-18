@@ -5,13 +5,10 @@ import type { Project } from "@/content/site";
 export default function Projects({ items }: { items: Project[] }) {
   return (
     <div className="projects">
-      {items.map((p, i) => (
-        <article className="project glow" key={p.name} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
-          <div className="project-art" data-tilt>
-            <img src={p.art} alt="" width={640} height={400} loading="lazy" decoding="async" />
-            <span className={`project-status is-${p.status.toLowerCase().replace(/\s+/g, "-")}`}>{p.status}</span>
-          </div>
-          <p className="service-num">Side quest {String(i + 1).padStart(2, "0")}</p>
+      {items.map((p) => (
+        <article className="project" key={p.name}>
+          <img className="project-art" src={p.art} alt="" width={640} height={400} loading="lazy" decoding="async" />
+          <p className={`project-status is-${p.status.toLowerCase().replace(/\s+/g, "-")}`}>{p.status}</p>
           <h3>{p.name}</h3>
           <p className="project-tagline">{p.tagline}</p>
           <ul className="checks">
@@ -19,21 +16,15 @@ export default function Projects({ items }: { items: Project[] }) {
               <li key={pt}>{pt}</li>
             ))}
           </ul>
-          <ul className="tags">
-            {p.stack.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
+          <p className="project-stack">Built with {p.stack.join(", ")}</p>
           {p.link &&
             (p.link.external ? (
               <a className="project-link" href={p.link.href} target="_blank" rel="noopener noreferrer">
                 {p.link.label}
-                <span aria-hidden="true"> ↗</span>
               </a>
             ) : (
               <Link className="project-link" href={p.link.href}>
                 {p.link.label}
-                <span aria-hidden="true"> →</span>
               </Link>
             ))}
         </article>

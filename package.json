@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
