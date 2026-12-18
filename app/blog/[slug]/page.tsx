@@ -5,6 +5,7 @@ import { getPost, posts, type Block } from "@/content/posts";
 import { site } from "@/content/site";
 import { abs, breadcrumbs, person } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import { servicePages } from "@/content/servicePages";
 import Rich from "@/components/Rich";
 import AuditCta from "@/components/AuditCta";
 import Footer from "@/components/Footer";
@@ -53,6 +54,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const p = getPost(slug);
   if (!p) notFound();
   const others = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const service = servicePages.find((sp) => sp.posts[0] === p.slug) ?? servicePages.find((sp) => sp.posts.includes(p.slug));
 
   return (
     <>
@@ -100,6 +102,11 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           ))}
           <p className="post-author">
             Written by <Link href="/#about">{site.name}</Link>, a web developer and technical SEO specialist in {site.location}.
+            {service && (
+              <>
+                {" "}Want this done for you? See my <Link href={`/services/${service.slug}/`}>{service.name.toLowerCase()} service</Link>.
+              </>
+            )}
           </p>
         </div>
       </article>

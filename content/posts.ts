@@ -201,7 +201,7 @@ export const posts: Post[] = [
     slug: "technical-seo-checklist-small-business",
     title: "A technical SEO checklist for small business websites",
     description:
-      "A practical technical SEO checklist for small business sites: indexing, robots.txt, sitemaps, canonicals, titles, structured data, internal links, speed and Search Console.",
+      "A practical technical SEO checklist for small business sites: indexing, sitemaps, canonicals, titles, structured data, internal links and speed.",
     date: "2026-12-18",
     minutes: 8,
     tags: ["SEO"],

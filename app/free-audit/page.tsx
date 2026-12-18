@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 
 const title = "Free website audit: speed, technical SEO and tracking";
 const description =
-  "Book a free website audit with Saif Ali. I check your site's speed and Core Web Vitals, technical SEO and GA4 lead tracking, then tell you what to fix first. WordPress, Shopify, Kajabi, Webflow and more.";
+  "Book a free website audit: I check your site's speed, Core Web Vitals, technical SEO and GA4 lead tracking, then tell you what to fix first.";
 
 export const metadata: Metadata = {
   title,

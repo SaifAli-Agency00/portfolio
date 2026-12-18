@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description:
-    "Saif Ali is a web developer who makes WordPress, Shopify, Kajabi and Webflow sites faster, easier to find on Google and able to track every lead. Book a free website audit.",
+    "WordPress speed optimization, technical SEO and GA4 lead tracking by Saif Ali. I make WordPress, Shopify and Kajabi sites faster and easier to find. Free audit.",
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,

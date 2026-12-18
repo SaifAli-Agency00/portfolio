@@ -32,6 +32,8 @@ export const bookCall = site.calendly
   : { href: `mailto:${site.email}?subject=${encodeURIComponent("Booking a call")}` };
 
 export const hero = {
+  // Shown under the name inside the page's main heading, so Google reads the services too.
+  h1Role: "WordPress Speed Optimization & Technical SEO Specialist",
   lines: ["Building websites.", "Improving performance.", "Solving technical problems."],
   intro:
     "I develop responsive, user-friendly websites and the technical work behind them: speed, SEO structure and conversion tracking.",
@@ -75,7 +77,7 @@ export const about = {
   ],
 };
 
-export const services = [
+export const services: { title: string; text: string; items: string[]; page?: string }[] = [
   {
     title: "Website development",
     text: "Responsive, user-friendly business websites on modern CMS platforms and builders.",
@@ -88,16 +90,19 @@ export const services = [
   },
   {
     title: "Technical SEO",
+    page: "technical-seo",
     text: "Technical and on-page improvements that give a site a cleaner structure for search engines.",
     items: ["On-page SEO", "Technical SEO audits", "Metadata", "Site structure", "SEO landing pages"],
   },
   {
     title: "Performance optimization",
+    page: "wordpress-speed-optimization",
     text: "Finding what slows a site down and fixing what can be fixed.",
     items: ["PageSpeed audits", "Image compression & WebP", "CSS optimization", "Script optimization", "Core Web Vitals"],
   },
   {
     title: "Analytics & conversion tracking",
+    page: "ga4-conversion-tracking",
     text: "Tracking that measures the interactions that matter: leads, calls, emails and WhatsApp clicks.",
     items: ["Google Tag Manager", "GA4 events", "Form tracking", "Click tracking", "DataLayer", "Microsoft Clarity"],
   },

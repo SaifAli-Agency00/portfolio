@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Practical articles on making WordPress sites faster, fixing technical SEO and tracking leads with GA4 and Google Tag Manager, by Saif Ali.",
   alternates: { canonical: "/blog/" },
-  openGraph: { url: "/blog/", title: `Blog | ${site.name}` },
+  openGraph: { url: "/blog/", title: `Blog: WordPress speed, technical SEO and GA4 tracking | ${site.name}` },
 };
 
 const fmt = (d: string) =>
@@ -37,8 +37,8 @@ export default function BlogIndex() {
       />
       <header className="page-hero">
         <div className="wrap">
-          <p className="kicker">Notes from the work</p>
-          <h1 className="page-title">The blog</h1>
+          <p className="kicker">The blog</p>
+          <h1 className="page-title">WordPress speed, technical SEO and GA4 guides</h1>
           <p className="page-lede">
             Plain-English guides to faster WordPress sites, technical SEO and tracking that shows where your leads come from.
           </p>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site, confidentiality, bookCall, auditPath } from "@/content/site";
+import { servicePages } from "@/content/servicePages";
 
 // Closing credits, on the curtain.
 export default function Footer() {
@@ -34,6 +35,17 @@ export default function Footer() {
                 </>
               )}
               <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Services</dt>
+            <dd>
+              {servicePages.map((s, i) => (
+                <span key={s.slug}>
+                  {i > 0 && (i === servicePages.length - 1 ? " and " : ", ")}
+                  <Link href={`/services/${s.slug}/`}>{s.name}</Link>
+                </span>
+              ))}
             </dd>
           </div>
           <div>

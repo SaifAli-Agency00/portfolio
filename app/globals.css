@@ -347,12 +347,13 @@ a {
   line-height: 0.9;
   letter-spacing: -0.015em;
   text-shadow: 0 0 60px rgba(233, 166, 80, 0.18);
-  animation: title 1.7s 0.9s var(--ease) both;
+  /* No fade-in and no delay: the name is the page's largest element (LCP),
+     so it must be visible from the first frame. Only the spacing and focus settle. */
+  animation: title 1.2s var(--ease) both;
 }
 
 @keyframes title {
   from {
-    opacity: 0;
     letter-spacing: 0.14em;
     filter: blur(6px);
   }
@@ -367,6 +368,17 @@ a {
   letter-spacing: 0.04em;
   color: var(--text);
   animation: fade 1s 1.4s both;
+}
+
+/* The role sits inside the h1, so undo the title's type settings */
+.hero-title .hero-role {
+  justify-content: center;
+  margin-top: 0.9rem;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-variation-settings: normal;
+  line-height: 1.4;
+  text-shadow: none;
 }
 
 .hero-role::before,
@@ -733,6 +745,33 @@ a {
   flex-wrap: wrap;
   gap: 4px 18px;
   font-size: 0.9375rem;
+}
+
+.service h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.service h3 a:hover,
+.service-more a:hover {
+  color: var(--tungsten);
+}
+
+.service-more {
+  margin: 16px 0 0;
+  font-size: 0.9375rem;
+}
+
+.service-more a {
+  color: var(--tungsten);
+}
+
+.service-more a::after {
+  content: " \2192";
+}
+
+.service-signs {
+  max-width: 62ch;
 }
 
 .service li::before {
@@ -1102,6 +1141,15 @@ a {
   border-radius: 999px;
   font-size: 0.875rem;
   color: var(--text);
+}
+
+.case-service {
+  margin-bottom: 32px;
+  color: var(--muted);
+}
+
+.case-service a {
+  color: var(--tungsten);
 }
 
 .next-case {

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/content/site";
 import { posts } from "@/content/posts";
+import { servicePages } from "@/content/servicePages";
 import { abs } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: abs("/"), changeFrequency: "monthly", priority: 1 },
     { url: abs("/free-audit"), changeFrequency: "monthly", priority: 0.9 },
+    ...servicePages.map((s) => ({ url: abs(`/services/${s.slug}`), changeFrequency: "monthly" as const, priority: 0.9 })),
     { url: abs("/blog"), lastModified: newest, changeFrequency: "weekly", priority: 0.8 },
     ...posts.map((p) => ({
       url: abs(`/blog/${p.slug}`),

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import AuditCta from "@/components/AuditCta";
 import { breadcrumbs, person, abs } from "@/lib/seo";
+import { getServicePage, serviceForKind } from "@/content/servicePages";
 
 type Params = { slug: string };
 
@@ -34,6 +35,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
   if (index < 0) notFound();
   const c = caseStudies[index];
   const next = caseStudies[(index + 1) % caseStudies.length];
+  const service = getServicePage(serviceForKind[c.kind]);
 
   return (
     <>
@@ -204,6 +206,11 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           </section>
         </div>
 
+        {service && (
+          <p className="wrap case-service">
+            Need this on your site? See my <Link href={`/services/${service.slug}/`}>{service.name.toLowerCase()} service</Link>.
+          </p>
+        )}
         <nav className="wrap next-case" aria-label="Next case study">
           <Link href={`/work/${next.slug}`}>
             <span>Next case study</span>

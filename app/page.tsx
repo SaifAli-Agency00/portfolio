@@ -66,8 +66,8 @@ export default function Home() {
           <p className="hero-presents">{site.location} presents</p>
           <h1 className="hero-title" id="hero-title">
             {site.name}
+            <span className="hero-role">{hero.h1Role}</span>
           </h1>
-          <p className="hero-role">{site.role}</p>
           <p className="hero-sub">
             {hero.lines.map((line) => (
               <span key={line}>{line} </span>
@@ -161,13 +161,18 @@ export default function Home() {
           <div className="services">
             {services.map((s) => (
               <article className="service" key={s.title}>
-                <h3>{s.title}</h3>
+                <h3>{s.page ? <Link href={`/services/${s.page}/`}>{s.title}</Link> : s.title}</h3>
                 <p>{s.text}</p>
                 <ul>
                   {s.items.map((it) => (
                     <li key={it}>{it}</li>
                   ))}
                 </ul>
+                {s.page && (
+                  <p className="service-more">
+                    <Link href={`/services/${s.page}/`}>More about {s.title.toLowerCase()}</Link>
+                  </p>
+                )}
               </article>
             ))}
           </div>
