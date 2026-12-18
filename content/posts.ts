@@ -1,0 +1,380 @@
+// Blog articles. Each one is plain data: the pages in app/blog read from here.
+// Inline formatting inside text: **bold** and [link text](/path or https://...).
+
+export type Block = string | { ul: string[] } | { ol: string[] } | { tip: string };
+
+export type Post = {
+  slug: string;
+  title: string;
+  description: string; // used for the meta description and the blog list
+  date: string; // YYYY-MM-DD
+  updated?: string;
+  minutes: number;
+  tags: string[];
+  intro: string[];
+  sections: { h: string; blocks: Block[] }[];
+};
+
+export const posts: Post[] = [
+  {
+    slug: "why-is-my-wordpress-site-slow",
+    title: "Why is my WordPress site slow? 10 common causes and how to fix them",
+    description:
+      "The usual reasons a WordPress site loads slowly, from hosting and caching to images, page builders and third-party scripts, and what to do about each one.",
+    date: "2026-12-18",
+    minutes: 8,
+    tags: ["WordPress", "Speed"],
+    intro: [
+      "A slow WordPress site costs you visitors before they read a word. People leave, search engines see a poor experience, and paid traffic gets more expensive.",
+      "The good news: most slow WordPress sites are slow for the same handful of reasons. Here are the ten I run into most often when I audit sites, in roughly the order I check them.",
+    ],
+    sections: [
+      {
+        h: "1. The server takes too long to answer",
+        blocks: [
+          "Before the browser can draw anything, your server has to build and send the HTML. That wait is called **Time to First Byte (TTFB)**. On cheap shared hosting, or a server that rebuilds every page from the database on every visit, it can take a second or more on its own.",
+          { ul: ["Check TTFB in PageSpeed Insights or your browser's Network tab.", "If it is consistently slow even for cached pages, the hosting plan is often the real limit."] },
+        ],
+      },
+      {
+        h: "2. No page caching",
+        blocks: [
+          "Without page caching, WordPress runs PHP and database queries for every visitor. A caching plugin saves a ready-made HTML copy and serves that instead.",
+          "Use the cache that matches your server. On LiteSpeed hosting, LiteSpeed Cache works at the server level. On other hosts, a plugin such as WP Rocket or your host's built-in cache is usually the simplest choice. Run one page cache, not two.",
+        ],
+      },
+      {
+        h: "3. Images that are far too big",
+        blocks: [
+          "A 4000-pixel photo straight from a phone, shown in a 600-pixel box, is one of the most common problems I see. The browser downloads every byte of it.",
+          {
+            ul: [
+              "Resize images to the largest size they are actually shown at.",
+              "Serve modern formats such as WebP or AVIF.",
+              "Lazy-load images below the fold, but **not** the main image at the top of the page.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "4. The main image loads late",
+        blocks: [
+          "The largest element visible on first load, often a hero image or heading, decides your **Largest Contentful Paint (LCP)**. If that image is lazy-loaded, set as a CSS background, or injected by a slider script, the browser finds it late.",
+          "Load it as a normal image, give it `fetchpriority=\"high\"`, and preload it if your theme places it somewhere the browser can't discover early.",
+        ],
+      },
+      {
+        h: "5. Too much CSS and JavaScript up front",
+        blocks: [
+          "Themes and page builders often load every stylesheet and script on every page, whether it is used or not. Files in the page head that block rendering delay the first paint.",
+          "Remove what isn't used, combine small files where it helps, defer scripts that aren't needed for the first view, and generate critical CSS for the top of the page.",
+        ],
+      },
+      {
+        h: "6. Third-party scripts",
+        blocks: [
+          "Chat widgets, review widgets, heat-mapping tools, ad pixels and embedded videos all load code from other servers. Each one adds requests and main-thread work you don't control.",
+          "Keep the ones you really use, and delay the rest until the visitor interacts with the page. A YouTube embed can show a lightweight preview image and only load the player on click.",
+        ],
+      },
+      {
+        h: "7. A heavy page builder layout",
+        blocks: [
+          "Page builders are fast to work with, but deeply nested sections and widgets create a very large page structure (DOM). That makes the browser work harder on every layout and every interaction.",
+          "Flatten sections where you can, avoid hidden duplicate mobile and desktop versions of the same content, and turn on the builder's own performance features.",
+        ],
+      },
+      {
+        h: "8. Plugins that do too much",
+        blocks: [
+          "The number of plugins matters less than what each one does. One badly built plugin that runs slow queries on every page can cost more than twenty light ones.",
+          "Deactivate plugins one at a time on a staging copy and measure. Replace anything that loads its files site-wide when it is only used on one page.",
+        ],
+      },
+      {
+        h: "9. An outdated PHP version and a bloated database",
+        blocks: [
+          "Newer PHP versions run WordPress noticeably faster, and old ones stop getting security updates. Check which version your host runs and update after testing.",
+          "Over time the database fills with post revisions, expired transients and autoloaded options from plugins you removed long ago. Cleaning these up speeds up every uncached request.",
+        ],
+      },
+      {
+        h: "10. Fonts and no CDN",
+        blocks: [
+          "Several font families, each in many weights, add up quickly. Use fewer weights, host fonts on your own domain, and set `font-display: swap` so text shows while fonts load.",
+          "A CDN such as Cloudflare serves your static files from a location near each visitor, which helps most when your audience is far from your server.",
+        ],
+      },
+      {
+        h: "Where to start",
+        blocks: [
+          "Measure first, then fix in order of impact. Run your key pages through PageSpeed Insights, or through [PerfPilot](https://perfpilot-eight.vercel.app/), the free tool I built that explains each fix and where it lives on WordPress.",
+          { tip: "If you'd rather have someone look at it with you, I offer a [free website audit](/free-audit/) covering speed, SEO and tracking." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "core-web-vitals-explained",
+    title: "Core Web Vitals explained in plain English: LCP, INP and CLS",
+    description:
+      "What Google's Core Web Vitals measure, the scores that count as good, why lab and field data disagree, and the fixes that usually move each metric.",
+    date: "2026-12-18",
+    minutes: 7,
+    tags: ["Speed", "SEO"],
+    intro: [
+      "Core Web Vitals are three measurements Google uses to judge how a page feels to real visitors: how fast the main content shows, how quickly the page responds, and how stable the layout is.",
+      "They are part of how Google evaluates page experience, and more importantly they line up with what makes people stay or leave. Here is what each one means and what usually fixes it.",
+    ],
+    sections: [
+      {
+        h: "LCP: how fast the main content appears",
+        blocks: [
+          "**Largest Contentful Paint** is the time until the biggest image or text block in the first view is drawn. Good is **2.5 seconds or less**. Over 4 seconds is poor.",
+          {
+            ul: [
+              "Speed up the server response with caching and better hosting.",
+              "Make the LCP image small, in WebP or AVIF, and never lazy-loaded.",
+              "Give the browser an early hint with `fetchpriority=\"high\"` or a preload.",
+              "Cut render-blocking CSS and JavaScript in the page head.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "INP: how quickly the page responds",
+        blocks: [
+          "**Interaction to Next Paint** measures the delay between a tap, click or key press and the next visual update. It replaced First Input Delay (FID) as a Core Web Vital in March 2024. Good is **200 milliseconds or less**. Over 500 milliseconds is poor.",
+          "Poor INP almost always means too much JavaScript running on the main thread: heavy themes, page builder scripts, chat widgets and tracking tags.",
+          { ul: ["Remove or delay scripts you don't need on that page.", "Break up long tasks in custom code.", "Keep the page structure (DOM) smaller so updates are cheaper."] },
+        ],
+      },
+      {
+        h: "CLS: how stable the layout is",
+        blocks: [
+          "**Cumulative Layout Shift** scores how much content jumps around while the page loads. You've felt it when a button moves just as you tap it. Good is **0.1 or less**. Over 0.25 is poor.",
+          {
+            ul: [
+              "Set width and height on images, videos and iframes so space is reserved.",
+              "Reserve room for banners, ads and embeds that load late.",
+              "Use `font-display: swap` with a close fallback font to limit text reflow.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Lab data versus field data",
+        blocks: [
+          "PageSpeed Insights shows two kinds of numbers, which often confuses people.",
+          {
+            ul: [
+              "**Field data** comes from real Chrome users over the last 28 days (the Chrome UX Report). This is what Google uses for Core Web Vitals, measured at the 75th percentile of visits.",
+              "**Lab data** is a single simulated test from Lighthouse. It is great for finding problems, but it can't measure real interactions, so it uses Total Blocking Time as a stand-in for INP.",
+            ],
+          },
+          "A fix shows up in the lab score right away. Field data takes weeks to catch up, and smaller sites may not have enough visits to show field data at all.",
+        ],
+      },
+      {
+        h: "Does the PageSpeed score matter for SEO?",
+        blocks: [
+          "The 0 to 100 performance score is a Lighthouse lab score, not a ranking factor by itself. What counts is the experience of real visitors, which the field Core Web Vitals reflect. Relevant, helpful content still matters far more than speed.",
+          "That said, a faster site converts better. If visitors leave before the page loads, no ranking will save the sale.",
+        ],
+      },
+      {
+        h: "How to check your own site",
+        blocks: [
+          {
+            ol: [
+              "Open the Core Web Vitals report in Google Search Console to see which groups of pages need work.",
+              "Test a few of those pages in PageSpeed Insights, on mobile first.",
+              "Fix the biggest problem on your most important template, then measure again.",
+            ],
+          },
+          { tip: "Want a second pair of eyes? Book a [free website audit](/free-audit/) and I'll go through your Core Web Vitals with you." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "technical-seo-checklist-small-business",
+    title: "A technical SEO checklist for small business websites",
+    description:
+      "A practical technical SEO checklist for small business sites: indexing, robots.txt, sitemaps, canonicals, titles, structured data, internal links, speed and Search Console.",
+    date: "2026-12-18",
+    minutes: 8,
+    tags: ["SEO"],
+    intro: [
+      "Great content can't rank if search engines can't find, crawl and understand it. Technical SEO is the groundwork that makes sure they can.",
+      "This is the checklist I work through on small business websites. You don't need to be a developer to follow most of it.",
+    ],
+    sections: [
+      {
+        h: "1. Make sure your pages can be indexed",
+        blocks: [
+          {
+            ul: [
+              "In WordPress, check that **Settings > Reading > Discourage search engines** is off. It is often left on after a site launch.",
+              "Look for `noindex` tags on pages that should rank. SEO plugins can add them to whole post types by mistake.",
+              "Use the **Pages** report in Google Search Console to see which URLs are indexed and why others are not.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "2. Check robots.txt",
+        blocks: [
+          "Visit yourdomain.com/robots.txt. It should not block important folders, your CSS or JavaScript files. It should point to your XML sitemap.",
+          "Remember that robots.txt stops crawling, not indexing. To keep a page out of search results, use a `noindex` tag instead.",
+        ],
+      },
+      {
+        h: "3. Submit an XML sitemap",
+        blocks: [
+          "A sitemap lists the pages you want search engines to find. Most SEO plugins create one automatically. Make sure it contains only real, indexable pages with a 200 status, not redirects, tag archives you don't care about, or test pages.",
+          "Submit it in Search Console under **Sitemaps** and check back for errors.",
+        ],
+      },
+      {
+        h: "4. One version of every page",
+        blocks: [
+          "Your site should answer on one address only: https, with or without www, but not all four combinations. The others should redirect with a 301.",
+          "Each page should have a canonical tag pointing to its own preferred URL. This stops duplicate versions, such as URLs with tracking parameters, from competing with each other.",
+        ],
+      },
+      {
+        h: "5. Titles, descriptions and headings",
+        blocks: [
+          {
+            ul: [
+              "Give every page a unique title that says what it is and includes the main search phrase, ideally in about 50 to 60 characters so it isn't cut off.",
+              "Write a meta description that tells people why to click. Google may rewrite it, but a good one is used often.",
+              "Use one clear H1 per page and logical H2 and H3 headings under it.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "6. Internal links",
+        blocks: [
+          "Link related pages together with descriptive anchor text. Search engines discover and weigh pages largely through links, and pages with no internal links pointing to them (orphan pages) are easy to miss.",
+          "Your most important service pages should be reachable within a click or two of the home page.",
+        ],
+      },
+      {
+        h: "7. Structured data",
+        blocks: [
+          "Structured data (schema markup) describes your business in a format search engines read directly: your name, address, opening hours, services, reviews, articles and FAQs.",
+          "For a local business, `LocalBusiness` schema with the same name, address and phone as your Google Business Profile is a good start. Test it with Google's Rich Results Test.",
+        ],
+      },
+      {
+        h: "8. Broken links and redirects",
+        blocks: [
+          "Fix internal links that lead to 404 pages, and avoid chains where one redirect leads to another. When you change a page's URL, redirect the old one to the new page, not to the home page.",
+        ],
+      },
+      {
+        h: "9. Mobile and speed",
+        blocks: [
+          "Google uses the mobile version of your site for indexing, so the mobile layout must contain the same content and links as desktop. Then check Core Web Vitals; I explain them in [Core Web Vitals in plain English](/blog/core-web-vitals-explained/).",
+        ],
+      },
+      {
+        h: "10. Keep watching in Search Console",
+        blocks: [
+          "Technical SEO isn't a one-time job. Plugin updates, redesigns and new pages break things quietly. Check the Pages, Core Web Vitals and Performance reports in Search Console every month.",
+          { tip: "Not sure where your site stands? A [free website audit](/free-audit/) covers this checklist along with speed and tracking." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "track-leads-with-ga4-and-google-tag-manager",
+    title: "How to track leads with GA4 and Google Tag Manager: forms, calls and bookings",
+    description:
+      "Set up lead tracking in Google Analytics 4 with Google Tag Manager: form submissions, phone and email clicks, and booking tools like Calendly, marked as key events.",
+    date: "2026-12-18",
+    minutes: 8,
+    tags: ["Tracking", "GA4"],
+    intro: [
+      "Most small business websites have Google Analytics installed, but very few know which pages and channels actually bring in leads. Page views alone don't tell you that.",
+      "Here is how I set up lead tracking with Google Analytics 4 (GA4) and Google Tag Manager (GTM), so every form, call and booking is counted.",
+    ],
+    sections: [
+      {
+        h: "Decide what a lead is",
+        blocks: [
+          "Before touching any tags, list the actions that mean someone wants to do business with you. For most service businesses that is:",
+          { ul: ["A contact or quote form sent", "A tap on the phone number", "A click on the email address", "A booked call or appointment", "A WhatsApp or chat started"] },
+          "Each of these becomes an event in GA4. The most important ones get marked as **key events** (what GA4 used to call conversions).",
+        ],
+      },
+      {
+        h: "Install GA4 through Google Tag Manager",
+        blocks: [
+          {
+            ol: [
+              "Create a GA4 property and a web data stream, and copy the Measurement ID (it starts with G-).",
+              "In GTM, add a **Google tag** with that ID, firing on all pages.",
+              "Publish the container, then check the visit appears in GA4's Realtime report.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Track form submissions",
+        blocks: [
+          "GA4's enhanced measurement can record form interactions on its own, but it misses many forms, especially ones that submit without reloading the page. Track them yourself instead:",
+          {
+            ul: [
+              "**Best:** fire the event when the thank-you message or thank-you page appears. That only happens after a successful submit.",
+              "Many form plugins push their own event to the data layer on success. Use a Custom Event trigger on that event name.",
+              "As a fallback, GTM's built-in Form Submission trigger works for classic forms.",
+            ],
+          },
+          "Send the event to GA4 as `generate_lead`, one of Google's recommended event names, with a parameter such as `form_name` so you can tell forms apart.",
+        ],
+      },
+      {
+        h: "Track phone and email clicks",
+        blocks: [
+          "Create a **Click - Just Links** trigger where Click URL starts with `tel:` for phone taps and `mailto:` for email clicks. Send each as its own event, for example `phone_click` and `email_click`.",
+          "A click doesn't prove a call happened, but on mobile it is a strong signal of intent.",
+        ],
+      },
+      {
+        h: "Track bookings from Calendly and similar tools",
+        blocks: [
+          "If the booking widget is embedded on your page, Calendly sends a message to the page when someone completes a booking. A small listener can catch the `calendly.event_scheduled` message and send a `generate_lead` event to GA4.",
+          "If the button sends people to the booking tool's own site instead, track the click on that link, and use the tool's own redirect-after-booking setting to send people to a thank-you page you control.",
+        ],
+      },
+      {
+        h: "Mark key events and test everything",
+        blocks: [
+          {
+            ol: [
+              "Use GTM's Preview mode to check each trigger fires once, and only when it should.",
+              "Watch the events arrive in GA4's DebugView.",
+              "In GA4 Admin, mark your lead events as key events.",
+              "If you run Google Ads, import those key events so campaigns optimise for real leads.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Read the results",
+        blocks: [
+          "After a few weeks, the Traffic acquisition report with key events added shows which channels bring leads, and the Landing page report shows which pages turn visitors into enquiries. That is where to spend your time and budget.",
+          { tip: "I set up this kind of tracking for clients. If you'd like yours checked, start with a [free website audit](/free-audit/)." },
+        ],
+      },
+    ],
+  },
+];
+
+export function getPost(slug: string) {
+  return posts.find((p) => p.slug === slug);
+}

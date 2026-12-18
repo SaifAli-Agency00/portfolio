@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { caseStudies } from "@/content/site";
+import { posts } from "@/content/posts";
+import { abs } from "@/lib/seo";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const newest = posts.map((p) => p.updated ?? p.date).sort().at(-1);
+  return [
+    { url: abs("/"), changeFrequency: "monthly", priority: 1 },
+    { url: abs("/free-audit"), changeFrequency: "monthly", priority: 0.9 },
+    { url: abs("/blog"), lastModified: newest, changeFrequency: "weekly", priority: 0.8 },
+    ...posts.map((p) => ({
+      url: abs(`/blog/${p.slug}`),
+      lastModified: p.updated ?? p.date,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
+    ...caseStudies.map((c) => ({ url: abs(`/work/${c.slug}`), changeFrequency: "yearly" as const, priority: 0.6 })),
+  ];
+}

@@ -3,8 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/content/site";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import AuditCta from "@/components/AuditCta";
+import { breadcrumbs, person, abs } from "@/lib/seo";
 
 type Params = { slug: string };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -13,7 +18,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const c = caseStudies.find((x) => x.slug === slug);
-  return c ? { title: c.title, description: c.overview } : {};
+  if (!c) return {};
+  const path = `/work/${c.slug}/`;
+  return {
+    title: c.title,
+    description: c.overview,
+    alternates: { canonical: path },
+    openGraph: { type: "article", url: path, title: c.title, description: c.overview },
+  };
 }
 
 export default async function CasePage({ params }: { params: Promise<Params> }) {
@@ -25,6 +37,25 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
 
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@type": "CreativeWork",
+            name: c.title,
+            description: c.overview,
+            url: abs(`/work/${c.slug}`),
+            author: { "@id": person["@id"] },
+            creator: { ...person },
+            about: c.category,
+            keywords: c.tools.join(", "),
+          },
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: c.kind === "plugin" ? "Projects" : "Work", path: "/" },
+            { name: c.title, path: `/work/${c.slug}` },
+          ]),
+        ]}
+      />
       <article className="case">
         <header className="case-hero">
           <div className="wrap case-hero-grid">
@@ -116,6 +147,27 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
             </section>
           )}
 
+          {c.screenshots && c.screenshots.length > 0 && (
+            <section className="case-block case-wide">
+              <h2>Before and after</h2>
+              <div className="proof">
+                {c.screenshots.map((s) => (
+                  <figure className="proof-pair" key={s.before}>
+                    <div>
+                      <img src={s.before} alt={`Before: ${s.caption}`} loading="lazy" decoding="async" />
+                      <span>Before</span>
+                    </div>
+                    <div>
+                      <img src={s.after} alt={`After: ${s.caption}`} loading="lazy" decoding="async" />
+                      <span>After</span>
+                    </div>
+                    <figcaption>{s.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
           {c.events && (
             <section className="case-block case-wide">
               <h2>Events tracked</h2>
@@ -159,6 +211,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           </Link>
         </nav>
       </article>
+      <AuditCta title="Want results like this on your own website?" />
       <Footer />
     </>
   );

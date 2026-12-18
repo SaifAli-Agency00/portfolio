@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  auditPath,
+  testimonials,
   about,
-  bookCall,
   caseStudies,
   education,
   experience,
@@ -15,10 +17,38 @@ import {
 import WorkIndex from "@/components/WorkIndex";
 import Projects from "@/components/Projects";
 import Footer from "@/components/Footer";
+import AuditCta from "@/components/AuditCta";
+import JsonLd from "@/components/JsonLd";
+import { posts } from "@/content/posts";
+import { abs, person } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/" },
+};
 
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={[
+          person,
+          {
+            "@type": "WebSite",
+            "@id": `${site.url}/#website`,
+            url: abs("/"),
+            name: site.name,
+            description: "Portfolio and blog of Saif Ali, web developer and technical SEO specialist.",
+            publisher: { "@id": person["@id"] },
+            inLanguage: "en",
+          },
+          {
+            "@type": "ProfilePage",
+            url: abs("/"),
+            mainEntity: { "@id": person["@id"] },
+          },
+        ]}
+      />
       {/* Opening title card: the curtains part, the projector light comes up, the title fades in.
           The load time in the bottom bar is measured by public/fx.js. */}
       <section className="hero" aria-labelledby="hero-title">
@@ -48,9 +78,9 @@ export default function Home() {
             <Link className="btn" href="#work">
               See my work
             </Link>
-            <a className="btn btn-quiet" {...bookCall}>
-              Book a call
-            </a>
+            <Link className="btn btn-quiet" href={auditPath} data-cta="audit">
+              Get a free audit
+            </Link>
           </div>
         </div>
 
@@ -86,6 +116,31 @@ export default function Home() {
           <WorkIndex items={caseStudies.filter((c) => c.kind !== "plugin")} />
         </div>
       </section>
+
+      {testimonials.length > 0 && (
+        <section className="section" id="kind-words" aria-labelledby="words-title">
+          <div className="wrap">
+            <header className="section-head">
+              <h2 id="words-title">What clients say</h2>
+            </header>
+            <div className="quotes">
+              {testimonials.map((t) => (
+                <figure className="quote" key={t.quote}>
+                  <blockquote>
+                    <p>{t.quote}</p>
+                  </blockquote>
+                  <figcaption>
+                    {t.name}
+                    <span>{t.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <AuditCta />
 
       <section className="section" id="projects" aria-labelledby="projects-title">
         <div className="wrap">
@@ -198,6 +253,24 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section className="section" id="writing" aria-labelledby="writing-title">
+        <div className="wrap">
+          <header className="section-head">
+            <h2 id="writing-title">From the blog</h2>
+            <p>
+              Guides on speed, SEO and tracking. <Link href="/blog/">All articles</Link>
+            </p>
+          </header>
+          <ul className="post-list post-list-small">
+            {posts.slice(0, 4).map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}/`}>{p.title}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, bookCall } from "@/content/site";
+import { site, auditPath } from "@/content/site";
 
 export default function Header() {
   return (
@@ -14,11 +14,12 @@ export default function Header() {
             <li><Link href="/#projects">Projects</Link></li>
             <li><Link href="/#services">Services</Link></li>
             <li><Link href="/#about">About</Link></li>
+            <li><Link href="/blog/">Blog</Link></li>
           </ul>
         </nav>
-        <a className="btn btn-small" {...bookCall}>
-          Book a call
-        </a>
+        <Link className="btn btn-small" href={auditPath} data-cta="audit">
+          Free audit
+        </Link>
       </div>
     </header>
   );

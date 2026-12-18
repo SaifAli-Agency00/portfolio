@@ -1,4 +1,5 @@
-import { site, confidentiality, bookCall } from "@/content/site";
+import Link from "next/link";
+import { site, confidentiality, bookCall, auditPath } from "@/content/site";
 
 // Closing credits, on the curtain.
 export default function Footer() {
@@ -33,6 +34,14 @@ export default function Footer() {
                 </>
               )}
               <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Read and book</dt>
+            <dd>
+              <Link href="/blog/">Blog</Link>
+              {" and "}
+              <Link href={auditPath}>Free website audit</Link>
             </dd>
           </div>
           <div>

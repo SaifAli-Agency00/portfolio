@@ -75,3 +75,13 @@ node scripts/generate-art.mjs
 
 `public/og.png` is the 1200x630 picture used when the site is shared, a screenshot of `public/art/og.svg`.
 
+
+## Traffic and leads
+
+- `content/posts.ts`: blog articles (`/blog/`). Add a new object to publish a post; the sitemap updates itself.
+- `/free-audit/`: landing page with the Calendly calendar, loaded only when it scrolls into view.
+- `app/sitemap.ts` and `app/robots.ts` build `/sitemap.xml` and `/robots.txt`.
+- Every page has a canonical URL and JSON-LD structured data (Person, WebSite, BlogPosting, Service, FAQPage, BreadcrumbList).
+- GA4: put the Measurement ID in `site.ga4Id`. `public/fx.js` then sends `book_call_click`, `audit_cta_click`, `email_click`, `booking_time_selected` and `generate_lead` (a booking finished in the embedded calendar). Mark `generate_lead` and `book_call_click` as key events in GA4.
+- Search Console: put the HTML-tag verification code in `site.googleVerification`.
+- Proof: add real testimonials to `testimonials` and before/after images (in `public/proof/`) to a case study's `screenshots`. Both stay hidden while empty.

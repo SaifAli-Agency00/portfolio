@@ -12,7 +12,19 @@ export const site = {
   github: "https://github.com/SaifAli-Agency00",
   linkedin: "https://www.linkedin.com/in/saifali-webdev",
   url: "https://saifali-webdev.vercel.app",
+  // Google Analytics 4 Measurement ID, like "G-ABC123XYZ". Empty = no analytics loaded.
+  ga4Id: "",
+  // Google Search Console "HTML tag" verification code (only the content="..." value).
+  googleVerification: "",
 };
+
+/** The free audit page; most "Book" buttons lead here first. */
+export const auditPath = "/free-audit/";
+
+// Client testimonials. Only real words from real clients go here, with their OK.
+// The section on the home page stays hidden while this list is empty.
+export type Testimonial = { quote: string; name: string; role: string };
+export const testimonials: Testimonial[] = [];
 
 /** Where "Book a call" goes: Calendly when set, otherwise an email. */
 export const bookCall = site.calendly
@@ -115,6 +127,9 @@ export type CaseStudy = {
   reviewed?: string[];
   outcome: string;
   role: string[];
+  // Real before/after screenshots (e.g. PageSpeed reports), saved in public/proof/.
+  // Blur or crop out anything that names the client. Hidden while empty.
+  screenshots?: { before: string; after: string; caption: string }[];
 };
 
 export const caseStudies: CaseStudy[] = [
