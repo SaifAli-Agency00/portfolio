@@ -10,7 +10,7 @@ export const site = {
   // every "Book a call" button opens an email instead, and LinkedIn is hidden.
   calendly: "https://calendly.com/saifalideveloper10/free-audit",
   github: "https://github.com/SaifAli-Agency00",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/saifali-webdev",
   url: "https://saif-ali-portfolio-six.vercel.app",
 };
 
@@ -23,7 +23,6 @@ export const hero = {
   lines: ["Building websites.", "Improving performance.", "Solving technical problems."],
   intro:
     "I develop responsive, user-friendly websites and the technical work behind them: speed, SEO structure and conversion tracking.",
-  // TODO: confirm "2+ years" before going live
   detail:
     "With 2+ years of hands-on experience across WordPress, Shopify, Kajabi, Squarespace and Webflow.",
 };
