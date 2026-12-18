@@ -8,7 +8,7 @@ export const site = {
   email: "saifalideveloper10@gmail.com",
   // Add your Calendly and LinkedIn links here. Until a Calendly link is set,
   // every "Book a call" button opens an email instead, and LinkedIn is hidden.
-  calendly: "",
+  calendly: "https://calendly.com/saifalideveloper10/free-audit",
   github: "https://github.com/SaifAli-Agency00",
   linkedin: "",
   url: "https://saif-ali.vercel.app",
