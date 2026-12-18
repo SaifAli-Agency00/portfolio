@@ -11,7 +11,7 @@ export const site = {
   calendly: "https://calendly.com/saifalideveloper10/free-audit",
   github: "https://github.com/SaifAli-Agency00",
   linkedin: "https://www.linkedin.com/in/saifali-webdev",
-  url: "https://saif-ali-portfolio-six.vercel.app",
+  url: "https://saifali-webdev.vercel.app",
 };
 
 /** Where "Book a call" goes: Calendly when set, otherwise an email. */

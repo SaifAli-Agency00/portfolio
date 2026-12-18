@@ -57,7 +57,7 @@ npm run typecheck
 
 ## Deploy
 
-The site is live at https://saif-ali-portfolio-six.vercel.app and deploys on Vercel from this repository: every push to `main` deploys it again. Next.js is detected automatically and no settings or environment variables are needed. Because the build is a static export, `out/` can also be served from any static host.
+The site is live at https://saifali-webdev.vercel.app and deploys on Vercel from this repository: every push to `main` deploys it again. Next.js is detected automatically and no settings or environment variables are needed. Because the build is a static export, `out/` can also be served from any static host.
 
 ## Confidentiality
 
