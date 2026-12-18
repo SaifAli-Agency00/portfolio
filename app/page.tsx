@@ -18,13 +18,25 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
-      {/* Opening title card. The load time in the corner is measured by public/fx.js. */}
+      {/* Opening title card: the curtains part, the projector light comes up, the title fades in.
+          The load time in the bottom bar is measured by public/fx.js. */}
       <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-screen" aria-hidden="true">
+          <span className="beam" />
+          <span className="frame-mark tl" />
+          <span className="frame-mark tr" />
+          <span className="frame-mark bl" />
+          <span className="frame-mark br" />
+        </div>
+        <span className="curtain curtain-left" aria-hidden="true" />
+        <span className="curtain curtain-right" aria-hidden="true" />
+
         <div className="hero-frame">
-          <p className="hero-place">{site.location}</p>
+          <p className="hero-presents">{site.location} presents</p>
           <h1 className="hero-title" id="hero-title">
             {site.name}
           </h1>
+          <p className="hero-role">{site.role}</p>
           <p className="hero-sub">
             {hero.lines.map((line) => (
               <span key={line}>{line} </span>
@@ -40,12 +52,18 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <p className="hero-time" aria-live="polite">
-          <span className="hero-time-label">This page loaded in</span>
-          <span data-loadtime suppressHydrationWarning>
-            a moment
-          </span>
-        </p>
+
+        <div className="hero-bar">
+          <p className="hero-time" aria-live="polite">
+            <span className="hero-time-label">This page loaded in</span>
+            <span data-loadtime suppressHydrationWarning>
+              a moment
+            </span>
+          </p>
+          <a className="hero-scroll" href="#work">
+            Scroll to the work
+          </a>
+        </div>
       </section>
 
       <section className="platforms" aria-label="Platforms and tools I work with">
