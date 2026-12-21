@@ -68,7 +68,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     work: ["website-performance-optimization", "smart-media-optimizer-plugin"],
-    posts: ["why-is-my-wordpress-site-slow", "core-web-vitals-explained"],
+    posts: ["why-is-my-wordpress-site-slow", "speed-up-elementor-website", "core-web-vitals-explained"],
   },
   {
     slug: "technical-seo",

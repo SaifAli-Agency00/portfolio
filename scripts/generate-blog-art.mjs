@@ -381,6 +381,84 @@ ${t(40, 334, "with key events added.", { size: 19, fill: C.muted })}`,
   };
 }
 
+// ======================================================================
+// 5. Speed up an Elementor website
+// ======================================================================
+{
+  const slug = "speed-up-elementor-website";
+  // Nested wrappers: each level a box inside the last.
+  const nest = (x, y, w, h, levels, cols) =>
+    Array.from({ length: levels }, (_, i) => box(x + i * 16, y + i * 16, w - i * 32, h - i * 32, { fill: i % 2 ? C.panel : C.panel2, stroke: cols[i % cols.length], r: 10 })).join("");
+  posts[slug] = {
+    cover: cover({
+      title: "Speeding up an Elementor website: deeply nested page builder blocks slimmed down next to a speed gauge moving into the fast zone",
+      label: "GUIDE · ELEMENTOR SPEED",
+      accent: C.cyan,
+      glowAt: [600, 300],
+      body: `${nest(110, 140, 330, 330, 6, [C.red, C.amber, C.muted])}
+${box(206, 236, 138, 138, { fill: C.amber, stroke: "none", r: 8 })}${t(275, 312, "widget", { size: 20, weight: 700, fill: C.bg, anchor: "middle", font: MONO })}
+${arrow(470, 305, 560, 305, C.cyan)}
+${box(590, 170, 300, 270, { fill: C.panel, stroke: C.cyan, r: 14 })}
+${box(614, 196, 252, 60, { fill: C.amber, stroke: "none", r: 8 })}${box(614, 270, 120, 70, { fill: "url(#g)", stroke: "none", r: 8 })}${box(746, 270, 120, 70, { fill: C.panel2, stroke: "none", r: 8 })}${box(614, 354, 252, 60, { fill: C.panel2, stroke: "none", r: 8 })}
+<g transform="translate(1030 380)">${gauge(0, 0, 92, 35, 18)}</g>
+${t(1030, 426, "FAST", { size: 20, weight: 700, fill: C.green, font: MONO, anchor: "middle", ls: 3 })}`,
+    }),
+    figures: {
+      dom: figure({
+        title: "Elementor sections and columns versus Flexbox Containers: the old structure nests each widget several levels deep, a container holds widgets directly",
+        h: 440,
+        body: `${t(40, 56, "Sections + columns vs containers", { size: 24, weight: 700 })}
+${t(40, 98, "Old structure", { size: 18, weight: 700, fill: C.amber, font: MONO })}
+${box(40, 112, 310, 250, { fill: C.panel2, stroke: C.muted })}${t(56, 136, "section", { size: 15, font: MONO, fill: C.muted })}
+${box(56, 146, 278, 200, { fill: C.panel, stroke: C.muted })}${t(72, 170, "wrapper", { size: 15, font: MONO, fill: C.muted })}
+${box(72, 180, 246, 150, { fill: C.panel2, stroke: C.muted })}${t(88, 204, "column", { size: 15, font: MONO, fill: C.muted })}
+${box(88, 214, 214, 100, { fill: C.panel, stroke: C.muted })}${t(104, 238, "widget wrap", { size: 15, font: MONO, fill: C.muted })}
+${box(104, 250, 182, 48, { fill: C.amber, stroke: "none", r: 8 })}${t(195, 280, "widget", { size: 17, weight: 700, fill: C.bg, anchor: "middle", font: MONO })}
+${t(380, 98, "Container", { size: 18, weight: 700, fill: C.neon, font: MONO })}
+${box(380, 112, 300, 250, { fill: C.panel2, stroke: C.neon })}${t(396, 136, "container", { size: 15, font: MONO, fill: C.muted })}
+${[0, 1, 2].map((i) => `${box(396, 152 + i * 66, 268, 52, { fill: i === 1 ? "url(#g)" : C.amber, stroke: "none", r: 8 })}${t(530, 184 + i * 66, "widget", { size: 17, weight: 700, fill: C.bg, anchor: "middle", font: MONO })}`).join("")}
+${t(40, 404, "Fewer nested elements: less HTML to send, style and lay out.", { size: 19, fill: C.muted })}`,
+      }),
+      hero: figure({
+        title: "Elementor hero section and LCP: a CSS background image with an entrance animation is found and shown late, an image widget without animation shows straight away",
+        h: 440,
+        body: `${t(40, 56, "Make the hero easy to load", { size: 24, weight: 700 })}
+${box(40, 84, 300, 280, { fill: C.panel })}${t(60, 116, "Slow hero", { size: 18, fill: C.red, weight: 700, font: MONO })}
+${box(60, 132, 260, 120, { fill: C.panel2, stroke: C.red, dash: "6 5", r: 8 })}${t(190, 186, "CSS background", { size: 17, anchor: "middle", fill: C.muted })}${t(190, 212, "image, found late", { size: 17, anchor: "middle", fill: C.muted })}
+${box(60, 266, 200, 16, { fill: C.text, stroke: "none", r: 8, }).replace("<rect", '<rect opacity=".25"')}
+${cross(78, 322)}${t(100, 328, "fades in after JS", { size: 18 })}
+${box(380, 84, 300, 280, { fill: C.panel })}${t(400, 116, "Fast hero", { size: 18, fill: C.neon, weight: 700, font: MONO })}
+${box(400, 132, 260, 120, { fill: "url(#g)", stroke: "none", r: 8 })}${t(530, 198, "Image widget", { size: 18, anchor: "middle", fill: C.bg, weight: 700 })}
+${box(400, 266, 200, 16, { fill: C.text, stroke: "none", r: 8 })}
+${check(418, 322)}${t(440, 328, "no animation above fold", { size: 18 })}
+${t(40, 404, "Right size, WebP or AVIF, and never lazy-loaded.", { size: 19, fill: C.muted })}`,
+      }),
+      order: figure({
+        title: "Order to speed up an Elementor site: measure, performance settings, hero and LCP, fonts and icons, addons, caching and script delay, containers, then measure again",
+        h: 420,
+        body: `${t(40, 56, "Fix in this order", { size: 24, weight: 700 })}
+${[
+  ["Measure", C.cyan],
+  ["Performance settings", C.neon],
+  ["Hero + LCP", C.neon],
+  ["Fonts + icons", C.amber],
+  ["Unused addons", C.amber],
+  ["Cache + delay JS", C.violet],
+  ["Containers", C.violet],
+  ["Measure again", C.cyan],
+]
+  .map(([a, col], i) => {
+    const colN = i < 4 ? 0 : 1;
+    const row = i < 4 ? i : i - 4;
+    const x = 40 + colN * 340, y = 92 + row * 76;
+    return `<circle cx="${x + 22}" cy="${y + 22}" r="22" fill="${col}"/>${t(x + 22, y + 30, String(i + 1), { size: 20, weight: 700, fill: C.bg, anchor: "middle", font: MONO })}${t(x + 58, y + 30, a, { size: 21, weight: 700 })}`;
+  })
+  .join("")}`,
+      }),
+    },
+  };
+}
+
 // ---------- write files ----------
 const min = (svg) => svg.replace(/\n\s*/g, "\n").trim() + "\n";
 for (const [slug, { cover: c, figures }] of Object.entries(posts)) {
@@ -398,6 +476,7 @@ const titles = {
   "core-web-vitals-explained": ["Core Web Vitals explained", "LCP, INP and CLS in plain English"],
   "technical-seo-checklist-small-business": ["A technical SEO checklist", "for small business websites"],
   "track-leads-with-ga4-and-google-tag-manager": ["Track leads with GA4 + GTM", "forms, calls and bookings"],
+  "speed-up-elementor-website": ["How to speed up Elementor", "8 fixes that work"],
 };
 try {
   const { default: sharp } = await import("sharp");

@@ -25,6 +25,121 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "speed-up-elementor-website",
+    coverAlt: "Speeding up an Elementor website: deeply nested page builder blocks slimmed down next to a speed gauge moving into the fast zone",
+    title: "How to speed up an Elementor website: 8 fixes that work",
+    description:
+      "Practical ways to make an Elementor site faster: performance settings, containers, the hero image, fonts, addon plugins, caching and script delay.",
+    date: "2026-12-21",
+    minutes: 8,
+    tags: ["WordPress", "Elementor", "Speed"],
+    intro: [
+      "Elementor makes it easy to build good-looking pages, and just as easy to build slow ones. Every widget, wrapper, font and addon adds a little weight, and on a phone over mobile data it adds up fast.",
+      "The good news is that most Elementor sites can get much faster without a rebuild. These are the fixes I work through, roughly in order of how much they usually help.",
+    ],
+    sections: [
+      {
+        h: "Why Elementor pages get heavy",
+        blocks: [
+          "A page builder has to turn drag-and-drop layouts into HTML, CSS and JavaScript that work for every possible design. That flexibility has a cost:",
+          {
+            ul: [
+              "**Deep HTML.** Older layouts wrap every widget in a section, a column and several extra containers, so the page structure (the DOM) gets large.",
+              "**More CSS and JavaScript.** Widgets, motion effects and popups each bring their own files.",
+              "**Fonts and icons.** Google Fonts and icon libraries are easy to add and easy to forget.",
+              "**Addon packs.** Extra widget plugins often load their files on every page, used or not.",
+            ],
+          },
+          "None of this means Elementor can't be fast. It means you have to be deliberate.",
+        ],
+      },
+      {
+        h: "1. Measure before you change anything",
+        blocks: [
+          "Run your home page and one or two key landing pages through PageSpeed Insights on mobile, and note the Performance score, Largest Contentful Paint (LCP) and Total Blocking Time. Check which element PageSpeed names as the LCP element. On Elementor sites it is very often the hero background image or the main heading.",
+          "Write the numbers down, change one thing at a time, and test the same pages again. If you're not sure what the metrics mean, start with [Core Web Vitals explained in plain English](/blog/core-web-vitals-explained/).",
+        ],
+      },
+      {
+        h: "2. Turn on Elementor's performance features",
+        blocks: [
+          "Recent versions of Elementor include settings that reduce the code each page loads, under **Elementor > Settings** in the Features and Performance tabs. The exact names change between versions, but look for options that:",
+          {
+            ul: [
+              "Output leaner HTML with fewer wrapper elements.",
+              "Load widget CSS and JavaScript only on pages that use those widgets.",
+              "Inline icons as SVG instead of loading a full icon font.",
+              "Lazy-load background images further down the page.",
+            ],
+          },
+          "Switch them on one at a time on a staging copy, check your key pages still look and work right, then use **Elementor > Tools > Regenerate CSS & Data** and clear your cache.",
+        ],
+      },
+      {
+        h: "3. Build with containers, not sections and columns",
+        blocks: [
+          "Elementor's Flexbox Containers replace the old section and column structure. A container can hold widgets directly, so the same layout needs far fewer nested elements.",
+          { fig: "dom", w: 720, h: 440, alt: "Elementor sections and columns versus Flexbox Containers: the old structure nests each widget several levels deep, a container holds widgets directly", caption: "Containers produce a flatter page with fewer wrapper elements. (Illustration, not a real page.)" },
+          "Converting a whole site is a bigger job, so start with templates used on many pages, such as the header, footer and main landing pages. Elementor has a converter that turns a section into a container, but check the result carefully afterwards.",
+        ],
+      },
+      {
+        h: "4. Fix the hero section first",
+        blocks: [
+          "The hero is usually the LCP element, so a slow hero means a slow page, whatever else you fix. Two Elementor habits make it worse:",
+          {
+            ul: [
+              "**A large background image set in CSS.** The browser only finds it after the CSS has loaded. Use an Image widget for the main hero picture where the design allows, sized to how big it is actually shown, in WebP or AVIF, and never lazy-loaded.",
+              "**An entrance animation on the heading or image.** Elements with entrance animations start hidden and only appear once Elementor's JavaScript runs, which can delay what the visitor sees. Keep animations off anything above the fold.",
+            ],
+          },
+          { fig: "hero", w: 720, h: 440, alt: "Elementor hero section and LCP: a CSS background image with an entrance animation is found and shown late, an image widget without animation shows straight away", caption: "Make the main hero image easy for the browser to find, and let it appear without waiting for an animation." },
+        ],
+      },
+      {
+        h: "5. Cut fonts and icon libraries",
+        blocks: [
+          "Each Google Font family and weight is another file. Pick one or two families and only the weights you use, and set them once in Site Settings > Global Fonts instead of per widget.",
+          {
+            ul: [
+              "Load Google Fonts from your own server. Newer Elementor versions have a setting for this, or a font plugin can do it.",
+              "Use `font-display: swap` so text shows while fonts load.",
+              "Turn off old Font Awesome 4 support if nothing on the site still needs it.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "6. Remove addon widgets you don't use",
+        blocks: [
+          "Addon packs add dozens of extra widgets, and some load their scripts on every page. Most have a settings screen where you can switch off the widgets you don't use. If you only use one or two widgets from a pack, it may be simpler to rebuild those with Elementor's own widgets and remove the plugin.",
+          "The same goes for motion effects, sticky elements and popups: each one is fine on its own, but a page with many of them runs a lot of JavaScript on load.",
+        ],
+      },
+      {
+        h: "7. Add page caching and delay non-essential scripts",
+        blocks: [
+          "Elementor doesn't cache pages itself, so pair it with a page cache: LiteSpeed Cache on LiteSpeed hosting, or a plugin such as WP Rocket, or your host's built-in cache. Run one page cache, not two.",
+          "Delaying JavaScript until the visitor interacts can make a big difference to Total Blocking Time. Test carefully though: menus, sliders, tabs and popups depend on Elementor's frontend scripts, and delaying the wrong file can break them. If something stops working, exclude Elementor's frontend scripts from the delay.",
+        ],
+      },
+      {
+        h: "8. Keep the page itself simple",
+        blocks: [
+          "Hidden elements still load. A layout built twice, once for desktop and once for mobile with the other version hidden, sends both to every visitor. Use responsive settings on one layout instead. Long pages with many sliders, videos and embedded maps also add up; load videos and maps with a lightweight preview that only loads the player on click.",
+        ],
+      },
+      {
+        h: "Where to start",
+        blocks: [
+          { fig: "order", w: 720, h: 420, alt: "Order to speed up an Elementor site: measure, performance settings, hero and LCP, fonts and icons, addons, caching and script delay, containers, then measure again", caption: "Quick settings first, rebuild work like containers later, and measure the same pages after each change." },
+          "If your site is slow for reasons outside Elementor, such as hosting or plugins, [Why is my WordPress site slow?](/blog/why-is-my-wordpress-site-slow/) covers the wider list. And if you'd rather have it done for you, see my [WordPress speed optimization service](/services/wordpress-speed-optimization/).",
+          { tip: "Want to know what's slowing your Elementor site down? Start with a [free website audit](/free-audit/) and I'll go through it with you." },
+        ],
+      },
+    ],
+  },
+  {
     slug: "why-is-my-wordpress-site-slow",
     coverAlt: "Why a WordPress site is slow: a browser network waterfall with long loading bars next to a speed gauge in the slow zone",
     title: "Why is my WordPress site slow? 10 common causes and how to fix them",
