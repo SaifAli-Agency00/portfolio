@@ -492,7 +492,7 @@ html:not(.js) .theme-toggle {
 
 /* The role is the big line: it says what I do in the words people search for */
 .hero-role {
-  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
   font-weight: 750;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -948,7 +948,7 @@ html:not(.js) .theme-toggle {
 }
 
 .work-go::after {
-  content: " \2192";
+  content: "\00a0\2192";
 }
 
 /* The first case study gets a wide card on large screens */
@@ -976,6 +976,28 @@ html:not(.js) .theme-toggle {
 
   .work-list > li:first-child .work-title {
     font-size: 1.6rem;
+  }
+
+  /* With seven case studies the last row has room for one wide card too */
+  .work-list > li:last-child:nth-child(3n + 1) {
+    grid-column: span 2;
+  }
+
+  .work-list > li:last-child:nth-child(3n + 1) .work-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 16px;
+    align-content: start;
+  }
+
+  .work-list > li:last-child:nth-child(3n + 1) .work-inline {
+    grid-row: 1 / span 4;
+    margin: 0;
+  }
+
+  .work-list > li:last-child:nth-child(3n + 1) .work-cat {
+    padding-top: 14px;
   }
 }
 
@@ -1070,7 +1092,7 @@ html:not(.js) .theme-toggle {
 }
 
 .project-link::after {
-  content: " \2192";
+  content: "\00a0\2192";
 }
 
 /* ---------- Services ---------- */
@@ -1134,7 +1156,7 @@ html:not(.js) .theme-toggle {
 }
 
 .service-more a::after {
-  content: " \2192";
+  content: "\00a0\2192";
 }
 
 .service-signs {
