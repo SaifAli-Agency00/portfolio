@@ -6,6 +6,16 @@ export default function Header() {
     <header className="header">
       <div className="wrap header-inner">
         <Link href="/" className="brand" aria-label={`${site.name}, home`}>
+          <svg className="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="brand-bar" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" style={{ stopColor: "var(--ring-a)" }} />
+                <stop offset="1" style={{ stopColor: "var(--ring-b)" }} />
+              </linearGradient>
+            </defs>
+            <path d="M17 88 L50 12 L83 88" fill="none" stroke="currentColor" strokeWidth="15" strokeMiterlimit="10" />
+            <rect x="30" y="58" width="68" height="13" fill="url(#brand-bar)" />
+          </svg>
           {site.name}
         </Link>
         <nav aria-label="Main" id="site-nav">

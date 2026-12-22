@@ -324,20 +324,12 @@ a {
   text-decoration: none;
 }
 
-/* A small monogram tile before the name */
-.brand::before {
-  content: "SA";
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--ring-a), var(--ring-b) 55%, var(--ring-c));
-  color: #ffffff;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0;
+/* The Apex mark: an A whose crossbar runs out past the letter like a speed line */
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--text);
 }
 
 .header nav ul {
