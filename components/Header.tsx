@@ -17,6 +17,15 @@ export default function Header() {
             <li><Link href="/blog/">Blog</Link></li>
           </ul>
         </nav>
+        <button className="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark mode" title="Light or dark mode">
+          <svg className="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+          <svg className="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          </svg>
+        </button>
         <Link className="btn btn-small" href={auditPath} data-cta="audit">
           Free audit
         </Link>

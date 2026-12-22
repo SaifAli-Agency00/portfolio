@@ -21,6 +21,7 @@ import AuditCta from "@/components/AuditCta";
 import JsonLd from "@/components/JsonLd";
 import { posts } from "@/content/posts";
 import PostThumbList from "@/components/PostThumbList";
+import HeroScene from "@/components/HeroScene";
 import { abs, person } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -50,59 +51,99 @@ export default function Home() {
           },
         ]}
       />
-      {/* Opening title card: the curtains part, the projector light comes up, the title fades in.
-          The load time in the bottom bar is measured by public/fx.js. */}
+      {/* Opening: what I fix on the left; my photo on a 3D speed ring on the right.
+          The 3D ring (components/HeroScene) loads only after the page, and only on strong
+          desktop computers. Everyone else sees the same picture drawn in CSS.
+          The load time in the chip is measured by public/fx.js. */}
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-screen" aria-hidden="true">
-          <span className="beam" />
-          <span className="frame-mark tl" />
-          <span className="frame-mark tr" />
-          <span className="frame-mark bl" />
-          <span className="frame-mark br" />
-        </div>
-        <span className="curtain curtain-left" aria-hidden="true" />
-        <span className="curtain curtain-right" aria-hidden="true" />
-
-        <div className="hero-frame">
-          <p className="hero-presents">{site.location} presents</p>
-          <h1 className="hero-title" id="hero-title">
-            {site.name}
-            <span className="hero-role">{hero.h1Role}</span>
-          </h1>
-          <p className="hero-sub">
-            {hero.lines.map((line) => (
-              <span key={line}>{line} </span>
-            ))}
-          </p>
-          <p className="hero-intro">{hero.intro}</p>
-          <div className="actions">
-            <Link className="btn" href="#work">
-              See my work
-            </Link>
-            <Link className="btn btn-quiet" href={auditPath} data-cta="audit">
-              Get a free audit
-            </Link>
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="wrap hero-grid">
+          <div className="hero-frame">
+            <p className="hero-presents">
+              <span className="pulse" aria-hidden="true" />
+              Based in {site.location}
+            </p>
+            <h1 className="hero-title" id="hero-title">
+              <span className="hero-name">{site.name}</span>
+              <span className="hero-role">{hero.h1Role}</span>
+            </h1>
+            <p className="hero-sub">
+              {hero.lines.map((line) => (
+                <span key={line}>{line} </span>
+              ))}
+            </p>
+            <p className="hero-intro">{hero.intro}</p>
+            <div className="actions">
+              <Link className="btn" href={auditPath} data-cta="audit">
+                Get a free audit
+              </Link>
+              <Link className="btn btn-quiet" href="#work">
+                See my work
+              </Link>
+            </div>
+            <dl className="hero-stats" aria-label="PageSpeed Insights results for this website, mobile">
+              <div>
+                <dt>Mobile speed score</dt>
+                <dd>99</dd>
+              </div>
+              <div>
+                <dt>Largest paint</dt>
+                <dd>0.9 s</dd>
+              </div>
+              <div>
+                <dt>SEO score</dt>
+                <dd>100</dd>
+              </div>
+            </dl>
           </div>
-        </div>
 
-        <div className="hero-bar">
-          <p className="hero-time" aria-live="polite">
-            <span className="hero-time-label">This page loaded in</span>
-            <span data-loadtime suppressHydrationWarning>
-              a moment
-            </span>
-          </p>
-          <a className="hero-scroll" href="#work">
-            Scroll to the work
-          </a>
+          <div className="stage">
+            <div className="stage-disc" aria-hidden="true" />
+            <div className="stage-orbit" aria-hidden="true" />
+            <HeroScene />
+            <img
+              className="stage-photo"
+              src="/me/saif-720.webp"
+              srcSet="/me/saif-420.webp 420w, /me/saif-720.webp 720w"
+              sizes="(max-width: 960px) 300px, 420px"
+              width={720}
+              height={860}
+              alt={`${site.name}, web developer`}
+              fetchPriority="high"
+              decoding="async"
+            />
+            <p className="chip chip-score" aria-hidden="true">
+              <b>99</b> PageSpeed
+            </p>
+            <p className="chip chip-time" aria-live="polite">
+              <span className="hero-time-label">This page loaded in </span>
+              <span data-loadtime suppressHydrationWarning>
+                a moment
+              </span>
+            </p>
+            <p className="chip chip-seo" aria-hidden="true">
+              <b>100</b> SEO
+            </p>
+          </div>
         </div>
       </section>
 
       <section className="platforms" aria-label="Platforms and tools I work with">
-        <p>
-          <span className="platforms-lead">{hero.detail}</span>
-          <span className="platforms-list">{platforms.join(", ")}.</span>
-        </p>
+        <div className="wrap platforms-inner">
+          <p className="platforms-lead">{hero.detail}</p>
+          <div className="marquee">
+            <ul className="platforms-list">
+              {platforms.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <ul className="platforms-list" aria-hidden="true">
+              {platforms.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section className="section" id="work" aria-labelledby="work-title">

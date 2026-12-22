@@ -64,17 +64,36 @@
       } else loadCalendly(box);
     }
 
-    // Work index: the frame beside the list shows the row you point at or focus.
-    var rows = document.querySelectorAll(".work-row[data-index]");
-    var panes = document.querySelectorAll("[data-preview]");
-    function setCurrent(i) {
-      rows.forEach(function (r) { r.classList.toggle("is-current", r.getAttribute("data-index") === i); });
-      panes.forEach(function (p) { p.hidden = p.getAttribute("data-preview") !== i; });
-    }
-    rows.forEach(function (r) {
-      var i = r.getAttribute("data-index");
-      r.addEventListener("mouseenter", function () { setCurrent(i); });
-      r.addEventListener("focus", function () { setCurrent(i); });
+    // Light / dark switch in the header. The first choice comes from the small script in
+    // the page head (saved choice, else the system setting); this button flips and saves it.
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-theme-toggle]");
+      if (!btn) return;
+      var root = document.documentElement;
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      root.style.colorScheme = next;
+      try { localStorage.setItem("theme", next); } catch (err) {}
+      track("theme_switch", { theme: next });
     });
+
+    // Cards tilt a little towards the pointer (mouse only, and not with "Reduce motion").
+    if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".work-row, .project, .service").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
+          card.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
+          card.style.setProperty("--mx", ((x + 0.5) * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", ((y + 0.5) * 100).toFixed(1) + "%");
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.removeProperty("--rx");
+          card.style.removeProperty("--ry");
+        });
+      });
+    }
   });
 })();
