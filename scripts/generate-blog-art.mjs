@@ -9,20 +9,20 @@ const OUT = join(process.cwd(), "public", "art", "blog");
 mkdirSync(OUT, { recursive: true });
 
 const C = {
-  bg: "#0a0807",
-  bg2: "#14100c",
-  panel: "#1f1914",
-  panel2: "#2a221b",
-  line: "rgba(233,210,170,.22)",
-  text: "#f1ebdf",
-  muted: "#a69c8d",
-  neon: "#e9a650",
-  cyan: "#5fa8a3",
-  violet: "#d7c4a0",
-  amber: "#f0c27a",
-  red: "#c4402c",
-  green: "#7fb069",
-  top: "#241a12",
+  bg: "#0d0a1c",
+  bg2: "#141029",
+  panel: "#1c1636",
+  panel2: "#271f48",
+  line: "rgba(196,181,253,.22)",
+  text: "#f4f0ff",
+  muted: "#a59cc4",
+  neon: "#f472b6",
+  cyan: "#a78bfa",
+  violet: "#fdba74",
+  amber: "#c4b5fd",
+  red: "#f43f5e",
+  green: "#34d399",
+  top: "#1a1433",
 };
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace";
 const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif";
@@ -152,7 +152,7 @@ ${t(40, 186, "Repeated for every single visitor → slow first byte", { size: 19
 ${t(40, 270, "With page caching", { size: 24, weight: 700 })}
 ${box(40, 294, 140, 64)}${t(110, 333, "Visitor", { size: 20, anchor: "middle" })}
 ${arrow(186, 326, 232, 326, C.neon)}
-${box(240, 294, 260, 64, { stroke: C.neon, fill: "rgba(233,166,80,.12)" })}${t(370, 333, "Saved HTML copy", { size: 20, anchor: "middle" })}
+${box(240, 294, 260, 64, { stroke: C.neon, fill: "rgba(244,114,182,.12)" })}${t(370, 333, "Saved HTML copy", { size: 20, anchor: "middle" })}
 ${check(540, 326)}${t(564, 333, "Fast", { size: 20, fill: C.neon, weight: 700 })}
 ${t(40, 400, "WordPress builds the page once; the cache serves it.", { size: 19, fill: C.muted })}
 ${t(40, 432, "Run one page cache, not two.", { size: 19, fill: C.muted })}`,
@@ -274,7 +274,7 @@ ${t(40, 410, "The same goes for ads, embeds, banners and late-loading fonts.", {
       body: `${box(250, 120, 380, 400, { fill: C.panel, r: 18 })}${box(370, 104, 140, 34, { fill: C.panel2, r: 10 })}
 ${items.slice(0, 6).map((s, i) => `${check(300, 180 + i * 54, i < 5 ? C.neon : C.cyan)}${t(328, 187 + i * 54, s, { size: 22 })}`).join("")}
 ${box(690, 170, 320, 150, { fill: C.panel })}${box(712, 196, 200, 14, { fill: C.cyan, stroke: "none", r: 7 })}${box(712, 224, 150, 10, { fill: C.neon, stroke: "none", r: 5 })}${box(712, 248, 260, 9, { fill: C.muted, stroke: "none", r: 4.5 })}${box(712, 268, 220, 9, { fill: C.muted, stroke: "none", r: 4.5 })}
-<circle cx="900" cy="330" r="78" fill="rgba(95,168,163,.12)" stroke="${C.violet}" stroke-width="10"/><line x1="956" y1="386" x2="1030" y2="460" stroke="${C.violet}" stroke-width="18" stroke-linecap="round"/>`,
+<circle cx="900" cy="330" r="78" fill="rgba(167,139,250,.12)" stroke="${C.violet}" stroke-width="10"/><line x1="956" y1="386" x2="1030" y2="460" stroke="${C.violet}" stroke-width="18" stroke-linecap="round"/>`,
     }),
     figures: {
       pipeline: figure({
@@ -298,7 +298,7 @@ ${check(70, 346)}${t(96, 353, "Search Console's Pages report shows why", { size:
 ${["http://example.com/page", "http://www.example.com/page", "https://www.example.com/page", "…/page?utm_source=x"]
   .map((u, i) => `${box(40, 86 + i * 62, 340, 46, { fill: C.panel })}${t(56, 116 + i * 62, u, { size: 16, font: MONO, fill: C.muted })}${arrow(386, 109 + i * 62, 446, 200 + (i - 1.5) * 10, i < 3 ? C.amber : C.cyan)}`)
   .join("")}
-${box(452, 160, 228, 92, { stroke: C.neon, fill: "rgba(233,166,80,.12)" })}${t(566, 198, "https://example.com", { size: 16, font: MONO, anchor: "middle" })}${t(566, 226, "/page", { size: 16, font: MONO, anchor: "middle" })}
+${box(452, 160, 228, 92, { stroke: C.neon, fill: "rgba(244,114,182,.12)" })}${t(566, 198, "https://example.com", { size: 16, font: MONO, anchor: "middle" })}${t(566, 226, "/page", { size: 16, font: MONO, anchor: "middle" })}
 ${t(452, 290, "301 redirect", { size: 18, fill: C.amber, weight: 700 })}${t(452, 316, "for other hosts", { size: 17, fill: C.muted })}
 ${t(452, 348, "canonical tag", { size: 18, fill: C.cyan, weight: 700 })}${t(452, 374, "for URL parameters", { size: 17, fill: C.muted })}`,
       }),
@@ -484,8 +484,8 @@ try {
     const [a, b] = titles[slug];
     const band = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 <rect y="470" width="1200" height="160" fill="${C.bg}" opacity=".92"/>
-<text x="56" y="540" font-family="Bitstream Charter, DejaVu Serif, serif" font-size="54" font-weight="700" fill="${C.text}">${esc(a)}</text>
-<text x="56" y="592" font-family="Bitstream Charter, DejaVu Serif, serif" font-style="italic" font-size="32" fill="${C.neon}">${esc(b)}</text>
+<text x="56" y="540" font-family="Inter Display, Inter, DejaVu Sans, sans-serif" font-size="54" font-weight="800" fill="${C.text}">${esc(a)}</text>
+<text x="56" y="592" font-family="Inter, DejaVu Sans, sans-serif" font-weight="600" font-size="32" fill="${C.neon}">${esc(b)}</text>
 <text x="1144" y="592" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="22" fill="${C.muted}">Saif Ali</text></svg>`;
     await sharp(Buffer.from(c))
       .composite([{ input: Buffer.from(band) }])

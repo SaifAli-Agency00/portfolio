@@ -8,21 +8,21 @@ const OUT = join(process.cwd(), "public", "art");
 mkdirSync(OUT, { recursive: true });
 
 const C = {
-  // Warm projection-room tones with a teal and tungsten grade, to match the site.
-  bg: "#0a0807",
-  bg2: "#14100c",
-  panel: "#1f1914",
-  panel2: "#2a221b",
-  line: "rgba(233,210,170,.22)",
-  text: "#f1ebdf",
-  muted: "#a69c8d",
-  dim: "#7a7064",
-  neon: "#e9a650",
-  cyan: "#5fa8a3",
-  violet: "#d7c4a0",
-  amber: "#f0c27a",
-  red: "#c4402c",
-  top: "#241a12",
+  // Night violet with pink, violet and orange light, to match the site's violet and pink theme.
+  bg: "#0d0a1c",
+  bg2: "#141029",
+  panel: "#1c1636",
+  panel2: "#271f48",
+  line: "rgba(196,181,253,.22)",
+  text: "#f4f0ff",
+  muted: "#a59cc4",
+  dim: "#7b70a3",
+  neon: "#f472b6",
+  cyan: "#a78bfa",
+  violet: "#fdba74",
+  amber: "#c4b5fd",
+  red: "#f43f5e",
+  top: "#1a1433",
 };
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 const W = 640;
@@ -367,8 +367,8 @@ ${[0, 1, 2].map((i) => `<circle class="dt" cx="${190 + i * 20}" cy="249" r="5" f
 // 11. The player card: a pixel-art developer behind a laptop.
 {
   const P = {
-    H: "#2b1f17", h: "#4a3626", S: "#c98b5e", s: "#a56c45", E: "#0a0807", M: "#6e3f27",
-    W: "#f1ebdf", B: "#5fa8a3", b: "#3f7c78", C: "#e9a650", L: "#a69c8d", l: "#3a3028", G: "#e9a650",
+    H: "#2b1f17", h: "#4a3626", S: "#c98b5e", s: "#a56c45", E: "#0d0a1c", M: "#6e3f27",
+    W: "#f4f0ff", B: "#a78bfa", b: "#7c5cd6", C: "#f472b6", L: "#a59cc4", l: "#2a2150", G: "#f472b6",
   };
   const map = [
     "......HHHHHHHH......",
@@ -414,7 +414,7 @@ ${[0, 1, 2].map((i) => `<circle class="dt" cx="${190 + i * 20}" cy="249" r="5" f
 <title>Pixel-art avatar of Saif at his laptop</title>
 <defs><radialGradient id="gl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="${C.violet}" stop-opacity=".35"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.neon}"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}"/></linearGradient>
-<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(233,210,170,.07)"/></pattern></defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(196,181,253,.07)"/></pattern></defs>
 <style>${baseStyle}
 .bob{animation:bob 1.2s steps(2) infinite}@keyframes bob{50%{transform:translateY(4px)}}
 .eye{animation:eye 4s steps(1) infinite}@keyframes eye{0%,92%{opacity:1}94%,98%{opacity:0}}</style>
@@ -436,15 +436,15 @@ ${[0, 1, 2].map((i) => `<circle class="dt" cx="${190 + i * 20}" cy="249" r="5" f
 // A letterboxed title card, like the top of the home page.
 {
   delete art.__sprite;
-  const SERIF = "Bodoni Moda Variable, Didot, Georgia, serif";
+  const SERIF = "Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif";
   art["og"] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
 <defs><radialGradient id="beam" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="${C.neon}" stop-opacity=".2"/><stop offset="1" stop-color="${C.neon}" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="630" fill="#17120e"/><rect width="1200" height="630" fill="url(#beam)"/>
+<rect width="1200" height="630" fill="#120d24"/><rect width="1200" height="630" fill="url(#beam)"/>
 <rect width="1200" height="78" fill="${C.bg}"/><rect y="552" width="1200" height="78" fill="${C.bg}"/>
-<text x="600" y="190" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="30" fill="${C.muted}">Karachi, Pakistan</text>
-<text x="600" y="340" text-anchor="middle" font-family="${SERIF}" font-size="168" font-weight="500" fill="${C.text}">Saif Ali</text>
-<text x="600" y="420" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="38" fill="${C.neon}">Building websites. Improving performance.</text>
-<text x="600" y="470" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="38" fill="${C.neon}">Solving technical problems.</text>
+<text x="600" y="190" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="30" fill="${C.muted}">Karachi, Pakistan</text>
+<text x="600" y="340" text-anchor="middle" font-family="${SERIF}" font-size="150" font-weight="800" letter-spacing="-4" fill="${C.text}">Saif Ali</text>
+<text x="600" y="420" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="38" fill="${C.neon}">Building websites. Improving performance.</text>
+<text x="600" y="470" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="38" fill="${C.neon}">Solving technical problems.</text>
 <text x="600" y="600" text-anchor="middle" font-family="Schibsted Grotesk Variable, Arial, sans-serif" font-size="22" fill="${C.muted}">Web Developer and Technical SEO Specialist</text>
 </svg>`;
 }

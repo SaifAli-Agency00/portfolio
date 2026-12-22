@@ -1,43 +1,46 @@
 /* ==========================================================
    Saif Ali, portfolio
-   "Speed lab" theme, light and dark. Green for actions (the colour
-   PageSpeed uses for "good"), lime and teal as glow, one font family
+   "Speed lab" theme, light and dark. Violet for actions, pink and
+   orange as glow (Saif's pick, Dec 22), one font family
    plus the system monospace for numbers. The hero's 3D ring is
    decoration only and loads last. Decisions are in DESIGN.md.
    ========================================================== */
 
 /* ---------- Tokens: light (default) ---------- */
 :root {
-  --bg: #f7f7f2; /* page */
+  --bg: #faf8ff; /* page */
   --surface: #ffffff; /* cards, panels */
-  --sunk: #efeee7; /* chips, code, quiet fills */
-  --rule: #e1dfd5; /* borders and dividers */
-  --text: #121410; /* headings and body */
-  --body: #33372f; /* long reading text */
-  --muted: #5b6056; /* secondary text, 6:1 on --bg */
+  --sunk: #f2eefb; /* chips, code, quiet fills */
+  --rule: #e6dff6; /* borders and dividers */
+  --text: #140f24; /* headings and body */
+  --body: #3a3352; /* long reading text */
+  --muted: #5b5474; /* secondary text, 6.9:1 on --bg */
 
-  --primary: #0b6b3a; /* buttons, links, focus */
-  --primary-hover: #08552d;
-  --on-primary: #ffffff; /* text on --primary, 6.7:1 */
-  --primary-text: #0b6b3a; /* green used as text */
-  --primary-soft: #e2f2e6; /* tint behind green text */
-  --accent: #c8f169; /* lime highlight, never text on light */
+  --primary: #7c3aed; /* buttons, links, focus. White text on it is 5.7:1 */
+  --primary-hover: #6d28d9;
+  --on-primary: #ffffff;
+  --primary-text: #6d28d9; /* violet used as text */
+  --primary-soft: #f1eafe; /* tint behind violet text */
+  --accent: #f472b6; /* pink: buttons on dark bands, highlights; never text on light */
+  --on-accent: #1d0a17;
+  --accent-hover: #f9a8d4;
 
-  /* The glow colours of the hero ring and disc */
-  --ring-a: #14b8a6;
-  --ring-b: #22c55e;
-  --ring-c: #a3e635;
+  /* The glow colours of the hero ring and disc: violet, pink, orange */
+  --ring-a: #8b5cf6;
+  --ring-b: #ec4899;
+  --ring-c: #f97316;
 
   /* Dark bands: footer, audit band */
-  --band: #111510;
-  --band-2: #1b2019;
-  --band-rule: #2c3329;
-  --band-text: #eef1ea;
-  --band-muted: #a5ac9d;
+  --band: #140f24;
+  --band-2: #1d1633;
+  --band-rule: #2f2650;
+  --band-text: #f4f0ff;
+  --band-muted: #a9a0c8;
 
-  --glass: rgba(255, 255, 255, 0.78);
-  --grid: rgba(18, 20, 16, 0.07);
-  --shadow: 0 1px 2px rgba(18, 20, 16, 0.05), 0 14px 34px -14px rgba(18, 20, 16, 0.18);
+  --art-bg: #0d0a1c; /* behind the drawn pictures while they load */
+  --glass: rgba(255, 255, 255, 0.8);
+  --grid: rgba(20, 15, 36, 0.07);
+  --shadow: 0 1px 2px rgba(20, 15, 36, 0.05), 0 14px 34px -14px rgba(60, 30, 120, 0.22);
 
   --sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -53,53 +56,55 @@
 
 /* ---------- Tokens: dark ---------- */
 :root[data-theme="dark"] {
-  --bg: #0b0d0c;
-  --surface: #121614;
-  --sunk: #1a1f1c;
-  --rule: #252c28;
-  --text: #eef2ec;
-  --body: #c8cfc7;
-  --muted: #98a198;
+  --bg: #0b0816;
+  --surface: #151027;
+  --sunk: #1c1533;
+  --rule: #271f44;
+  --text: #f4f0ff;
+  --body: #d2cbe8;
+  --muted: #a59cc4;
 
-  --primary: #3ed37d;
-  --primary-hover: #63e29a;
-  --on-primary: #05120a;
-  --primary-text: #5fe197;
-  --primary-soft: rgba(62, 211, 125, 0.12);
-  --accent: #c8f169;
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --on-primary: #140a2e;
+  --primary-text: #b9a3ff;
+  --primary-soft: rgba(167, 139, 250, 0.14);
+  --accent: #f472b6;
+  --on-accent: #1d0a17;
+  --accent-hover: #f9a8d4;
 
-  --ring-a: #2dd4bf;
-  --ring-b: #3ed37d;
-  --ring-c: #c8f169;
+  --ring-a: #a78bfa;
+  --ring-b: #f472b6;
+  --ring-c: #fb923c;
 
-  --band: #111513;
-  --band-2: #181d1a;
-  --band-rule: #29302c;
-  --band-text: #eef2ec;
-  --band-muted: #9ea79e;
+  --band: #120e22;
+  --band-2: #1a1430;
+  --band-rule: #2c2348;
+  --band-text: #f4f0ff;
+  --band-muted: #a59cc4;
 
-  --glass: rgba(18, 22, 20, 0.72);
-  --grid: rgba(238, 242, 236, 0.05);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --glass: rgba(21, 16, 39, 0.74);
+  --grid: rgba(244, 240, 255, 0.05);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -18px rgba(0, 0, 0, 0.75);
 }
 
 /* Without the head script (no JavaScript), follow the system setting */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #0b0d0c;
-    --surface: #121614;
-    --sunk: #1a1f1c;
-    --rule: #252c28;
-    --text: #eef2ec;
-    --body: #c8cfc7;
-    --muted: #98a198;
-    --primary: #3ed37d;
-    --primary-hover: #63e29a;
-    --on-primary: #05120a;
-    --primary-text: #5fe197;
-    --primary-soft: rgba(62, 211, 125, 0.12);
-    --glass: rgba(18, 22, 20, 0.72);
-    --grid: rgba(238, 242, 236, 0.05);
+    --bg: #0b0816;
+    --surface: #151027;
+    --sunk: #1c1533;
+    --rule: #271f44;
+    --text: #f4f0ff;
+    --body: #d2cbe8;
+    --muted: #a59cc4;
+    --primary: #a78bfa;
+    --primary-hover: #c4b5fd;
+    --on-primary: #140a2e;
+    --primary-text: #b9a3ff;
+    --primary-soft: rgba(167, 139, 250, 0.14);
+    --glass: rgba(21, 16, 39, 0.74);
+    --grid: rgba(244, 240, 255, 0.05);
   }
 }
 
@@ -164,7 +169,7 @@ a {
 
 ::selection {
   background: var(--accent);
-  color: #121410;
+  color: #140f24;
 }
 
 :focus-visible {
@@ -328,7 +333,7 @@ a {
   height: 32px;
   border-radius: 9px;
   background: linear-gradient(135deg, var(--ring-a), var(--ring-b) 55%, var(--ring-c));
-  color: #08130c;
+  color: #ffffff;
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 800;
@@ -507,7 +512,7 @@ html:not(.js) .theme-toggle {
 
 /* A lime marker under the middle line */
 .hero-sub span:nth-child(2) {
-  background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 75%, transparent) 60%, color-mix(in srgb, var(--accent) 75%, transparent) 92%, transparent 92%);
+  background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 38%, transparent) 60%, color-mix(in srgb, var(--accent) 38%, transparent) 92%, transparent 92%);
 }
 
 [data-theme="dark"] .hero-sub span:nth-child(2) {
@@ -900,7 +905,7 @@ html:not(.js) .theme-toggle {
 .case-visual img {
   width: 100%;
   border-radius: calc(var(--r) - 6px);
-  background: #111510;
+  background: var(--art-bg);
 }
 
 .work-inline img {
@@ -1212,7 +1217,7 @@ html:not(.js) .theme-toggle {
   width: 100%;
   max-width: 260px;
   border-radius: var(--r);
-  background: #111510;
+  background: var(--art-bg);
 }
 
 .still figcaption {
@@ -1336,14 +1341,14 @@ html:not(.js) .theme-toggle {
 .audit-cta .btn {
   background: var(--accent);
   border-color: var(--accent);
-  color: #10140c;
+  color: var(--on-accent);
   box-shadow: 0 10px 30px -12px var(--accent);
 }
 
 .credits .btn:hover,
 .audit-cta .btn:hover {
-  background: #d6f88a;
-  border-color: #d6f88a;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .credits .btn-quiet {
@@ -1386,7 +1391,7 @@ html:not(.js) .theme-toggle {
 
 .credits-roll a {
   text-underline-offset: 4px;
-  text-decoration-color: rgba(200, 241, 105, 0.6);
+  text-decoration-color: rgba(244, 114, 182, 0.6);
 }
 
 .credits-roll a:hover {
@@ -1884,7 +1889,7 @@ html:not(.js) .theme-toggle {
   height: auto;
   margin-top: clamp(32px, 5vw, 48px);
   border-radius: var(--r-lg);
-  background: #111510;
+  background: var(--art-bg);
   box-shadow: var(--shadow);
 }
 
@@ -1921,7 +1926,7 @@ html:not(.js) .theme-toggle {
   width: 100%;
   height: auto;
   border-radius: var(--r);
-  background: #111510;
+  background: var(--art-bg);
   transition: transform 0.5s var(--ease), box-shadow 0.3s var(--ease);
 }
 
@@ -1972,7 +1977,7 @@ html:not(.js) .theme-toggle {
   width: 150px;
   height: auto;
   border-radius: calc(var(--r) - 6px);
-  background: #111510;
+  background: var(--art-bg);
 }
 
 /* Free audit call to action band */
@@ -2046,7 +2051,7 @@ html:not(.js) .theme-toggle {
   height: 40px;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--ring-a), var(--ring-b) 55%, var(--ring-c));
-  color: #08130c;
+  color: #ffffff;
   font-family: var(--mono);
   font-size: 0.9375rem;
   font-weight: 800;
@@ -2059,7 +2064,7 @@ html:not(.js) .theme-toggle {
   border-radius: var(--r-lg);
   overflow: hidden;
   background: #ffffff;
-  color: #121410;
+  color: #140f24;
 }
 
 .calendly-box .calendly-inline-widget {
@@ -2175,7 +2180,7 @@ html:not(.js) .theme-toggle {
   left: 10px;
   padding: 2px 10px;
   border-radius: 999px;
-  background: #111510;
+  background: var(--art-bg);
   color: #eef1ea;
   font-family: var(--mono);
   font-size: 0.75rem;
