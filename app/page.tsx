@@ -74,7 +74,7 @@ export default function Home() {
             </div>
             <p className="hero-where">
               <span className="pulse" aria-hidden="true" />
-              Based in {site.location}, working with clients worldwide
+              Based in {site.location} · clients worldwide
             </p>
           </div>
 
