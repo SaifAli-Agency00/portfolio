@@ -7,19 +7,25 @@ Every color is a CSS variable in `app/globals.css`. Light is the default; dark f
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--bg` | #f7f7f2 | #0b0d0c | page |
-| `--surface` | #ffffff | #121614 | cards, panels |
-| `--sunk` | #efeee7 | #1a1f1c | chips, code |
-| `--rule` | #e1dfd5 | #252c28 | borders |
-| `--text` | #121410 | #eef2ec | headings, body |
-| `--muted` | #5b6056 | #98a198 | secondary text (6:1+) |
-| `--primary` | #0b6b3a | #3ed37d | buttons, links, focus |
-| `--on-primary` | #ffffff | #05120a | text on primary |
-| `--accent` | #c8f169 | #c8f169 | lime highlight and buttons on dark bands; never text on light |
-| `--ring-a/b/c` | teal / green / lime | brighter | hero disc, 3D ring, glows only |
-| `--band` | #111510 | #111513 | footer and audit band |
+| `--bg` | #faf8ff | #0b0816 | page |
+| `--surface` | #ffffff | #151027 | cards, panels |
+| `--sunk` | #f2eefb | #1c1533 | chips, code, quiet fills |
+| `--rule` | #e6dff6 | #271f44 | borders and dividers |
+| `--text` | #140f24 | #f4f0ff | headings |
+| `--body` | #3a3352 | #d2cbe8 | long reading text |
+| `--muted` | #5b5474 | #a59cc4 | secondary text (6.9:1 on light) |
+| `--primary` | #7c3aed | #a78bfa | buttons, links, focus |
+| `--primary-hover` | #6d28d9 | #c4b5fd | hover on primary |
+| `--on-primary` | #ffffff | #140a2e | text on primary (5.7:1 light) |
+| `--primary-text` | #6d28d9 | #b9a3ff | violet used as text |
+| `--primary-soft` | #f1eafe | violet at 14% | tint behind violet text |
+| `--accent` | #f472b6 | #f472b6 | pink buttons and highlights on dark bands; never text on light |
+| `--on-accent` | #1d0a17 | #1d0a17 | text on pink |
+| `--ring-a/b/c` | #8b5cf6 / #ec4899 / #f97316 | #a78bfa / #f472b6 / #fb923c | hero disc and 3D ring only |
+| `--band` | #140f24 | #120e22 | footer and audit band |
+| `--art-bg` | #0d0a1c | #0d0a1c | behind drawn pictures while they load |
 
-Green is the action color because PageSpeed uses green for "good".
+Violet is the action color and pink is the highlight; Saif picked this pair on Dec 22, 2026. The hero and audit band glows use only violet and pink (ring-a and ring-b), so dark mode has no orange haze. The orange ring-c appears only as the tail of the 3D ring.
 
 ## Typography
 One family: Schibsted Grotesk (variable), weights 400 to 750. Numbers, labels and kickers use the system monospace (no download). Headings are tight (-0.025em to -0.045em). Body 17px, line height 1.6.
@@ -28,7 +34,7 @@ One family: Schibsted Grotesk (variable), weights 400 to 750. Numbers, labels an
 Content width 1200px, gutter clamp(20px, 4vw, 48px), sections clamp(72px, 10vw, 128px). Radius 8 / 14 / 22px, pills 999px. One shadow (`--shadow`).
 
 ## Components
-Buttons: primary (green, arrow), quiet (outline). Cards: 1px border, surface fill, small tilt and spotlight under the pointer. Chips: pill tags. Kicker: mono uppercase label with a short rule.
+Buttons: primary (violet, arrow), quiet (outline). Cards: 1px border, surface fill, small tilt and spotlight under the pointer. Chips: pill tags. Kicker: mono uppercase label with a short rule.
 
 ## Motion and 3D
 - Hero: photo on a gradient disc with a 3D particle "speed ring" that fills to 99%. Three.js (about 135 KB gzipped) loads in its own chunk only after the page has loaded and the browser is idle, and only on large screens with a mouse, a real GPU, 4+ CPU cores, no Save-Data and no Reduce motion. Everyone else sees the CSS ring.
@@ -36,4 +42,4 @@ Buttons: primary (green, arrow), quiet (outline). Cards: 1px border, surface fil
 - Everything stops with "Reduce motion".
 
 ## Imagery
-Real photo (cut out, WebP, 12 to 19 KB) in the hero. Case and blog art are the existing generated SVGs.
+Real photo (cut out, WebP, 12 to 19 KB) in the hero. Case, project and blog art are SVGs drawn by `scripts/generate-art.mjs` and `scripts/generate-blog-art.mjs` on a night violet base (#0d0a1c) with pink, violet and magenta highlights; share PNGs are rendered from them with sharp. Re-run those scripts after any palette change so the pictures match.
