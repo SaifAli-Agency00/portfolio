@@ -18,7 +18,7 @@ const C = {
   muted: "#a59cc4",
   neon: "#f472b6",
   cyan: "#a78bfa",
-  violet: "#fdba74",
+  violet: "#e879f9",
   amber: "#c4b5fd",
   red: "#f43f5e",
   green: "#34d399",

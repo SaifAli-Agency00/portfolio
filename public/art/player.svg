@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" width="320" height="380" role="img" aria-label="Pixel-art avatar of Saif at his laptop">
 <title>Pixel-art avatar of Saif at his laptop</title>
-<defs><radialGradient id="gl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fdba74" stop-opacity=".35"/><stop offset="1" stop-color="#fdba74" stop-opacity="0"/></radialGradient>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+<defs><radialGradient id="gl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#e879f9" stop-opacity=".35"/><stop offset="1" stop-color="#e879f9" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
 <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(196,181,253,.07)"/></pattern></defs>
 <style>
 .tw{animation:tw 2.6s ease-in-out infinite}

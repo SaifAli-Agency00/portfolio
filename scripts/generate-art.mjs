@@ -19,7 +19,7 @@ const C = {
   dim: "#7b70a3",
   neon: "#f472b6",
   cyan: "#a78bfa",
-  violet: "#fdba74",
+  violet: "#e879f9",
   amber: "#c4b5fd",
   red: "#f43f5e",
   top: "#1a1433",
