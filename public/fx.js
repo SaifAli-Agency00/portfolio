@@ -17,6 +17,36 @@
   else window.addEventListener("load", function () { setTimeout(showLoadTime, 0); });
 
 
+  // Phone and tablet menu: the button opens the links under the header bar.
+  function setMenu(header, open) {
+    var btn = header.querySelector("[data-menu-toggle]");
+    if (open) header.setAttribute("data-menu-open", "");
+    else header.removeAttribute("data-menu-open");
+    if (btn) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var header = document.querySelector(".header");
+    if (!header) return;
+    var btn = e.target.closest && e.target.closest("[data-menu-toggle]");
+    if (btn) {
+      setMenu(header, !header.hasAttribute("data-menu-open"));
+      return;
+    }
+    // A tap on a link in the menu, or anywhere outside it, closes it
+    if (header.hasAttribute("data-menu-open") && (!header.contains(e.target) || (e.target.closest && e.target.closest("nav a")))) setMenu(header, false);
+  });
+  document.addEventListener("keydown", function (e) {
+    var header = document.querySelector(".header");
+    if (e.key === "Escape" && header && header.hasAttribute("data-menu-open")) {
+      setMenu(header, false);
+      var btn = header.querySelector("[data-menu-toggle]");
+      if (btn) btn.focus();
+    }
+  });
+
   // ---- Lead tracking (GA4). Does nothing until GA4 is set up in content/site.ts. ----
   function track(name, params) {
     if (typeof window.gtag === "function") window.gtag("event", name, params || {});

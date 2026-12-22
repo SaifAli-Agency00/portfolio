@@ -59,20 +59,11 @@ export default function Home() {
         <div className="hero-glow" aria-hidden="true" />
         <div className="wrap hero-grid">
           <div className="hero-frame">
-            <p className="hero-presents">
-              <span className="pulse" aria-hidden="true" />
-              Based in {site.location}
-            </p>
             <h1 className="hero-title" id="hero-title">
               <span className="hero-name">{site.name}</span>
               <span className="hero-role">{hero.h1Role}</span>
             </h1>
-            <p className="hero-sub">
-              {hero.lines.map((line) => (
-                <span key={line}>{line} </span>
-              ))}
-            </p>
-            <p className="hero-intro">{hero.intro}</p>
+            <p className="hero-lead">{hero.lead}</p>
             <div className="actions">
               <Link className="btn" href={auditPath} data-cta="audit">
                 Get a free audit
@@ -81,20 +72,10 @@ export default function Home() {
                 See my work
               </Link>
             </div>
-            <dl className="hero-stats" aria-label="PageSpeed Insights results for this website, mobile">
-              <div>
-                <dt>Mobile speed score</dt>
-                <dd>99</dd>
-              </div>
-              <div>
-                <dt>Largest paint</dt>
-                <dd>0.9 s</dd>
-              </div>
-              <div>
-                <dt>SEO score</dt>
-                <dd>100</dd>
-              </div>
-            </dl>
+            <p className="hero-where">
+              <span className="pulse" aria-hidden="true" />
+              Based in {site.location}, working with clients worldwide
+            </p>
           </div>
 
           <div className="stage">
@@ -112,8 +93,8 @@ export default function Home() {
               fetchPriority="high"
               decoding="async"
             />
-            <p className="chip chip-score" aria-hidden="true">
-              <b>99</b> PageSpeed
+            <p className="chip chip-score">
+              <b>100</b> PageSpeed
             </p>
             <p className="chip chip-time" aria-live="polite">
               <span className="hero-time-label">This page loaded in </span>
@@ -121,7 +102,7 @@ export default function Home() {
                 a moment
               </span>
             </p>
-            <p className="chip chip-seo" aria-hidden="true">
+            <p className="chip chip-seo">
               <b>100</b> SEO
             </p>
           </div>

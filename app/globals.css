@@ -393,10 +393,33 @@ html:not(.js) .theme-toggle {
   display: none;
 }
 
+/* Menu button: only on phones and tablets, where the links don't fit in the bar */
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-toggle .menu-x,
+.header[data-menu-open] .menu-toggle .menu-bars {
+  display: none;
+}
+
+.header[data-menu-open] .menu-toggle .menu-x {
+  display: block;
+}
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding: calc(var(--header) + clamp(40px, 7vw, 88px)) 0 clamp(56px, 8vw, 104px);
+  padding: calc(var(--header) + clamp(28px, 6vw, 72px)) 0 clamp(40px, 7vw, 88px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -438,19 +461,6 @@ html:not(.js) .theme-toggle {
   justify-items: start;
 }
 
-.hero-presents {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px 6px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--glass);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
 .pulse {
   position: relative;
   width: 8px;
@@ -482,8 +492,8 @@ html:not(.js) .theme-toggle {
 
 .hero-title {
   display: grid;
-  gap: 14px;
-  margin: 24px 0 0;
+  gap: 16px;
+  margin: 0;
 }
 
 .hero-name {
@@ -497,60 +507,29 @@ html:not(.js) .theme-toggle {
 
 /* The role is the big line: it says what I do in the words people search for */
 .hero-role {
-  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
   font-weight: 750;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
-.hero-sub {
-  margin-top: 22px;
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  font-weight: 600;
-  line-height: 1.4;
+/* One short line under the heading. Nothing else competes with the buttons. */
+.hero-lead {
+  max-width: 34ch;
+  margin: 22px 0 30px;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--body);
+  text-wrap: pretty;
 }
 
-/* A lime marker under the middle line */
-.hero-sub span:nth-child(2) {
-  background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 38%, transparent) 60%, color-mix(in srgb, var(--accent) 38%, transparent) 92%, transparent 92%);
-}
-
-[data-theme="dark"] .hero-sub span:nth-child(2) {
-  background: none;
-  color: var(--accent);
-}
-
-.hero-intro {
-  max-width: 54ch;
-  margin: 12px 0 30px;
-  color: var(--muted);
-}
-
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-  margin: 34px 0 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--rule);
-}
-
-.hero-stats div {
-  display: grid;
-}
-
-.hero-stats dd {
-  order: -1;
-  margin: 0;
-  font-size: 1.9rem;
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--primary-text);
-}
-
-.hero-stats dt {
-  font-size: 0.8125rem;
+.hero-where {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -583,7 +562,7 @@ html:not(.js) .theme-toggle {
   position: absolute;
   left: -6%;
   right: -6%;
-  top: 30%;
+  top: 5.3%; /* centres the ring on the disc */
   aspect-ratio: 1;
   border-radius: 50%;
   border: 2px dashed color-mix(in srgb, var(--ring-b) 70%, transparent);
@@ -627,8 +606,14 @@ html:not(.js) .theme-toggle {
   width: 84%;
   transform: translateX(-50%);
   filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.22));
-  -webkit-mask-image: linear-gradient(#000 82%, transparent 100%);
-  mask-image: linear-gradient(#000 82%, transparent 100%);
+  /* Head and shoulders rise out of the top of the disc; below its middle the photo
+     is cut to the disc's circle, so there is no flat edge at the bottom. */
+  -webkit-mask-image:
+    linear-gradient(#000 58%, transparent 58%),
+    radial-gradient(circle closest-side at 50% 58%, #000 99.4%, transparent 100%);
+  mask-image:
+    linear-gradient(#000 58%, transparent 58%),
+    radial-gradient(circle closest-side at 50% 58%, #000 99.4%, transparent 100%);
 }
 
 .chip {
@@ -2236,9 +2221,55 @@ html:not(.js) .theme-toggle {
 @media (max-width: 960px) {
   .header nav {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 4px var(--gutter) 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 24px 40px -24px rgba(20, 15, 36, 0.35);
   }
 
-  .hero-grid,
+  .header[data-menu-open] nav {
+    display: block;
+    animation: fade 0.2s var(--ease);
+  }
+
+  .header nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .header nav li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .header nav a {
+    display: block;
+    padding: 14px 2px;
+    font-size: 1.0625rem;
+    color: var(--text);
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  html:not(.js) .menu-toggle {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  /* Tablets keep the photo beside the text, just smaller */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+
   .section-head,
   .about,
   .case-hero-grid,
@@ -2256,7 +2287,16 @@ html:not(.js) .theme-toggle {
   }
 
   .stage {
-    max-width: 380px;
+    max-width: 340px;
+  }
+
+  .chip {
+    padding: 8px 11px;
+    font-size: 0.75rem;
+  }
+
+  .chip b {
+    font-size: 1.1rem;
   }
 
   .work-list,
@@ -2296,29 +2336,31 @@ html:not(.js) .theme-toggle {
     width: 112px;
   }
 
+  /* Phones: text first, then the photo, one column */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
   .hero-role {
-    font-size: clamp(2.1rem, 9.6vw, 2.8rem);
+    font-size: clamp(2rem, 8.6vw, 2.6rem);
+  }
+
+  .hero-lead {
+    margin: 16px 0 24px;
+    font-size: 1.0625rem;
   }
 
   .hero .actions .btn {
     flex: 1 1 auto;
   }
 
-  .hero-stats dd {
-    font-size: 1.5rem;
+  .hero-where {
+    margin-top: 20px;
   }
 
   .stage {
-    max-width: 320px;
-  }
-
-  .chip {
-    padding: 8px 11px;
-    font-size: 0.75rem;
-  }
-
-  .chip b {
-    font-size: 1.1rem;
+    max-width: 290px;
   }
 
   .chip-score {
@@ -2330,11 +2372,25 @@ html:not(.js) .theme-toggle {
   }
 
   .header-inner {
-    gap: 12px;
+    gap: 8px;
   }
 
   .header .btn-small {
     padding: 0 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .theme-toggle,
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header .btn-small {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 0.875rem;
   }
 }
 

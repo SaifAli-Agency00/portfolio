@@ -37,6 +37,8 @@ export const hero = {
   lines: ["Building websites.", "Improving performance.", "Solving technical problems."],
   intro:
     "I develop responsive, user-friendly websites and the technical work behind them: speed, SEO structure and conversion tracking.",
+  // The one line under the heading on the home page. Kept short on purpose.
+  lead: "I make WordPress, Shopify and Kajabi sites load fast, rank on Google and track every lead.",
   detail:
     "With 2+ years of hands-on experience across WordPress, Shopify, Kajabi, Squarespace and Webflow.",
 };
