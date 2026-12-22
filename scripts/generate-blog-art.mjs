@@ -459,6 +459,69 @@ ${[
   };
 }
 
+// ======================================================================
+// 6. LocalBusiness schema for WordPress
+// ======================================================================
+{
+  const slug = "localbusiness-schema-wordpress";
+  const pin = (x, y, s = 1, col = C.neon) =>
+    `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -60 C-34 -60 -52 -34 -52 -10 C-52 24 0 66 0 66 C0 66 52 24 52 -10 C52 -34 34 -60 0 -60 Z" fill="${col}"/><circle cx="0" cy="-12" r="18" fill="${C.bg}"/></g>`;
+  const code = (x, y, lines) =>
+    lines.map(([k, v, ind], i) => `${t(x + (ind || 0) * 22, y + i * 30, k, { size: 19, font: MONO, fill: C.cyan })}${v ? t(x + (ind || 0) * 22 + k.length * 11.6 + 8, y + i * 30, v, { size: 19, font: MONO, fill: C.amber }) : ""}`).join("");
+  posts[slug] = {
+    cover: cover({
+      title: "LocalBusiness schema for WordPress: a map pin and business details connected to structured data code and a search result",
+      label: "GUIDE · LOCAL SCHEMA",
+      accent: C.neon,
+      glowAt: [520, 300],
+      body: `${pin(220, 300, 1.4)}
+${box(330, 150, 420, 300, { fill: C.panel, r: 14 })}${t(356, 190, "{ JSON-LD }", { size: 20, weight: 700, font: MONO, fill: C.text })}
+${code(356, 232, [['"@type":', '"Plumber"'], ['"name":', '"…"'], ['"address":', '{…}'], ['"telephone":', '"…"'], ['"openingHours":', '[…]'], ['"geo":', '{…}']])}
+${arrow(770, 300, 830, 300, C.neon)}
+${box(850, 200, 260, 200, { fill: C.panel })}${box(872, 226, 150, 14, { fill: C.cyan, stroke: "none", r: 7 })}${box(872, 254, 200, 10, { fill: C.muted, stroke: "none", r: 5 })}${box(872, 274, 170, 10, { fill: C.muted, stroke: "none", r: 5 })}
+${check(890, 318)}${t(912, 325, "address", { size: 17, fill: C.text })}${check(890, 360)}${t(912, 367, "hours", { size: 17, fill: C.text })}`,
+    }),
+    figures: {
+      fields: figure({
+        title: "LocalBusiness schema properties mapped from a business card: name, address, telephone, url, opening hours, geo coordinates, image, price range and sameAs",
+        h: 460,
+        body: `${t(40, 56, "Your details → schema properties", { size: 24, weight: 700 })}
+${box(40, 84, 250, 320, { fill: C.panel })}${pin(165, 160, 0.6)}
+${box(64, 220, 200, 14, { fill: C.text, stroke: "none", r: 7 })}${box(64, 250, 170, 10, { fill: C.muted, stroke: "none", r: 5 })}${box(64, 272, 150, 10, { fill: C.muted, stroke: "none", r: 5 })}${box(64, 302, 120, 10, { fill: C.cyan, stroke: "none", r: 5 })}${box(64, 332, 180, 10, { fill: C.amber, stroke: "none", r: 5 })}${box(64, 362, 100, 10, { fill: C.muted, stroke: "none", r: 5 })}
+${arrow(300, 244, 352, 244)}
+${[["name", "required", C.neon], ["address", "required", C.neon], ["telephone", "", C.cyan], ["url", "", C.cyan], ["openingHoursSpecification", "", C.cyan], ["geo", "", C.cyan], ["image · priceRange · sameAs", "", C.muted]]
+  .map(([a, b, col], i) => `${t(370, 110 + i * 44, a, { size: 18, font: MONO, fill: col, weight: b ? 700 : 400 })}${b ? t(680, 110 + i * 44, b, { size: 15, anchor: "end", fill: C.neon }) : ""}`)
+  .join("")}
+${t(40, 436, "Name and address are what Google asks for; add the rest when true.", { size: 18, fill: C.muted })}`,
+      }),
+      where: figure({
+        title: "Adding LocalBusiness schema in WordPress from one source: an SEO plugin or a code snippet, not both, to avoid duplicate or conflicting markup",
+        h: 420,
+        body: `${t(40, 56, "One source of schema", { size: 24, weight: 700 })}
+${box(40, 90, 280, 110, { stroke: C.cyan })}${t(180, 136, "SEO plugin", { size: 22, weight: 700, anchor: "middle", fill: C.cyan })}${t(180, 166, "fill in a form", { size: 17, anchor: "middle", fill: C.muted })}
+${t(360, 152, "or", { size: 20, anchor: "middle", fill: C.muted })}
+${box(400, 90, 280, 110, { stroke: C.amber })}${t(540, 136, "Code snippet", { size: 22, weight: 700, anchor: "middle", fill: C.amber })}${t(540, 166, "JSON-LD in wp_head", { size: 17, anchor: "middle", fill: C.muted, font: MONO })}
+${check(70, 250)}${t(96, 257, "One block, one set of business details", { size: 19 })}
+${cross(70, 300)}${t(96, 307, "Theme + plugin + snippet all adding their own", { size: 19 })}
+${cross(70, 350)}${t(96, 357, "Two different addresses or phone numbers", { size: 19 })}`,
+      }),
+      test: figure({
+        title: "Testing LocalBusiness schema: run the Rich Results Test, check the Schema Markup Validator, then compare the details with the Google Business Profile",
+        h: 380,
+        body: `${t(40, 56, "Test before you trust it", { size: 24, weight: 700 })}
+${[["Rich Results Test", "fix any errors", C.cyan], ["Schema Validator", "validator.schema.org", C.amber], ["Business Profile", "same details", C.neon]]
+  .map(([a, b, col], i) => {
+    const x = 40 + i * 226;
+    return `${box(x, 96, 196, 160, { stroke: col })}<circle cx="${x + 98}" cy="140" r="22" fill="${col}"/>${t(x + 98, 148, String(i + 1), { size: 22, weight: 700, anchor: "middle", fill: C.bg, font: MONO })}${t(x + 98, 198, a, { size: 19, weight: 700, anchor: "middle" })}${t(x + 98, 228, b, { size: 15, anchor: "middle", fill: C.muted })}${i < 2 ? arrow(x + 200, 176, x + 222, 176) : ""}`;
+  })
+  .join("")}
+${t(40, 314, "Run it again after a theme change, a plugin update", { size: 19, fill: C.muted })}
+${t(40, 342, "or new opening hours.", { size: 19, fill: C.muted })}`,
+      }),
+    },
+  };
+}
+
 // ---------- write files ----------
 const min = (svg) => svg.replace(/\n\s*/g, "\n").trim() + "\n";
 for (const [slug, { cover: c, figures }] of Object.entries(posts)) {
@@ -477,6 +540,7 @@ const titles = {
   "technical-seo-checklist-small-business": ["A technical SEO checklist", "for small business websites"],
   "track-leads-with-ga4-and-google-tag-manager": ["Track leads with GA4 + GTM", "forms, calls and bookings"],
   "speed-up-elementor-website": ["How to speed up Elementor", "8 fixes that work"],
+  "localbusiness-schema-wordpress": ["LocalBusiness schema for WordPress", "a step-by-step guide"],
 };
 try {
   const { default: sharp } = await import("sharp");

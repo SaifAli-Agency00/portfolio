@@ -114,7 +114,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     work: ["technical-seo-website-structure", "healthcare-landing-pages"],
-    posts: ["technical-seo-checklist-small-business", "core-web-vitals-explained"],
+    posts: ["technical-seo-checklist-small-business", "localbusiness-schema-wordpress", "core-web-vitals-explained"],
   },
   {
     slug: "ga4-conversion-tracking",

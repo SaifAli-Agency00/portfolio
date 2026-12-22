@@ -3,7 +3,7 @@
 
 // fig: an explainer picture from public/art/blog/<slug>-<name>.svg (drawn by scripts/generate-blog-art.mjs).
 export type Figure = { fig: string; w: number; h: number; alt: string; caption?: string };
-export type Block = string | { ul: string[] } | { ol: string[] } | { tip: string } | Figure;
+export type Block = string | { ul: string[] } | { ol: string[] } | { tip: string } | { code: string } | Figure;
 
 // Each post has a cover at /art/blog/<slug>.svg and a share picture at /art/blog/<slug>-og.png.
 export const coverOf = (slug: string) => `/art/blog/${slug}.svg`;
@@ -24,6 +24,149 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  {
+    slug: "localbusiness-schema-wordpress",
+    coverAlt: "LocalBusiness schema for WordPress: a map pin and business details connected to structured data code and a search result",
+    title: "How to add LocalBusiness schema to a WordPress site",
+    description:
+      "A practical guide to LocalBusiness structured data on WordPress: which type to pick, the properties that matter, how to add it, test it and avoid common mistakes.",
+    date: "2026-12-23",
+    minutes: 8,
+    tags: ["SEO", "WordPress", "Schema"],
+    intro: [
+      "If you run a local business, you want Google to know exactly who you are, where you are and when you're open. LocalBusiness schema is a small block of structured data that tells search engines those facts in a format they read directly.",
+      "It won't put you at the top of Google Maps on its own, but it removes guesswork, and it takes less than an hour to set up properly on WordPress. Here is how I do it.",
+    ],
+    sections: [
+      {
+        h: "What LocalBusiness schema does, and what it doesn't",
+        blocks: [
+          "Structured data (also called schema markup) is code in your page, usually in JSON-LD format, that describes the page in a fixed vocabulary from schema.org. LocalBusiness is the part of that vocabulary for businesses with a physical location or a service area.",
+          {
+            ul: [
+              "**It does:** confirm your business name, address, phone number, opening hours and website in a format search engines don't have to interpret.",
+              "**It does:** help Google connect your website with the same business elsewhere, such as your social profiles.",
+              "**It doesn't:** replace your Google Business Profile. The map results are driven mainly by that profile, your reviews and how close the searcher is.",
+              "**It doesn't:** guarantee any special search feature. Google decides what to show.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "1. Pick the most specific type",
+        blocks: [
+          "LocalBusiness has many more specific types, such as `Dentist`, `Plumber`, `Restaurant`, `LegalService` or `HomeAndConstructionBusiness`. Use the most specific one that truly describes the business. If nothing fits, plain `LocalBusiness` is fine.",
+          "Check the full list on schema.org before you guess. A wrong type is worse than a general one.",
+        ],
+      },
+      {
+        h: "2. Fill in the properties that matter",
+        blocks: [
+          "Google's documentation asks for a **name** and an **address**. The rest are recommended, and worth adding when they're true for the business:",
+          { fig: "fields", w: 720, h: 460, alt: "LocalBusiness schema properties mapped from a business card: name, address, telephone, url, opening hours, geo coordinates, image, price range and sameAs", caption: "Each fact on your contact page has a matching schema property." },
+          {
+            ul: [
+              "**address** as a `PostalAddress`, with street, city, region, postal code and country.",
+              "**telephone** in international format, such as +92 for Pakistan.",
+              "**url** for the page that represents the business, usually the home page or the location page.",
+              "**openingHoursSpecification** with days, opening and closing times. Update it for holidays and changes.",
+              "**geo** with latitude and longitude, taken from Google Maps.",
+              "**image** and **logo** pointing to real images on your site.",
+              "**priceRange**, for example $$, if it helps customers.",
+              "**sameAs** listing your official social and directory profiles.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "3. See what the code looks like",
+        blocks: [
+          "This is a trimmed example for a made-up plumber. The values are placeholders, so replace every one with the business's real details:",
+          {
+            code: `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "name": "Example Plumbing",
+  "url": "https://www.example.com/",
+  "telephone": "+1-555-0100",
+  "image": "https://www.example.com/images/van.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Example Street",
+    "addressLocality": "Springfield",
+    "postalCode": "00000",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "17:00"
+  }]
+}
+</script>`,
+          },
+        ],
+      },
+      {
+        h: "4. Add it to WordPress from one place only",
+        blocks: [
+          "There are two common ways to add the markup. Choose one and stick with it:",
+          {
+            ul: [
+              "**An SEO plugin.** Rank Math has a Local SEO setting, and Yoast offers a Local SEO add-on. You fill in a form and the plugin outputs the schema for you.",
+              "**A code snippet.** Paste the JSON-LD into a snippet plugin set to load in the page head, or print it from a child theme with the `wp_head` hook. This gives you full control.",
+            ],
+          },
+          { fig: "where", w: 720, h: 420, alt: "Adding LocalBusiness schema in WordPress from one source: an SEO plugin or a code snippet, not both, to avoid duplicate or conflicting markup", caption: "Two sources usually means two conflicting versions of your business." },
+          "Before adding anything, check what your theme and plugins already output. View the page source and search for `application/ld+json`, or run the page through the Rich Results Test. Many themes and SEO plugins add Organization or LocalBusiness markup by default.",
+        ],
+      },
+      {
+        h: "5. Match your Google Business Profile exactly",
+        blocks: [
+          "Your business name, address and phone number should be written the same way in the schema, on the page itself and in your Google Business Profile. Small differences, such as an old phone number or a different suite number, send mixed signals.",
+          "The details in your markup should also be visible on the page. If the schema says you open at 8am, your contact page should say so too.",
+        ],
+      },
+      {
+        h: "6. Test it, then test it again after changes",
+        blocks: [
+          { fig: "test", w: 720, h: 380, alt: "Testing LocalBusiness schema: run the Rich Results Test, check the Schema Markup Validator, then compare the details with the Google Business Profile", caption: "Test every time you change theme, plugin or business details." },
+          {
+            ol: [
+              "Run the page through Google's **Rich Results Test** and fix any errors it reports.",
+              "Check it in the **Schema Markup Validator** at validator.schema.org, which checks against the full schema.org vocabulary.",
+              "Compare every value with your Google Business Profile.",
+              "In Search Console, use URL Inspection to confirm Google can crawl the page.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Common mistakes to avoid",
+        blocks: [
+          {
+            ul: [
+              "**Adding your own reviews as star ratings.** Google doesn't show review stars for reviews a business publishes about itself in LocalBusiness or Organization markup.",
+              "**Two plugins outputting schema** with different names or addresses.",
+              "**Opening hours that are out of date** after a change or a holiday.",
+              "**One block for several locations.** Give each location its own page with its own markup.",
+              "**Marking up details that aren't on the page.**",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Where it fits in your SEO",
+        blocks: [
+          "Schema is one part of technical SEO. Make sure the basics are in place too, from indexing and sitemaps to titles and internal links. My [technical SEO checklist for small business websites](/blog/technical-seo-checklist-small-business/) covers them, and if you'd like it set up for you, see my [technical SEO service](/services/technical-seo/).",
+          { tip: "Not sure what structured data your site already has? A [free website audit](/free-audit/) includes a schema check along with speed and tracking." },
+        ],
+      },
+    ],
+  },
   {
     slug: "speed-up-elementor-website",
     coverAlt: "Speeding up an Elementor website: deeply nested page builder blocks slimmed down next to a speed gauge moving into the fast zone",

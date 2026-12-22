@@ -47,6 +47,12 @@ const fmt = (d: string) =>
 
 function Body({ b, slug }: { b: Block; slug: string }) {
   if (typeof b === "string") return <p><Rich text={b} /></p>;
+  if ("code" in b)
+    return (
+      <pre className="post-code">
+        <code>{b.code}</code>
+      </pre>
+    );
   if ("fig" in b)
     return (
       <figure className="post-fig">
