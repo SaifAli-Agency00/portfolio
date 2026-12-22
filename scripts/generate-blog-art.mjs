@@ -9,20 +9,20 @@ const OUT = join(process.cwd(), "public", "art", "blog");
 mkdirSync(OUT, { recursive: true });
 
 const C = {
-  bg: "#0d0a1c",
-  bg2: "#141029",
-  panel: "#1c1636",
-  panel2: "#271f48",
+  bg: "#050b1a",
+  bg2: "#0a1428",
+  panel: "#0f1c38",
+  panel2: "#16284d",
   line: "rgba(196,181,253,.22)",
-  text: "#f4f0ff",
-  muted: "#a59cc4",
-  neon: "#f472b6",
-  cyan: "#a78bfa",
-  violet: "#e879f9",
-  amber: "#c4b5fd",
+  text: "#eef4ff",
+  muted: "#93a3c6",
+  neon: "#22d3ee",
+  cyan: "#3d82ff",
+  violet: "#5ce1ff",
+  amber: "#93c5fd",
   red: "#f43f5e",
   green: "#34d399",
-  top: "#1a1433",
+  top: "#0d1833",
 };
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace";
 const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif";

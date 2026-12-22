@@ -8,21 +8,21 @@ const OUT = join(process.cwd(), "public", "art");
 mkdirSync(OUT, { recursive: true });
 
 const C = {
-  // Night violet with pink, violet and orange light, to match the site's violet and pink theme.
-  bg: "#0d0a1c",
-  bg2: "#141029",
-  panel: "#1c1636",
-  panel2: "#271f48",
+  // Night blue with electric blue and cyan light, to match the site's white and electric blue theme.
+  bg: "#050b1a",
+  bg2: "#0a1428",
+  panel: "#0f1c38",
+  panel2: "#16284d",
   line: "rgba(196,181,253,.22)",
-  text: "#f4f0ff",
-  muted: "#a59cc4",
-  dim: "#7b70a3",
-  neon: "#f472b6",
-  cyan: "#a78bfa",
-  violet: "#e879f9",
-  amber: "#c4b5fd",
+  text: "#eef4ff",
+  muted: "#93a3c6",
+  dim: "#6577a3",
+  neon: "#22d3ee",
+  cyan: "#3d82ff",
+  violet: "#5ce1ff",
+  amber: "#93c5fd",
   red: "#f43f5e",
-  top: "#1a1433",
+  top: "#0d1833",
 };
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 const W = 640;
@@ -367,8 +367,8 @@ ${[0, 1, 2].map((i) => `<circle class="dt" cx="${190 + i * 20}" cy="249" r="5" f
 // 11. The player card: a pixel-art developer behind a laptop.
 {
   const P = {
-    H: "#2b1f17", h: "#4a3626", S: "#c98b5e", s: "#a56c45", E: "#0d0a1c", M: "#6e3f27",
-    W: "#f4f0ff", B: "#a78bfa", b: "#7c5cd6", C: "#f472b6", L: "#a59cc4", l: "#2a2150", G: "#f472b6",
+    H: "#2b1f17", h: "#4a3626", S: "#c98b5e", s: "#a56c45", E: "#050b1a", M: "#6e3f27",
+    W: "#eef4ff", B: "#3d82ff", b: "#2f5fd6", C: "#22d3ee", L: "#93a3c6", l: "#1a2a52", G: "#22d3ee",
   };
   const map = [
     "......HHHHHHHH......",
@@ -439,7 +439,7 @@ ${[0, 1, 2].map((i) => `<circle class="dt" cx="${190 + i * 20}" cy="249" r="5" f
   const SERIF = "Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif";
   art["og"] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
 <defs><radialGradient id="beam" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="${C.neon}" stop-opacity=".2"/><stop offset="1" stop-color="${C.neon}" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="630" fill="#120d24"/><rect width="1200" height="630" fill="url(#beam)"/>
+<rect width="1200" height="630" fill="#07101f"/><rect width="1200" height="630" fill="url(#beam)"/>
 <rect width="1200" height="78" fill="${C.bg}"/><rect y="552" width="1200" height="78" fill="${C.bg}"/>
 <text x="600" y="190" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="30" fill="${C.muted}">Karachi, Pakistan</text>
 <text x="600" y="340" text-anchor="middle" font-family="${SERIF}" font-size="150" font-weight="800" letter-spacing="-4" fill="${C.text}">Saif Ali</text>

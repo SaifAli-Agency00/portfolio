@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-<defs><radialGradient id="beam" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#f472b6" stop-opacity=".2"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="630" fill="#120d24"/><rect width="1200" height="630" fill="url(#beam)"/>
-<rect width="1200" height="78" fill="#0d0a1c"/><rect y="552" width="1200" height="78" fill="#0d0a1c"/>
-<text x="600" y="190" text-anchor="middle" font-family="Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif" font-weight="600" font-size="30" fill="#a59cc4">Karachi, Pakistan</text>
-<text x="600" y="340" text-anchor="middle" font-family="Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif" font-size="150" font-weight="800" letter-spacing="-4" fill="#f4f0ff">Saif Ali</text>
-<text x="600" y="420" text-anchor="middle" font-family="Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif" font-weight="600" font-size="38" fill="#f472b6">Building websites. Improving performance.</text>
-<text x="600" y="470" text-anchor="middle" font-family="Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif" font-weight="600" font-size="38" fill="#f472b6">Solving technical problems.</text>
-<text x="600" y="600" text-anchor="middle" font-family="Schibsted Grotesk Variable, Arial, sans-serif" font-size="22" fill="#a59cc4">Web Developer and Technical SEO Specialist</text>
+<defs><radialGradient id="beam" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#22d3ee" stop-opacity=".2"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="630" fill="#07101f"/><rect width="1200" height="630" fill="url(#beam)"/>
+<rect width="1200" height="78" fill="#050b1a"/><rect y="552" width="1200" height="78" fill="#050b1a"/>
+<text x="600" y="190" text-anchor="middle" font-family="Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif" font-weight="600" font-size="30" fill="#93a3c6">Karachi, Pakistan</text>
+<text x="600" y="340" text-anchor="middle" font-family="Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif" font-size="150" font-weight="800" letter-spacing="-4" fill="#eef4ff">Saif Ali</text>
+<text x="600" y="420" text-anchor="middle" font-family="Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif" font-weight="600" font-size="38" fill="#22d3ee">Building websites. Improving performance.</text>
+<text x="600" y="470" text-anchor="middle" font-family="Inter Display, Inter, Schibsted Grotesk, Arial, sans-serif" font-weight="600" font-size="38" fill="#22d3ee">Solving technical problems.</text>
+<text x="600" y="600" text-anchor="middle" font-family="Schibsted Grotesk Variable, Arial, sans-serif" font-size="22" fill="#93a3c6">Web Developer and Technical SEO Specialist</text>
 </svg>
