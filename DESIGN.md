@@ -28,13 +28,13 @@ Every color is a CSS variable in `app/globals.css`. Light is the default; dark f
 Violet is the action color and pink is the highlight; Saif picked this pair on Dec 22, 2026. The hero and audit band glows use only violet and pink (ring-a and ring-b), so dark mode has no orange haze. The orange ring-c appears only as the tail of the 3D ring.
 
 ## Typography
-One family: Schibsted Grotesk (variable), weights 400 to 750. Numbers, labels and kickers use the system monospace (no download). Headings are tight (-0.025em to -0.045em). Body 17px, line height 1.6.
+Headings: Bricolage Grotesque (variable, optical size), tight tracking (-0.02em to -0.04em). Body: Instrument Sans (variable). Both self-hosted from @fontsource-variable. Kickers use the system monospace (no download). Body 17px, line height 1.6.
 
 ## Spacing and shape
 Content width 1200px, gutter clamp(20px, 4vw, 48px), sections clamp(72px, 10vw, 128px). Radius 8 / 14 / 22px, pills 999px. One shadow (`--shadow`).
 
 ## Components
-Buttons: primary (violet, arrow), quiet (outline). Cards: 1px border, surface fill, small tilt and spotlight under the pointer. Chips: pill tags. Kicker: mono uppercase label with a short rule.
+Buttons: primary (electric blue, arrow), quiet (outline). Cards: 1px border, 22px radius, surface fill, soft resting shadow, 3px lift on hover. Card grids use CSS subgrid so titles, details and links line up across each row. Chips: pill tags. Kicker: mono uppercase label with a short rule.
 
 ## Motion and 3D
 - Hero: photo on a gradient disc with a 3D particle "speed ring" that fills to 99%. Three.js (about 135 KB gzipped) loads in its own chunk only after the page has loaded and the browser is idle, and only on large screens with a mouse, a real GPU, 4+ CPU cores, no Save-Data and no Reduce motion. Everyone else sees the CSS ring.

@@ -42,7 +42,8 @@
   --grid: rgba(10, 16, 32, 0.06);
   --shadow: 0 1px 2px rgba(10, 16, 32, 0.05), 0 14px 34px -14px rgba(0, 60, 180, 0.2);
 
-  --sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Bricolage Grotesque Variable", var(--sans); /* headings */
   --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
 
   --wrap: 1200px;
@@ -136,10 +137,11 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--sans);
+  font-family: var(--display);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -821,67 +823,74 @@ html:not(.js) .theme-toggle {
   color: var(--muted);
 }
 
-/* Shared card look, with a gentle tilt towards the pointer (public/fx.js sets the angles) */
+/* Shared card look: one border, one radius, a soft resting shadow, a small lift on hover */
 .work-row,
 .project,
 .service,
 .quote,
 .post-list-thumbs > li a {
   border: 1px solid var(--rule);
-  border-radius: var(--r);
+  border-radius: var(--r-lg);
   background: var(--surface);
-  transition: border-color 0.25s, box-shadow 0.3s var(--ease), transform 0.4s var(--ease);
-}
-
-.work-row,
-.project,
-.service {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--ring-b) 9%, transparent), transparent 45%);
+  box-shadow: 0 1px 2px rgba(10, 16, 32, 0.04);
+  transition: border-color 0.25s, box-shadow 0.3s var(--ease), translate 0.3s var(--ease);
 }
 
 .work-row:hover,
 .project:hover,
 .service:hover {
-  border-color: color-mix(in srgb, var(--primary) 55%, var(--rule));
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--rule));
   box-shadow: var(--shadow);
+  translate: 0 -3px;
 }
 
-/* ---------- Work grid ---------- */
-.work-list {
+/* Card grids share one gap, and each card's parts sit on shared rows (subgrid),
+   so titles, details and links line up across a row whatever their length. */
+.work-list,
+.projects,
+.services {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
 }
 
+/* ---------- Work grid: one wide featured case, then six in a 3 x 2 grid ---------- */
 .work-list > li {
-  display: flex;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
 }
 
 .work-row {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 12px 22px;
+  grid-row: span 5;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 10px;
   text-decoration: none;
+  color: inherit;
 }
 
 .work-inline {
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 18px;
   overflow: hidden;
-  border-radius: calc(var(--r) - 6px);
+  border-radius: calc(var(--r-lg) - 8px);
+  background: var(--art-bg);
 }
 
 .work-inline img,
 .project-art,
 .case-visual img {
+  display: block;
   width: 100%;
-  border-radius: calc(var(--r) - 6px);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: calc(var(--r-lg) - 8px);
   background: var(--art-bg);
 }
 
@@ -890,40 +899,42 @@ html:not(.js) .theme-toggle {
 }
 
 .work-row:hover .work-inline img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .work-cat,
 .work-title,
 .work-meta,
 .work-go {
-  padding-inline: 8px;
+  padding-inline: 12px;
 }
 
 .work-cat {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--primary-text);
 }
 
 .work-title {
-  font-size: 1.25rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
   font-weight: 700;
-  line-height: 1.22;
+  line-height: 1.2;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .work-meta {
+  margin-top: 8px;
   font-size: 0.9375rem;
   color: var(--muted);
 }
 
 .work-go {
-  margin-top: auto;
-  padding-top: 10px;
+  align-self: end;
+  margin-top: 18px;
+  padding-bottom: 8px;
   font-size: 0.9375rem;
   font-weight: 650;
   color: var(--primary-text);
@@ -931,90 +942,82 @@ html:not(.js) .theme-toggle {
 
 .work-go::after {
   content: "\00a0\2192";
+  display: inline-block;
+  transition: translate 0.25s var(--ease);
 }
 
-/* The first case study gets a wide card on large screens */
-@media (min-width: 961px) {
+.work-row:hover .work-go::after {
+  translate: 4px 0;
+}
+
+/* The first case study is the featured one: full width, picture beside the text */
+@media (min-width: 681px) {
   .work-list > li:first-child {
-    grid-column: span 2;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: block;
   }
 
   .work-list > li:first-child .work-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
-    column-gap: 16px;
-    align-content: start;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 28px;
   }
 
   .work-list > li:first-child .work-inline {
-    grid-row: 1 / span 4;
+    grid-row: 1 / -1;
     margin: 0;
   }
 
   .work-list > li:first-child .work-cat {
-    padding-top: 14px;
+    grid-row: 2;
+    align-self: end;
+    padding-top: 0;
   }
 
   .work-list > li:first-child .work-title {
-    font-size: 1.6rem;
+    grid-row: 3;
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
   }
 
-  /* With seven case studies the last row has room for one wide card too */
-  .work-list > li:last-child:nth-child(3n + 1) {
-    grid-column: span 2;
+  .work-list > li:first-child .work-meta {
+    grid-row: 4;
   }
 
-  .work-list > li:last-child:nth-child(3n + 1) .work-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
-    column-gap: 16px;
-    align-content: start;
-  }
-
-  .work-list > li:last-child:nth-child(3n + 1) .work-inline {
-    grid-row: 1 / span 4;
-    margin: 0;
-  }
-
-  .work-list > li:last-child:nth-child(3n + 1) .work-cat {
-    padding-top: 14px;
+  .work-list > li:first-child .work-go {
+    grid-row: 5;
+    align-self: start;
+    margin-top: 22px;
   }
 }
 
 /* ---------- Side projects ---------- */
-.projects {
+.projects > .project {
+  grid-row: span 7;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-rows: subgrid;
+  row-gap: 12px;
+  padding: 10px 10px 24px;
 }
 
-.project {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 12px 20px 24px;
+.project > :not(.project-art) {
+  margin-inline: 14px;
 }
 
 .project-art {
-  margin: 0 -8px 10px;
-  width: calc(100% + 16px);
+  margin-bottom: 8px;
 }
 
 .project-status {
-  align-self: flex-start;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
   background: var(--sunk);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -1045,7 +1048,7 @@ html:not(.js) .theme-toggle {
 }
 
 .project h3 {
-  font-size: 1.5rem;
+  font-size: 1.55rem;
 }
 
 .project-tagline {
@@ -1055,19 +1058,24 @@ html:not(.js) .theme-toggle {
 }
 
 .project .checks {
+  display: grid;
+  align-content: start;
+  gap: 6px;
   font-size: 0.9375rem;
   color: var(--muted);
 }
 
 .project-stack {
-  font-family: var(--mono);
-  font-size: 0.8125rem;
+  align-self: end;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
 .project-link {
-  margin-top: auto;
-  align-self: flex-start;
+  justify-self: start;
+  align-self: end;
   color: var(--primary-text);
   font-weight: 650;
   text-underline-offset: 4px;
@@ -1078,16 +1086,12 @@ html:not(.js) .theme-toggle {
 }
 
 /* ---------- Services ---------- */
-.services {
+.services > .service {
+  grid-row: span 4;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.service {
-  display: flex;
-  flex-direction: column;
-  padding: 28px 26px 26px;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 30px 28px 28px;
 }
 
 .service h3 {
@@ -1100,7 +1104,8 @@ html:not(.js) .theme-toggle {
 }
 
 .service ul {
-  margin: 18px 0 0;
+  align-self: start;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -1110,7 +1115,7 @@ html:not(.js) .theme-toggle {
 }
 
 .service ul li {
-  padding: 3px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: var(--sunk);
   font-weight: 500;
@@ -1127,8 +1132,9 @@ html:not(.js) .theme-toggle {
 }
 
 .service-more {
-  margin: auto 0 0;
-  padding-top: 20px;
+  align-self: end;
+  margin: 0;
+  padding-top: 22px;
   font-size: 0.9375rem;
   font-weight: 650;
 }
