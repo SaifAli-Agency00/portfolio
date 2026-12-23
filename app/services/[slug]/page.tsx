@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { servicePages, getServicePage } from "@/content/servicePages";
@@ -170,7 +171,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </div>
       </section>
 
-      <AuditCta title={`Not sure where to start with ${s.name.toLowerCase()}?`} />
+      <AuditCta title={`Not sure where to start with ${midSentence(s.name)}?`} />
 
       <section className="section">
         <div className="wrap">

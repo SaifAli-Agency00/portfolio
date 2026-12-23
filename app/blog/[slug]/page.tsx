@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { coverOf, figSrc, getPost, ogOf, posts, type Block } from "@/content/posts";
@@ -131,7 +132,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             Written by <Link href="/#about">{site.name}</Link>, a web developer and technical SEO specialist in {site.location}.
             {service && (
               <>
-                {" "}Want this done for you? See my <Link href={`/services/${service.slug}/`}>{service.name.toLowerCase()} service</Link>.
+                {" "}Want this done for you? See my <Link href={`/services/${service.slug}/`}>{midSentence(service.name)} service</Link>.
               </>
             )}
           </p>

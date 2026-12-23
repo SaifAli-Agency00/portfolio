@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/content/site";
@@ -208,7 +209,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
 
         {service && (
           <p className="wrap case-service">
-            Need this on your site? See my <Link href={`/services/${service.slug}/`}>{service.name.toLowerCase()} service</Link>.
+            Need this on your site? See my <Link href={`/services/${service.slug}/`}>{midSentence(service.name)} service</Link>.
           </p>
         )}
         <nav className="wrap next-case" aria-label="Next case study">
