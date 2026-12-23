@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/schibsted-grotesk";
+// Preview only: three font pairs to compare (?font=a|b|c)
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/unbounded";
+import "@fontsource-variable/manrope";
 import "./globals.css";
 import { site } from "@/content/site";
 import Header from "@/components/Header";
@@ -41,7 +47,7 @@ export const viewport: Viewport = {
 
 // Runs before the first paint: picks the saved theme, or the visitor's system setting,
 // so the page never flashes the wrong colours.
-const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;d.style.colorScheme=t})()`;
+const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;try{var f=new URLSearchParams(location.search).get('font');if(f)d.dataset.font=f}catch(e){}d.style.colorScheme=t})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
