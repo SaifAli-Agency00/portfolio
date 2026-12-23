@@ -537,10 +537,10 @@ for (const [slug, { cover: c, figures }] of Object.entries(posts)) {
 const titles = {
   "why-is-my-wordpress-site-slow": ["Why is my WordPress site slow?", "10 common causes and how to fix them"],
   "core-web-vitals-explained": ["Core Web Vitals explained", "LCP, INP and CLS in plain English"],
-  "technical-seo-checklist-small-business": ["A technical SEO checklist", "for small business websites"],
+  "technical-seo-checklist-small-business": ["Technical SEO audit checklist", "for small business websites"],
   "track-leads-with-ga4-and-google-tag-manager": ["Track leads with GA4 + GTM", "forms, calls and bookings"],
   "speed-up-elementor-website": ["How to speed up Elementor", "8 fixes that work"],
-  "localbusiness-schema-wordpress": ["LocalBusiness schema for WordPress", "a step-by-step guide"],
+  "localbusiness-schema-wordpress": ["Local business schema for WordPress", "a step-by-step guide"],
 };
 try {
   const { default: sharp } = await import("sharp");

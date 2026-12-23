@@ -25,6 +25,7 @@ import HeroScene from "@/components/HeroScene";
 import { abs, person } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  title: { absolute: `${site.name} | Freelance WordPress Developer & Technical SEO Specialist` },
   alternates: { canonical: "/" },
   openGraph: { url: "/" },
 };
@@ -40,9 +41,21 @@ export default function Home() {
             "@id": `${site.url}/#website`,
             url: abs("/"),
             name: site.name,
-            description: "Portfolio and blog of Saif Ali, web developer and technical SEO specialist.",
+            description: "Portfolio and blog of Saif Ali, freelance WordPress developer and technical SEO specialist in Karachi.",
             publisher: { "@id": person["@id"] },
             inLanguage: "en",
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": `${site.url}/#service`,
+            name: `${site.name}, WordPress development and technical SEO`,
+            url: abs("/"),
+            image: `${site.url}/og.png`,
+            email: site.email,
+            founder: { "@id": person["@id"] },
+            address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
+            areaServed: ["Karachi", "Pakistan", "Worldwide"],
+            knowsAbout: ["Website speed optimization", "Technical SEO", "Technical SEO audit", "Google Analytics 4 setup", "Google Tag Manager setup", "WordPress development"],
           },
           {
             "@type": "ProfilePage",
@@ -74,7 +87,7 @@ export default function Home() {
             </div>
             <p className="hero-where">
               <span className="pulse" aria-hidden="true" />
-              Based in {site.location} · clients worldwide
+              Based in <Link href="/services/seo-expert-karachi/">{site.location}</Link> · clients worldwide
             </p>
           </div>
 
@@ -89,7 +102,7 @@ export default function Home() {
               sizes="(max-width: 960px) 300px, 420px"
               width={720}
               height={860}
-              alt={`${site.name}, web developer`}
+              alt={`${site.name}, freelance WordPress developer and technical SEO specialist in Karachi`}
               fetchPriority="high"
               decoding="async"
             />

@@ -3,7 +3,7 @@
 
 export const site = {
   name: "Saif Ali",
-  role: "Web Developer & Technical SEO Specialist",
+  role: "Freelance WordPress Developer & Technical SEO Specialist",
   location: "Karachi, Pakistan",
   email: "saifalideveloper10@gmail.com",
   // Add your Calendly and LinkedIn links here. Until a Calendly link is set,
@@ -33,7 +33,7 @@ export const bookCall = site.calendly
 
 export const hero = {
   // Shown under the name inside the page's main heading, so Google reads the services too.
-  h1Role: "WordPress Speed Optimization & Technical SEO Specialist",
+  h1Role: "Freelance WordPress Developer & Technical SEO Specialist",
   lines: ["Building websites.", "Improving performance.", "Solving technical problems."],
   intro:
     "I develop responsive, user-friendly websites and the technical work behind them: speed, SEO structure and conversion tracking.",

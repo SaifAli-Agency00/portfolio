@@ -51,7 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             description: s.description,
             url: abs(path),
             provider: { "@id": person["@id"] },
-            areaServed: "Worldwide",
+            areaServed: s.slug === "seo-expert-karachi" ? ["Karachi", "Pakistan", "Worldwide"] : "Worldwide",
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: s.name,

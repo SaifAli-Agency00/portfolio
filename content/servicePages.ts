@@ -27,12 +27,12 @@ export const servicePages: ServicePage[] = [
   {
     slug: "wordpress-speed-optimization",
     name: "WordPress speed optimization",
-    title: "WordPress speed optimization & Core Web Vitals fixes",
+    title: "WordPress & Website Speed Optimization Service",
     description:
-      "WordPress speed optimization by Saif Ali: I find what slows your site down, fix images, scripts, caching and plugins, and improve Core Web Vitals on mobile.",
-    h1: "WordPress speed optimization",
+      "Website speed optimization service for WordPress: I find what slows your site down, fix images, scripts, caching and plugins, and improve Core Web Vitals.",
+    h1: "WordPress and website speed optimization service",
     lede:
-      "A slow site loses visitors before they read a word. I find what is slowing your WordPress site down and fix it, with a focus on mobile and Core Web Vitals.",
+      "A slow site loses visitors before they read a word. My website speed optimization service finds what is slowing your WordPress site down and fixes it, with a focus on mobile and Core Web Vitals.",
     signs: [
       "PageSpeed Insights shows a low mobile score or red Core Web Vitals",
       "Pages take several seconds to show anything on a phone",
@@ -73,12 +73,12 @@ export const servicePages: ServicePage[] = [
   {
     slug: "technical-seo",
     name: "Technical SEO",
-    title: "Technical SEO services for small business websites",
+    title: "Technical SEO Services & Technical SEO Audit",
     description:
-      "Technical SEO by Saif Ali: indexing, sitemaps, site structure, metadata, structured data and internal links fixed so Google can crawl and understand your site.",
-    h1: "Technical SEO services",
+      "Technical SEO services and technical SEO audits for small business websites: indexing, sitemaps, structure, metadata, schema and internal links, fixed.",
+    h1: "Technical SEO services and technical SEO audits",
     lede:
-      "Good content cannot rank if Google cannot crawl, index or understand it. I fix the technical side of SEO so your pages have a fair chance in search.",
+      "Good content cannot rank if Google cannot crawl, index or understand it. I start with a technical SEO audit, then fix the technical side of SEO so your pages have a fair chance in search.",
     signs: [
       "Important pages are missing from Google or show as not indexed in Search Console",
       "Titles and descriptions are duplicated, missing or cut off in search results",
@@ -119,12 +119,12 @@ export const servicePages: ServicePage[] = [
   {
     slug: "ga4-conversion-tracking",
     name: "GA4 & conversion tracking",
-    title: "GA4 & Google Tag Manager conversion tracking setup",
+    title: "GA4 Setup & Google Tag Manager Setup Service",
     description:
-      "GA4 and Google Tag Manager setup by Saif Ali: track form submissions, calls, emails, WhatsApp clicks and bookings so you know which pages bring in leads.",
-    h1: "GA4 and conversion tracking setup",
+      "Google Analytics 4 setup and Google Tag Manager setup: track forms, calls, emails, WhatsApp clicks and bookings as GA4 key events, so you see where leads come from.",
+    h1: "GA4 setup and Google Tag Manager setup",
     lede:
-      "If you cannot see where leads come from, you cannot grow them. I set up Google Analytics 4 and Google Tag Manager to count the actions that matter to your business.",
+      "If you cannot see where leads come from, you cannot grow them. I handle Google Analytics 4 setup and Google Tag Manager setup so they count the actions that matter to your business.",
     signs: [
       "GA4 shows page views but no leads or conversions",
       "Form submissions, calls or bookings are not tracked at all",
@@ -161,6 +161,52 @@ export const servicePages: ServicePage[] = [
     ],
     work: ["conversion-tracking-implementation", "user-behavior-analysis-ux-audit"],
     posts: ["track-leads-with-ga4-and-google-tag-manager"],
+  },
+  {
+    slug: "seo-expert-karachi",
+    name: "SEO and web development in Karachi",
+    title: "SEO Expert & WordPress Developer in Karachi",
+    description:
+      "Freelance SEO expert and WordPress developer in Karachi, Pakistan: technical SEO, website speed optimization and GA4 setup for local and international businesses.",
+    h1: "SEO expert and WordPress developer in Karachi",
+    lede:
+      "I'm Saif Ali, a freelance SEO expert and WordPress developer based in Karachi. I help businesses in Karachi, across Pakistan and abroad get websites that load fast, show up on Google and track every enquiry.",
+    signs: [
+      "Your business is in Karachi or elsewhere in Pakistan, but the website rarely shows up on Google",
+      "You want one developer who handles the website, the SEO and the tracking, not three separate vendors",
+      "The site is slow on mobile data, which is how most of your visitors browse",
+      "You run ads or social media but can't tell which channel brings in enquiries",
+    ],
+    included: [
+      { title: "Technical SEO for local businesses", text: "Indexing, site structure, titles, headings and internal links, so Google understands what you offer and where." },
+      { title: "Local business schema", text: "LocalBusiness structured data that matches your Google Business Profile: name, address, phone and opening hours." },
+      { title: "Website speed optimization", text: "Faster pages on mobile networks: images, scripts, caching and Core Web Vitals." },
+      { title: "WordPress development", text: "New pages, landing pages, fixes and improvements on WordPress, Elementor and WooCommerce." },
+      { title: "GA4 and Tag Manager setup", text: "Form, call, WhatsApp and booking tracking, so you can see which pages and channels bring leads." },
+      { title: "Clear reporting", text: "Before and after numbers for every piece of work, explained in plain words." },
+    ],
+    process: [
+      { title: "Free audit", text: "I review your site's speed, technical SEO and tracking and send you what to fix first." },
+      { title: "Plan", text: "We agree on the fixes and pages that matter most for your business." },
+      { title: "Work and report", text: "I make the changes, test them and show you the before and after results." },
+    ],
+    platforms: ["WordPress", "Elementor", "WooCommerce", "Shopify", "Google Search Console", "Google Analytics 4"],
+    faqs: [
+      {
+        q: "Do you only work with businesses in Karachi?",
+        a: "No. I'm based in Karachi and work with clients across Pakistan and internationally. All work is done remotely, with calls whenever they help.",
+      },
+      {
+        q: "Can you help my business show up in local Google searches?",
+        a: "I handle the website side of local SEO: technical fixes, local business schema, location pages and speed. Your Google Business Profile stays in your own account, and I can guide you on keeping it consistent with the site.",
+      },
+      {
+        q: "Can you guarantee first-page rankings?",
+        a: "No one honestly can. Rankings depend on competition, content and links as well. I fix what holds your site back and measure the results in Search Console.",
+      },
+    ],
+    work: ["technical-seo-website-structure", "website-performance-optimization", "conversion-tracking-implementation"],
+    posts: ["localbusiness-schema-wordpress", "technical-seo-checklist-small-business", "why-is-my-wordpress-site-slow"],
   },
 ];
 

@@ -5,9 +5,9 @@ import { abs, breadcrumbs, person } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Footer from "@/components/Footer";
 
-const title = "Free website audit: speed, technical SEO and tracking";
+const title = "Free Website Audit & SEO Audit: Speed, SEO, Tracking";
 const description =
-  "Book a free website audit: I check your site's speed, Core Web Vitals, technical SEO and GA4 lead tracking, then tell you what to fix first.";
+  "Book a free website audit and SEO audit: I check your site's speed, Core Web Vitals, technical SEO and GA4 lead tracking, then tell you what to fix first.";
 
 export const metadata: Metadata = {
   title,
@@ -86,7 +86,7 @@ export default function FreeAudit() {
       <header className="page-hero audit-hero">
         <div className="wrap">
           <p className="kicker">Free, no obligation</p>
-          <h1 className="page-title">Find out what is holding your website back</h1>
+          <h1 className="page-title">Free website audit: find out what is holding your site back</h1>
           <p className="page-lede">
             A free audit of your site&apos;s speed, technical SEO and lead tracking. You&apos;ll know what to fix first, and why.
           </p>

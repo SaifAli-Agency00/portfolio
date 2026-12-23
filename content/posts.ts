@@ -27,9 +27,9 @@ export const posts: Post[] = [
   {
     slug: "localbusiness-schema-wordpress",
     coverAlt: "LocalBusiness schema for WordPress: a map pin and business details connected to structured data code and a search result",
-    title: "How to add LocalBusiness schema to a WordPress site",
+    title: "How to add local business schema to a WordPress site",
     description:
-      "A practical guide to LocalBusiness structured data on WordPress: which type to pick, the properties that matter, how to add it, test it and avoid common mistakes.",
+      "A practical guide to local business schema (LocalBusiness structured data) on WordPress: which type to pick, the properties that matter, and how to add and test it.",
     date: "2026-12-23",
     minutes: 8,
     tags: ["SEO", "WordPress", "Schema"],
@@ -161,7 +161,7 @@ export const posts: Post[] = [
       {
         h: "Where it fits in your SEO",
         blocks: [
-          "Schema is one part of technical SEO. Make sure the basics are in place too, from indexing and sitemaps to titles and internal links. My [technical SEO checklist for small business websites](/blog/technical-seo-checklist-small-business/) covers them, and if you'd like it set up for you, see my [technical SEO service](/services/technical-seo/).",
+          "Schema is one part of technical SEO. Make sure the basics are in place too, from indexing and sitemaps to titles and internal links. My [technical SEO audit checklist for small business websites](/blog/technical-seo-checklist-small-business/) covers them, and if you'd like it set up for you, see my [technical SEO service](/services/technical-seo/).",
           { tip: "Not sure what structured data your site already has? A [free website audit](/free-audit/) includes a schema check along with speed and tracking." },
         ],
       },
@@ -474,7 +474,7 @@ export const posts: Post[] = [
   {
     slug: "technical-seo-checklist-small-business",
     coverAlt: "Technical SEO checklist for a small business website with a magnifying glass over a search result",
-    title: "A technical SEO checklist for small business websites",
+    title: "Technical SEO audit checklist for small business websites",
     description:
       "A practical technical SEO checklist for small business sites: indexing, sitemaps, canonicals, titles, structured data, internal links and speed.",
     date: "2026-12-18",

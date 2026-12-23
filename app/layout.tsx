@@ -9,11 +9,11 @@ import Analytics from "@/components/Analytics";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | WordPress Speed Optimization & Technical SEO`,
+    default: `${site.name} | Freelance WordPress Developer & Technical SEO Specialist`,
     template: `%s | ${site.name}`,
   },
   description:
-    "WordPress speed optimization, technical SEO and GA4 lead tracking by Saif Ali. I make WordPress, Shopify and Kajabi sites faster and easier to find. Free audit.",
+    "Freelance WordPress developer and technical SEO specialist in Karachi. Website speed optimization, technical SEO audits and GA4 setup, with a free website audit.",
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_US",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Saif Ali, Web Developer & Technical SEO" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Saif Ali, freelance WordPress developer and technical SEO specialist" }],
   },
   twitter: {
     card: "summary_large_image",
