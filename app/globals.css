@@ -932,7 +932,7 @@ html:not(.js) .theme-toggle {
 }
 
 .work-go {
-  align-self: end;
+  align-self: start;
   margin-top: 18px;
   padding-bottom: 8px;
   font-size: 0.9375rem;
@@ -1066,7 +1066,7 @@ html:not(.js) .theme-toggle {
 }
 
 .project-stack {
-  align-self: end;
+  align-self: start;
   padding-top: 14px;
   border-top: 1px solid var(--rule);
   font-size: 0.875rem;
@@ -1075,7 +1075,7 @@ html:not(.js) .theme-toggle {
 
 .project-link {
   justify-self: start;
-  align-self: end;
+  align-self: start;
   color: var(--primary-text);
   font-weight: 650;
   text-underline-offset: 4px;
@@ -1132,7 +1132,7 @@ html:not(.js) .theme-toggle {
 }
 
 .service-more {
-  align-self: end;
+  align-self: start;
   margin: 0;
   padding-top: 22px;
   font-size: 0.9375rem;
