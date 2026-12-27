@@ -522,6 +522,69 @@ ${t(40, 342, "or new opening hours.", { size: 19, fill: C.muted })}`,
   };
 }
 
+// ======================================================================
+// 7. WordPress SEO checklist
+// ======================================================================
+{
+  const slug = "wordpress-seo-checklist";
+  const items = ["Search visibility", "Permalinks", "One SEO plugin", "XML sitemap", "Titles + metas", "Thin archives", "One H1", "Image alt text", "Internal links", "Schema", "Speed", "Redirects"];
+  const toggle = (x, y, on) =>
+    `${box(x, y, 52, 28, { fill: on ? C.neon : C.panel2, stroke: "none", r: 14 })}<circle cx="${on ? x + 38 : x + 14}" cy="${y + 14}" r="10" fill="${on ? C.bg : C.muted}"/>`;
+  posts[slug] = {
+    cover: cover({
+      title: "WordPress SEO checklist: a WordPress settings screen with search visibility, permalinks and sitemap ticked, next to a search result",
+      label: "GUIDE · WORDPRESS SEO",
+      accent: C.neon,
+      glowAt: [560, 300],
+      body: `${win(120, 130, 560, 360)}
+${t(150, 200, "Settings", { size: 22, weight: 700, font: MONO })}
+${[["Search engine visibility", true], ["Permalinks: post name", true], ["XML sitemap", true], ["Noindex thin archives", true], ["One SEO plugin", true]]
+  .map(([a, on], i) => `${t(150, 252 + i * 50, a, { size: 21 })}${toggle(590, 232 + i * 50, on)}`)
+  .join("")}
+${arrow(700, 310, 770, 310, C.neon)}
+${box(790, 210, 300, 200, { fill: C.panel })}${box(814, 238, 170, 14, { fill: C.cyan, stroke: "none", r: 7 })}${box(814, 266, 240, 10, { fill: C.muted, stroke: "none", r: 5 })}${box(814, 286, 200, 10, { fill: C.muted, stroke: "none", r: 5 })}
+${check(832, 340)}${t(856, 347, "indexed", { size: 18 })}${check(832, 380)}${t(856, 387, "on Google", { size: 18 })}`,
+    }),
+    figures: {
+      settings: figure({
+        title: "WordPress SEO settings to check: search engine visibility under Settings > Reading, post name permalinks and one SEO plugin with its XML sitemap",
+        h: 440,
+        body: `${t(40, 56, "Three settings to check first", { size: 24, weight: 700 })}
+${[["Settings > Reading", "Discourage search engines: OFF", false], ["Settings > Permalinks", "Post name: ON", true], ["SEO plugin", "One plugin, one sitemap", true]]
+  .map(([a, b, on], i) => {
+    const y = 88 + i * 100;
+    return `${box(40, y, 640, 80, { fill: C.panel })}${t(64, y + 34, a, { size: 20, weight: 700, font: MONO, fill: C.cyan })}${t(64, y + 62, b, { size: 18, fill: C.muted })}${toggle(600, y + 26, on)}`;
+  })
+  .join("")}
+${t(40, 418, "The first one is often left switched on after a site launch.", { size: 18, fill: C.muted })}`,
+      }),
+      noindex: figure({
+        title: "Which WordPress pages to index and which to noindex: pages, posts and useful categories indexed; tag, author, date and attachment archives kept out of search",
+        h: 420,
+        body: `${t(40, 56, "Index these, keep these out", { size: 24, weight: 700 })}
+${box(40, 84, 300, 280, { stroke: C.neon })}${t(64, 120, "INDEX", { size: 18, weight: 700, font: MONO, fill: C.neon })}
+${["Pages", "Posts", "Useful categories", "Service pages"].map((a, i) => `${check(78, 160 + i * 50)}${t(102, 167 + i * 50, a, { size: 20 })}`).join("")}
+${box(380, 84, 300, 280, { stroke: C.red })}${t(404, 120, "NOINDEX", { size: 18, weight: 700, font: MONO, fill: C.red })}
+${["Tag archives", "Date archives", "Author archives*", "Attachment pages"].map((a, i) => `${cross(418, 160 + i * 50)}${t(442, 167 + i * 50, a, { size: 20 })}`).join("")}
+${t(40, 400, "* on a single-author site. Set these in your SEO plugin.", { size: 17, fill: C.muted })}`,
+      }),
+      checklist: figure({
+        title: "The 12-point WordPress SEO checklist: search visibility, permalinks, one SEO plugin, sitemap, titles, thin archives, headings, image alt text, internal links, schema, speed and redirects",
+        h: 420,
+        body: `${t(40, 56, "The 12-point WordPress SEO checklist", { size: 24, weight: 700 })}
+${items
+  .map((s, i) => {
+    const col = i < 6 ? 0 : 1;
+    const row = i % 6;
+    const x = 40 + col * 340, y = 86 + row * 52;
+    return `<circle cx="${x + 18}" cy="${y + 16}" r="18" fill="${C.panel2}" stroke="${C.neon}" stroke-width="2"/>${t(x + 18, y + 22, String(i + 1), { size: 16, weight: 700, anchor: "middle", fill: C.neon, font: MONO })}${t(x + 48, y + 23, s, { size: 20 })}`;
+  })
+  .join("")}`,
+      }),
+    },
+  };
+}
+
 // ---------- write files ----------
 const min = (svg) => svg.replace(/\n\s*/g, "\n").trim() + "\n";
 for (const [slug, { cover: c, figures }] of Object.entries(posts)) {
@@ -541,6 +604,7 @@ const titles = {
   "track-leads-with-ga4-and-google-tag-manager": ["Track leads with GA4 + GTM", "forms, calls and bookings"],
   "speed-up-elementor-website": ["How to speed up Elementor", "8 fixes that work"],
   "localbusiness-schema-wordpress": ["Local business schema for WordPress", "a step-by-step guide"],
+  "wordpress-seo-checklist": ["WordPress SEO checklist", "12 settings to check on your site"],
 };
 try {
   const { default: sharp } = await import("sharp");

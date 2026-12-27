@@ -25,6 +25,113 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "wordpress-seo-checklist",
+    coverAlt: "WordPress SEO checklist: a WordPress settings screen with search visibility, permalinks and sitemap ticked, next to a search result",
+    title: "WordPress SEO checklist: 12 settings to check on your site",
+    description:
+      "A WordPress SEO checklist: the settings, plugin options and page checks that help Google crawl, index and understand a WordPress site, in the order I check them.",
+    date: "2026-12-27",
+    minutes: 8,
+    tags: ["SEO", "WordPress"],
+    intro: [
+      "WordPress is a good platform for SEO, but a few default settings, theme choices and plugin options can quietly hold a site back. Most of them take minutes to fix once you know where to look.",
+      "This is the WordPress SEO checklist I go through on client sites. It covers the WordPress side of technical SEO; for the general checklist that applies to any platform, see my [technical SEO audit checklist](/blog/technical-seo-checklist-small-business/).",
+    ],
+    sections: [
+      {
+        h: "1. Make sure search engines are allowed in",
+        blocks: [
+          "Go to **Settings > Reading** and check that **Discourage search engines from indexing this site** is unticked. It is often switched on while a site is being built and forgotten at launch.",
+          { fig: "settings", w: 720, h: 440, alt: "WordPress SEO settings to check: search engine visibility under Settings > Reading, post name permalinks and one SEO plugin with its XML sitemap", caption: "Three WordPress settings worth checking first." },
+        ],
+      },
+      {
+        h: "2. Use clean permalinks",
+        blocks: [
+          "Under **Settings > Permalinks**, choose **Post name** so URLs read like `/services/technical-seo/` instead of `/?p=123`. Short, readable URLs are easier to share and to understand in search results.",
+          "On an existing site, changing the permalink structure changes every URL. Only do it with redirects from the old URLs in place, or leave it as it is.",
+        ],
+      },
+      {
+        h: "3. Run one SEO plugin, not two",
+        blocks: [
+          "Yoast SEO, Rank Math and All in One SEO all do similar jobs: titles, meta descriptions, sitemaps and schema. Pick one. Two SEO plugins usually means two sets of meta tags and two sitemaps that disagree with each other.",
+        ],
+      },
+      {
+        h: "4. Check your XML sitemap",
+        blocks: [
+          "WordPress has made a basic sitemap at `/wp-sitemap.xml` since version 5.5, and SEO plugins usually replace it with their own. Open the one your site uses and check it lists your real pages and posts, not test pages or empty archives.",
+          "Then submit it in Google Search Console under **Sitemaps**.",
+        ],
+      },
+      {
+        h: "5. Write titles and meta descriptions for key pages",
+        blocks: [
+          "Your SEO plugin sets default title templates, such as `Page title | Site name`. That is fine for most posts, but write your own for the home page, service pages and other pages you want to rank: what the page is, the main search phrase and a reason to click.",
+        ],
+      },
+      {
+        h: "6. Keep thin archive pages out of search",
+        blocks: [
+          "WordPress creates extra pages for tags, categories, authors, dates and image attachments. Most of them add nothing for searchers.",
+          { fig: "noindex", w: 720, h: 420, alt: "Which WordPress pages to index and which to noindex: pages, posts and useful categories indexed; tag, author, date and attachment archives kept out of search", caption: "Index the pages people search for, and keep thin archives out." },
+          {
+            ul: [
+              "Set tag, date and, on a single-author site, author archives to **noindex** in your SEO plugin.",
+              "Keep category pages indexed only if they are useful landing pages with a description.",
+              "Newer WordPress installs turn attachment pages off. On older sites, have your SEO plugin redirect attachment URLs to the file or the parent post.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "7. Check the heading structure your theme outputs",
+        blocks: [
+          "Each page should have one clear H1 that matches what it is about. Some themes wrap the site logo or name in an H1 on every page, or use headings for widget titles in the sidebar. View a few pages with a browser extension or the page source and fix the template if needed.",
+        ],
+      },
+      {
+        h: "8. Give images alt text and sensible sizes",
+        blocks: [
+          "Describe each meaningful image in its alt text, in plain words. It helps people using screen readers and helps Google understand the image. Upload images close to the size they are shown at, and use WebP where you can; WordPress has supported WebP uploads since version 5.8.",
+        ],
+      },
+      {
+        h: "9. Link your pages together",
+        blocks: [
+          "Link from blog posts to the related service page, and from service pages to helpful posts, with descriptive link text. Make sure every important page can be reached from the menu or within a couple of clicks of the home page.",
+        ],
+      },
+      {
+        h: "10. Add structured data that matches the page",
+        blocks: [
+          "SEO plugins add basic schema for your organisation and articles. A local business should add LocalBusiness details that match its Google Business Profile; I explain how in [how to add local business schema to a WordPress site](/blog/localbusiness-schema-wordpress/). Test the result in Google's Rich Results Test.",
+        ],
+      },
+      {
+        h: "11. Fix speed and Core Web Vitals",
+        blocks: [
+          "A slow site makes every other fix count for less. Page caching, sensible image sizes and fewer heavy scripts make the biggest difference. Start with [why is my WordPress site slow?](/blog/why-is-my-wordpress-site-slow/).",
+        ],
+      },
+      {
+        h: "12. Use one domain version and redirect old URLs",
+        blocks: [
+          "Your site should load on one version only: https, with or without www. The others should redirect to it. When you delete or rename a page, add a 301 redirect from the old URL with a redirect plugin or your SEO plugin, so links and rankings carry over.",
+        ],
+      },
+      {
+        h: "Then keep an eye on Search Console",
+        blocks: [
+          { fig: "checklist", w: 720, h: 420, alt: "The 12-point WordPress SEO checklist: search visibility, permalinks, one SEO plugin, sitemap, titles, thin archives, headings, image alt text, internal links, schema, speed and redirects", caption: "The whole WordPress SEO checklist on one page." },
+          "Plugin updates and redesigns can undo any of these settings, so check the Pages report in Search Console every month. If you'd like this done for you, see my [technical SEO services](/services/technical-seo/).",
+          { tip: "Want me to run this checklist on your site? Start with a [free website audit](/free-audit/)." },
+        ],
+      },
+    ],
+  },
+  {
     slug: "localbusiness-schema-wordpress",
     coverAlt: "LocalBusiness schema for WordPress: a map pin and business details connected to structured data code and a search result",
     title: "How to add local business schema to a WordPress site",
