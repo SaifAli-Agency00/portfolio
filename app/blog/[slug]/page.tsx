@@ -57,7 +57,7 @@ function Body({ b, slug }: { b: Block; slug: string }) {
   if ("fig" in b)
     return (
       <figure className="post-fig">
-        <img src={figSrc(slug, b.fig)} width={b.w} height={b.h} alt={b.alt} loading="lazy" decoding="async" />
+        <img src={figSrc(slug, b.fig, b.ext)} width={b.w} height={b.h} alt={b.alt} loading="lazy" decoding="async" />
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
     );
