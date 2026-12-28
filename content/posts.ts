@@ -8,7 +8,7 @@ export type Block = string | { ul: string[] } | { ol: string[] } | { tip: string
 
 // Each post has a cover at /art/blog/<slug>.svg and a share picture at /art/blog/<slug>-og.png.
 // Posts whose cover is a real screenshot (<slug>.webp, made from the live tool) instead of a drawing.
-const screenshotCovers = new Set(["track-leads-with-ga4-and-google-tag-manager"]);
+const screenshotCovers = new Set(["google-analytics-4-setup", "track-leads-with-ga4-and-google-tag-manager"]);
 export const coverOf = (slug: string) => `/art/blog/${slug}.${screenshotCovers.has(slug) ? "webp" : "svg"}`;
 export const ogOf = (slug: string) => `/art/blog/${slug}-og.png`;
 export const figSrc = (slug: string, name: string, ext: "svg" | "webp" = "svg") => `/art/blog/${slug}-${name}.${ext}`;
@@ -52,7 +52,6 @@ export const posts: Post[] = [
               "Your business time zone and currency. GA4 uses them for every report.",
             ],
           },
-          { fig: "steps", w: 720, h: 400, alt: "Google Analytics 4 setup in five steps: create the account, create the property, add a web data stream, install the tag, then change the day-one settings and test", caption: "The whole setup in five steps." },
         ],
       },
       {
@@ -72,7 +71,9 @@ export const posts: Post[] = [
         blocks: [
           "A data stream is where the data comes from. Choose **Web**, enter your website's address and give the stream a plain name.",
           "Leave **enhanced measurement** switched on. It records page views, scrolls, outbound clicks, site search, video plays and file downloads without any extra work.",
+          { fig: "enhanced", ext: "webp", w: 825, h: 356, alt: "GA4 web stream settings with enhanced measurement switched on, measuring page views, scrolls, outbound clicks and four more", caption: "Enhanced measurement, on by default. This is my own portfolio's stream." },
           "Copy the **Measurement ID**. It starts with `G-` and is what connects your site to this property.",
+          { fig: "stream", ext: "webp", w: 950, h: 327, alt: "GA4 web stream details showing the stream name, stream URL, stream ID and the Measurement ID that starts with G-", caption: "The Measurement ID is in the web stream details." },
         ],
       },
       {
@@ -87,7 +88,6 @@ export const posts: Post[] = [
             ],
           },
           "The most common mistake I find in audits is two of these at once, for example a theme setting and Tag Manager. Every visit is then counted twice and the numbers look better than they are.",
-          { fig: "install", w: 720, h: 420, alt: "Three ways to install GA4: Google Tag Manager, a WordPress plugin such as Site Kit, or the Google tag code. Use one; two at once counts every visit twice.", caption: "One install method. Two means double counting." },
         ],
       },
       {
@@ -96,14 +96,15 @@ export const posts: Post[] = [
           "These are under **Admin**. None of them is switched on by default, and most can't fix data that has already been collected:",
           {
             ol: [
-              "**Data retention:** under Data collection and modification, change it from 2 months to 14 months, so you can compare this year with last year in explorations.",
+              "**Data retention:** under Data collection and modification, change **Event data** retention from 2 months to 14 months, so you can compare this year with last year in explorations.",
               "**Internal traffic:** in your data stream, open Configure tag settings, then Define internal traffic, and add your office IP address. Then go to **Data filters** and change the Internal Traffic filter from Testing to **Active**.",
               "**Unwanted referrals:** in the same tag settings, list payment pages such as PayPal or Stripe checkout, so customers who come back from paying aren't counted as new visits from those sites.",
               "**Search Console link:** under Product links, link your Search Console property, so search queries sit next to your visits and leads.",
               "**Google Ads link:** if you run ads, link the Ads account under Product links too.",
             ],
           },
-          { fig: "settings", w: 720, h: 440, alt: "GA4 settings to change on day one: data retention to 14 months, internal traffic filter active, unwanted referrals listed and Search Console linked", caption: "Four settings that GA4 leaves off." },
+          { fig: "retention", ext: "webp", w: 905, h: 425, alt: "GA4 data retention settings with event data retention still on the default of 2 months", caption: "Event data retention starts at 2 months. Change it to 14." },
+          { fig: "filters", ext: "webp", w: 920, h: 225, alt: "GA4 data filters page with the Internal Traffic filter still in the Testing state", caption: "The Internal Traffic filter starts in Testing, so it doesn't remove anything yet." },
           "If your visitors come from the EU or the UK, you also need a cookie banner that supports Google's Consent Mode, so GA4 respects each visitor's choice.",
         ],
       },
