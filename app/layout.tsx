@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/bricolage-grotesque/opsz.css";
-import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 import { site } from "@/content/site";
 import Header from "@/components/Header";
@@ -48,6 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Body font, fetched in parallel with the CSS so it's ready before the first paint. */}
+        <link rel="preload" href="/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />

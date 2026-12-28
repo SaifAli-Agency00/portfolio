@@ -8,10 +8,20 @@
 
 /* ---------- Font fallbacks ----------
    While the web fonts load, text is drawn in Arial (or Roboto on Android)
-   resized to take the same room, so lines don't rewrap and the page
+   (DejaVu on Linux) resized to take the same room, so lines don't rewrap and the page
    doesn't jump when the real fonts swap in. Numbers were measured from
    the font files with fontTools (average width of English text, plus
    ascent and descent). */
+/* Body font, served from /fonts and preloaded in the layout (latin only,
+   the site is in English). */
+@font-face {
+  font-family: "Instrument Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("/fonts/instrument-sans-latin-wght.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: "Instrument Sans Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
@@ -44,6 +54,24 @@
   size-adjust: 105.12%;
   ascent-override: 88.47%;
   descent-override: 25.69%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Instrument Sans Fallback Linux";
+  src: local("DejaVu Sans"), local("DejaVuSans");
+  size-adjust: 90%;
+  ascent-override: 107.78%;
+  descent-override: 27.78%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bricolage Grotesque Fallback Linux";
+  src: local("DejaVu Sans Bold"), local("DejaVuSans-Bold");
+  font-weight: 100 900;
+  size-adjust: 82.88%;
+  ascent-override: 112.2%;
+  descent-override: 32.58%;
   line-gap-override: 0%;
 }
 
@@ -83,8 +111,8 @@
   --grid: rgba(10, 16, 32, 0.06);
   --shadow: 0 1px 2px rgba(10, 16, 32, 0.05), 0 14px 34px -14px rgba(0, 60, 180, 0.2);
 
-  --sans: "Instrument Sans Variable", "Instrument Sans Fallback", "Instrument Sans Fallback Android", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque Fallback", "Bricolage Grotesque Fallback Android", var(--sans); /* headings */
+  --sans: "Instrument Sans Variable", "Instrument Sans Fallback", "Instrument Sans Fallback Android", "Instrument Sans Fallback Linux", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque Fallback", "Bricolage Grotesque Fallback Android", "Bricolage Grotesque Fallback Linux", var(--sans); /* headings */
   --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
 
   --wrap: 1200px;
