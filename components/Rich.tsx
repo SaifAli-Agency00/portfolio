@@ -18,7 +18,7 @@ export default function Rich({ text }: { text: string }) {
         href.startsWith("/") ? (
           <Link key={k++} href={href}>{m[3]}</Link>
         ) : (
-          <a key={k++} href={href} target="_blank" rel="noopener">{m[3]}</a>
+          <a key={k++} href={href} target="_blank" rel="noopener noreferrer">{m[3]}</a>
         ),
       );
     }
