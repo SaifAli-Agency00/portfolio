@@ -15,7 +15,18 @@ import {
   skills,
   priceNote,
   proofStats,
+  heroScores,
 } from "@/content/site";
+
+// Icons that float around the photo: speed, search, analytics, code, plugins, Core Web Vitals.
+const heroIcons = [
+  { name: "speed", label: "Speed", paths: ["M4 16a8 8 0 1 1 16 0", "M12 16l4-5", "M12 16h.01"] },
+  { name: "seo", label: "SEO", paths: ["M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z", "M20 20l-4-4"] },
+  { name: "ga4", label: "GA4", paths: ["M5 20V12", "M12 20V7", "M19 20V4"] },
+  { name: "code", label: "Code", paths: ["M8 7l-5 5 5 5", "M16 7l5 5-5 5", "M13.5 5l-3 14"] },
+  { name: "plugin", label: "Plugins", paths: ["M9 3v5", "M15 3v5", "M6 8h12v4a6 6 0 0 1-12 0z", "M12 18v3"] },
+  { name: "cwv", label: "CWV", paths: ["M3 12h4l2-6 4 12 2-6h6"] },
+];
 import WorkIndex from "@/components/WorkIndex";
 import Projects from "@/components/Projects";
 import Footer from "@/components/Footer";
@@ -24,12 +35,23 @@ import JsonLd from "@/components/JsonLd";
 import { posts } from "@/content/posts";
 import PostThumbList from "@/components/PostThumbList";
 import HeroScene from "@/components/HeroScene";
-import { abs, person } from "@/lib/seo";
+import HeroFx from "@/components/HeroFx";
+import { abs, person, share } from "@/lib/seo";
+
+const homeDescription =
+  "Freelance WordPress developer and technical SEO specialist in Karachi. Website speed optimization, technical SEO audits and GA4 setup, with a free website audit.";
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} | Freelance WordPress Developer & Technical SEO Specialist` },
+  description: homeDescription,
   alternates: { canonical: "/" },
-  openGraph: { url: "/" },
+  ...share({
+    path: "/",
+    title: `${site.name} | Freelance WordPress Developer & Technical SEO Specialist`,
+    description: homeDescription,
+    image: "/og.png",
+    alt: "Saif Ali, freelance WordPress developer and technical SEO specialist",
+  }),
 };
 
 export default function Home() {
@@ -72,6 +94,8 @@ export default function Home() {
           The load time in the chip is measured by public/fx.js. */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-glow" aria-hidden="true" />
+        <div className="hero-spot" aria-hidden="true" />
+        <HeroFx />
         <div className="wrap hero-grid">
           <div className="hero-frame">
             <h1 className="hero-title" id="hero-title">
@@ -97,6 +121,19 @@ export default function Home() {
             <div className="stage-disc" aria-hidden="true" />
             <div className="stage-orbit" aria-hidden="true" />
             <HeroScene />
+            {/* Floating tool icons around the photo. Drawn here, no image files. */}
+            <ul className="stage-icons" aria-hidden="true">
+              {heroIcons.map((ic) => (
+                <li key={ic.name} className={`stage-icon is-${ic.name}`}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    {ic.paths.map((d) => (
+                      <path key={d} d={d} />
+                    ))}
+                  </svg>
+                  <span>{ic.label}</span>
+                </li>
+              ))}
+            </ul>
             <img
               className="stage-photo"
               src="/me/saif-720.webp"
@@ -109,17 +146,18 @@ export default function Home() {
               decoding="async"
             />
             <p className="chip chip-score">
-              <b>100</b> PageSpeed
+              <b>{heroScores.performance}</b> PageSpeed
             </p>
             <p className="chip chip-time" aria-live="polite">
-              <span className="hero-time-label">This page loaded in </span>
+              <span className="hero-time-label">This site loaded in </span>
               <span data-loadtime suppressHydrationWarning>
                 a moment
               </span>
             </p>
             <p className="chip chip-seo">
-              <b>100</b> SEO
+              <b>{heroScores.seo}</b> SEO
             </p>
+            <p className="stage-note">{heroScores.note}</p>
           </div>
         </div>
       </section>

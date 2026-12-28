@@ -5,18 +5,6 @@
     else document.addEventListener("DOMContentLoaded", fn);
   }
 
-  // The hero shows how long this page took to load, measured by the browser itself.
-  function showLoadTime() {
-    var out = document.querySelector("[data-loadtime]");
-    if (!out) return;
-    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    var ms = nav && nav.loadEventEnd > 0 ? nav.loadEventEnd : performance.now();
-    out.textContent = (ms / 1000).toFixed(2) + " s";
-  }
-  if (document.readyState === "complete") setTimeout(showLoadTime, 0);
-  else window.addEventListener("load", function () { setTimeout(showLoadTime, 0); });
-
-
   // Phone and tablet menu: the button opens the links under the header bar.
   function setMenu(header, open) {
     var btn = header.querySelector("[data-menu-toggle]");
@@ -68,33 +56,7 @@
     if (e.data.event === "calendly.date_and_time_selected") track("booking_time_selected", { method: "calendly" });
   });
 
-  // The free audit page loads Calendly only when the calendar is about to come into view,
-  // so it never slows down the first load.
-  function loadCalendly(box) {
-    if (box.getAttribute("data-loaded")) return;
-    box.setAttribute("data-loaded", "1");
-    var widget = document.createElement("div");
-    widget.className = "calendly-inline-widget";
-    widget.setAttribute("data-url", box.getAttribute("data-calendly"));
-    box.appendChild(widget);
-    var s = document.createElement("script");
-    s.src = "https://assets.calendly.com/assets/external/widget.js";
-    s.async = true;
-    s.onload = function () { box.classList.add("is-ready"); };
-    document.body.appendChild(s);
-  }
-
   ready(function () {
-    var box = document.querySelector("[data-calendly]");
-    if (box) {
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); loadCalendly(box); }
-        }, { rootMargin: "600px 0px" });
-        io.observe(box);
-      } else loadCalendly(box);
-    }
-
     // Light / dark switch in the header. The first choice comes from the small script in
     // the page head (saved choice, else the system setting); this button flips and saves it.
     document.addEventListener("click", function (e) {
@@ -109,22 +71,35 @@
     });
 
     // Cards tilt a little towards the pointer (mouse only, and not with "Reduce motion").
-    if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll(".work-row, .project, .service").forEach(function (card) {
-        card.addEventListener("pointermove", function (e) {
-          var r = card.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5;
-          var y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
-          card.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
-          card.style.setProperty("--mx", ((x + 0.5) * 100).toFixed(1) + "%");
-          card.style.setProperty("--my", ((y + 0.5) * 100).toFixed(1) + "%");
-        });
-        card.addEventListener("pointerleave", function () {
-          card.style.removeProperty("--rx");
-          card.style.removeProperty("--ry");
-        });
-      });
+    // One listener on the page, so cards on pages reached by in-site links tilt too.
+    var fine = window.matchMedia("(pointer: fine)");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var current = null;
+    var frame = 0;
+    function untilt(card) {
+      ["--rx", "--ry", "--mx", "--my"].forEach(function (k) { card.style.removeProperty(k); });
+      card.removeAttribute("data-tilt");
     }
+    document.addEventListener("pointermove", function (e) {
+      if (!fine.matches || still.matches || e.pointerType !== "mouse") return;
+      var card = e.target.closest && e.target.closest(".work-row, .project, .service, .mockup");
+      if (current && current !== card) untilt(current);
+      current = card;
+      if (!card || frame) return;
+      var x0 = e.clientX, y0 = e.clientY;
+      frame = requestAnimationFrame(function () {
+        frame = 0;
+        if (!current) return;
+        var r = current.getBoundingClientRect();
+        var x = (x0 - r.left) / r.width - 0.5;
+        var y = (y0 - r.top) / r.height - 0.5;
+        current.setAttribute("data-tilt", "");
+        current.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
+        current.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
+        current.style.setProperty("--mx", ((x + 0.5) * 100).toFixed(1) + "%");
+        current.style.setProperty("--my", ((y + 0.5) * 100).toFixed(1) + "%");
+      });
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { if (current) { untilt(current); current = null; } });
   });
 })();

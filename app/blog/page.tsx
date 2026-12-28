@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { coverOf, posts } from "@/content/posts";
 import { site } from "@/content/site";
-import { abs, breadcrumbs, person } from "@/lib/seo";
+import { abs, breadcrumbs, person, share } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import AuditCta from "@/components/AuditCta";
 import Footer from "@/components/Footer";
@@ -12,7 +12,14 @@ export const metadata: Metadata = {
   description:
     "Practical articles on making WordPress sites faster, fixing technical SEO and tracking leads with GA4 and Google Tag Manager, by Saif Ali.",
   alternates: { canonical: "/blog/" },
-  openGraph: { url: "/blog/", title: `Blog: WordPress speed, technical SEO and GA4 tracking | ${site.name}` },
+  ...share({
+    path: "/blog/",
+    title: `Blog: WordPress speed, technical SEO and GA4 tracking | ${site.name}`,
+    description:
+      "Practical articles on making WordPress sites faster, fixing technical SEO and tracking leads with GA4 and Google Tag Manager, by Saif Ali.",
+    image: "/og/blog.png",
+    alt: "Saif Ali's blog: WordPress speed, technical SEO and GA4 tracking guides",
+  }),
 };
 
 const fmt = (d: string) =>

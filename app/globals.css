@@ -2109,27 +2109,53 @@ html:not(.js) .theme-toggle {
   font-weight: 800;
 }
 
+/* Booking calendar (components/CalendlyEmbed). With JavaScript on, the box keeps the
+   calendar's height from the start, so nothing jumps when it loads. Without JavaScript,
+   or when Calendly is blocked, it shrinks to the booking link. */
 .calendly-box {
   position: relative;
-  min-height: 720px;
   border: 1px solid var(--rule);
   border-radius: var(--r-lg);
   overflow: hidden;
-  background: #ffffff;
-  color: #0a1020;
+  background: var(--surface);
+  color: var(--text);
 }
 
-.calendly-box .calendly-inline-widget {
-  min-width: 320px;
+.calendly-slot {
+  height: 0;
+}
+
+.js .calendly-box:not(.is-failed) .calendly-slot {
   height: 720px;
 }
 
+.calendly-slot iframe {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+}
+
 .calendly-fallback {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.js .calendly-box:not(.is-failed) .calendly-fallback {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
+  align-content: center;
+}
+
+.calendly-wait,
+.calendly-note {
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .calendly-box.is-ready .calendly-fallback {
@@ -2664,5 +2690,579 @@ html:not(.js) .theme-toggle {
 
   .proof-strip ul {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =====================================================================
+   Premium motion (Dec 2026): pointer glow, floating icons, card tilt and
+   glow border, browser mockups, before/after slider, growing result bars.
+   Everything here is CSS transforms and opacity, so it stays on the
+   graphics card. Phones get the still version; "Reduce motion" gets none
+   of it (the global rule above switches animations off).
+   ===================================================================== */
+
+/* ---------- Hero: glow that follows the mouse ---------- */
+.hero-spot {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ring-a) 20%, transparent), transparent 72%);
+  opacity: 0;
+  translate: var(--gx, 70vw) var(--gy, 40%);
+  transition: opacity 0.6s var(--ease), translate 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.hero[data-pointer] .hero-spot {
+  opacity: 1;
+}
+
+[data-theme="dark"] .hero-spot {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ring-b) 22%, transparent), transparent 72%);
+}
+
+/* ---------- Hero: depth. The disc, photo and icons drift by different amounts ---------- */
+.stage-disc,
+.stage-photo,
+.stage-icons {
+  transition: translate 0.5s var(--ease);
+}
+
+.hero[data-pointer] .stage-disc {
+  translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -6px);
+}
+
+.hero[data-pointer] .stage-photo {
+  translate: calc(var(--px, 0) * 6px) calc(var(--py, 0) * 4px);
+}
+
+.hero[data-pointer] .stage-icons {
+  translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 12px);
+}
+
+/* ---------- Hero: floating tool icons ---------- */
+.stage-icons {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.stage-icon {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 56px;
+  padding: 9px 0 7px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--rule));
+  border-radius: 16px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--ring-a) 60%, transparent);
+  color: var(--primary-text);
+  animation: drift 7s ease-in-out infinite;
+}
+
+.stage-icon span {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.stage-icon.is-speed { left: 4%; top: 4%; animation-delay: -1s; }
+.stage-icon.is-seo { right: 6%; top: 1%; animation-delay: -3s; }
+.stage-icon.is-ga4 { right: -10%; top: 66%; animation-delay: -5s; }
+.stage-icon.is-code { left: -12%; top: 40%; animation-delay: -2s; }
+.stage-icon.is-plugin { right: 18%; bottom: -4%; animation-delay: -4s; }
+.stage-icon.is-cwv { left: 30%; top: -8%; animation-delay: -6s; }
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2deg);
+  }
+}
+
+/* Where the score chips came from: a real test, with its date */
+.stage-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -34px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .stage-icon {
+    width: 46px;
+    padding: 7px 0 5px;
+    border-radius: 13px;
+  }
+
+  .stage-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .stage-icon.is-code,
+  .stage-icon.is-plugin,
+  .stage-icon.is-cwv {
+    display: none;
+  }
+
+  .stage-icon.is-ga4 {
+    right: -6%;
+  }
+}
+
+@media (max-width: 680px) {
+  .stage-note {
+    bottom: -28px;
+  }
+}
+
+/* ---------- Cards: 3D tilt, a glowing border and a soft spotlight ---------- */
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.work-row,
+.project,
+.service {
+  position: relative;
+  isolation: isolate;
+}
+
+.work-row::before,
+.project::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--spin), transparent 0 55%, var(--ring-c), var(--ring-a), var(--ring-b), transparent 95%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+
+.work-row::after,
+.project::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--ring-b) 10%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-row,
+  .project,
+  .service {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: border-color 0.25s, box-shadow 0.3s var(--ease), translate 0.3s var(--ease), transform 0.6s var(--ease);
+  }
+
+  .work-row[data-tilt],
+  .project[data-tilt],
+  .service[data-tilt] {
+    transition: border-color 0.25s, box-shadow 0.3s var(--ease), translate 0.3s var(--ease), transform 0.12s linear;
+  }
+
+  .work-row:hover::before,
+  .project:hover::before {
+    opacity: 1;
+    animation: spin 3.2s linear infinite;
+  }
+
+  .work-row:hover::after,
+  .project:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Keyboard users get the glowing border too */
+.work-row:focus-visible::before,
+.project:focus-within::before {
+  opacity: 1;
+}
+
+@keyframes spin {
+  to {
+    --spin: 360deg;
+  }
+}
+
+/* A light sweep across the case study picture on hover */
+.work-inline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  translate: -120% 0;
+  pointer-events: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-row:hover .work-inline::after {
+    translate: 120% 0;
+    transition: translate 1.1s var(--ease);
+  }
+}
+
+/* ---------- Side projects: browser frame around the picture ---------- */
+.project-art.mockup {
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--sunk);
+  box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--ring-a) 70%, transparent);
+}
+
+.mockup-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.mockup-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+
+.mockup-bar i:first-child {
+  background: #ff5f57;
+}
+
+.mockup-bar i:nth-child(2) {
+  background: #febc2e;
+}
+
+.mockup-bar i:nth-child(3) {
+  background: #28c840;
+}
+
+.mockup-bar span {
+  flex: 1;
+  overflow: hidden;
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sunk);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mockup-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--art-bg);
+}
+
+.mockup-screen img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--ease);
+}
+
+.mockup-screen .shot-2 {
+  opacity: 0;
+  transform: translateY(6%) scale(1.02);
+}
+
+.mockup-label {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(5, 10, 23, 0.72);
+  color: #eef3ff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project:hover .has-shots .shot-1,
+  .project:focus-within .has-shots .shot-1 {
+    opacity: 0;
+    transform: translateY(-6%) scale(1.02);
+  }
+
+  .project:hover .has-shots .shot-2,
+  .project:focus-within .has-shots .shot-2 {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project:hover .mockup-screen img:only-of-type {
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- Case studies: before / after slider ---------- */
+.ba {
+  margin: 0 0 32px;
+}
+
+.ba-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ba-panel {
+  padding: 22px 24px 26px;
+}
+
+.ba-panel.is-before {
+  background: var(--sunk);
+}
+
+.ba-panel.is-after {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  clip-path: inset(0 0 0 var(--pos, 50%));
+}
+
+.ba-tag {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.is-after .ba-tag {
+  position: absolute;
+  right: 24px;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.ba-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ba-metric {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  text-align: center;
+}
+
+.ba-name {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.ba-value {
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.is-after .ba-value {
+  color: var(--primary-text);
+}
+
+/* PageSpeed-style score ring, drawn with one conic gradient */
+.ba-gauge {
+  --c: #e5484d;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--surface) 78%, transparent 80% 100%),
+    conic-gradient(var(--c) calc(var(--v) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0);
+}
+
+.is-before .ba-gauge {
+  background:
+    radial-gradient(closest-side, var(--sunk) 78%, transparent 80% 100%),
+    conic-gradient(var(--c) calc(var(--v) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0);
+}
+
+.ba-gauge b {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  color: var(--c);
+}
+
+/* Google's colours: 90+ green, 50-89 orange, under 50 red. Text shades pass contrast. */
+.tone-good .ba-gauge { --c: #0a8a3a; }
+.tone-ok .ba-gauge { --c: #b54708; }
+.tone-poor .ba-gauge { --c: #c5221f; }
+
+[data-theme="dark"] .tone-good .ba-gauge { --c: #2fd57a; }
+[data-theme="dark"] .tone-ok .ba-gauge { --c: #ffab40; }
+[data-theme="dark"] .tone-poor .ba-gauge { --c: #ff6b6b; }
+
+.ba-handle {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--primary);
+  pointer-events: none;
+}
+
+.ba-handle::after {
+  content: "\2039\00a0\203a";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  box-shadow: 0 8px 22px -8px var(--primary);
+}
+
+/* The real control: an invisible range input over the whole frame */
+.ba-range {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.ba-frame:has(.ba-range:focus-visible) {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.ba figcaption {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (max-width: 680px) {
+  .ba-panel {
+    padding: 18px 16px 20px;
+  }
+
+  .ba-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ba-gauge,
+  .ba-value {
+    width: 68px;
+    height: 68px;
+    min-height: 68px;
+  }
+
+  .ba-value {
+    width: auto;
+    font-size: 1.35rem;
+  }
+}
+
+/* ---------- Result bars grow in as they scroll into view ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bar {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+
+    .bar-after {
+      animation-range: entry 25% cover 45%;
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
   }
 }

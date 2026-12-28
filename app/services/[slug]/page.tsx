@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { servicePages, getServicePage } from "@/content/servicePages";
 import { caseStudies, site, auditPath, services, priceNote } from "@/content/site";
 import { posts } from "@/content/posts";
-import { abs, breadcrumbs, person } from "@/lib/seo";
+import { abs, breadcrumbs, person, share } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import AuditCta from "@/components/AuditCta";
 import Footer from "@/components/Footer";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: s.title,
     description: s.description,
     alternates: { canonical: path },
-    openGraph: { url: path, title: `${s.title} | ${site.name}`, description: s.description },
+    ...share({ path, title: `${s.title} | ${site.name}`, description: s.description, image: `/og/service-${s.slug}.png`, alt: `${s.title}, by ${site.name}` }),
   };
 }
 

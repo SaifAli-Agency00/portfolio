@@ -38,6 +38,14 @@ export const proofStats: { value: string; label: string; slug: string }[] = [
   { value: "480 \u2192 150 ms", label: "Time scripts block the page on phones, rental store website", slug: "ecommerce-website-development" },
 ];
 
+// The scores on the home page photo, from a real test. Update them, and the date, after
+// each new Google PageSpeed Insights run on the home page.
+export const heroScores = {
+  performance: "99",
+  seo: "100",
+  note: "PageSpeed Insights, mobile, 28 Dec 2026",
+};
+
 /** wa.me link with a short hello filled in, or "" when no number is set. */
 export const whatsappHref = (text = "Hi Saif, I found your website and want to talk about my site.") =>
   /^\d{10,15}$/.test(site.whatsapp) ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : "";
@@ -152,6 +160,8 @@ export type CaseStudy = {
   platform?: string;
   tools: string[];
   overview: string;
+  /** Search and share description, when the overview is too short for one. */
+  seoDescription?: string;
   challenges: string[];
   solutions: string[];
   solutionsHeading?: string;
@@ -294,6 +304,8 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Google Tag Manager", "GA4", "DataLayer", "JavaScript"],
     overview:
       "Set up conversion tracking to measure leads and every way visitors get in touch.",
+    seoDescription:
+      "How I set up GA4 and Google Tag Manager lead tracking on a WordPress site: a DataLayer listener for AJAX forms, WhatsApp, call and email events, tested in GTM Preview.",
     challenges: [
       "AJAX form submissions weren't reliably caught by standard GTM form tracking.",
       "Different forms needed to be told apart.",
@@ -362,6 +374,8 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Microsoft Clarity", "Lucky Orange", "Analytics reporting"],
     overview:
       "Analyzed how visitors use an online store's key pages to find usability problems.",
+    seoDescription:
+      "A user behavior and UX audit of an online store: session recordings, heatmaps and scroll depth in Microsoft Clarity and Lucky Orange, with prioritized fixes.",
     challenges: [
       "Little visibility into visitor behaviour.",
       "Needed to understand engagement and scrolling patterns.",
@@ -423,6 +437,8 @@ export const caseStudies: CaseStudy[] = [
     tools: ["AIOSEO", "Google Search Console", "WordPress"],
     overview:
       "Improved site structure, service page content, SEO setup and technical elements to support search visibility and usability.",
+    seoDescription:
+      "Technical SEO for a home services website on WordPress: restructured service pages, new titles and meta descriptions, internal linking and a technical review.",
     challenges: [
       "Service pages needed better content structure.",
       "SEO metadata needed improvement.",
@@ -451,6 +467,8 @@ export const caseStudies: CaseStudy[] = [
     tools: ["PHP", "WordPress APIs", "Image optimization"],
     overview:
       "A WordPress plugin that makes image compression, format conversion and media library cleanup simple.",
+    seoDescription:
+      "Smart Media Optimizer, a WordPress plugin I built: automatic WebP conversion, bulk image compression, unused image detection and media library cleanup.",
     challenges: [
       "Large images are one of the most common reasons WordPress sites load slowly.",
       "Site owners need compression, conversion and cleanup in one place.",
@@ -478,6 +496,11 @@ export type Project = {
   points: string[];
   stack: string[];
   art: string;
+  /** Address shown in the browser frame around the picture. */
+  host: string;
+  /** Real screenshots of the live tool, shown in turn on hover. Without them the drawn art
+   *  is shown and labelled as an illustration. */
+  shots?: { src: string; alt: string }[];
   link?: { href: string; label: string; external?: boolean };
 };
 
@@ -495,7 +518,14 @@ export const projects: Project[] = [
     ],
     stack: ["Lighthouse", "Vercel", "CLI"],
     art: "/art/project-perfpilot.svg",
-    link: { href: "https://perfpilot-eight.vercel.app/", label: "Open PerfPilot", external: true },
+    host: "perfpilot-tool.vercel.app",
+    // Screenshots of the live tool, 28 Dec 2026. The report is PerfPilot's own sample
+    // audit of a made-up site, so no real client appears.
+    shots: [
+      { src: "/shots/perfpilot-home", alt: "PerfPilot home page: a box to enter the page to test, Phone or Desktop, and Run audit" },
+      { src: "/shots/perfpilot-report", alt: "A PerfPilot sample report: speed score 38, with the main content showing at 5.4 seconds on a phone" },
+    ],
+    link: { href: "https://perfpilot-tool.vercel.app/", label: "Open PerfPilot", external: true },
   },
   {
     name: "Smart Media Optimizer",
@@ -508,6 +538,7 @@ export const projects: Project[] = [
     ],
     stack: ["PHP", "WordPress APIs"],
     art: "/art/case-plugin.svg",
+    host: "wp-admin · Media",
     link: { href: "/work/smart-media-optimizer-plugin", label: "See the plugin" },
   },
   {
@@ -523,6 +554,7 @@ export const projects: Project[] = [
     ],
     stack: ["PHP", "WordPress", "JavaScript", "AI APIs"],
     art: "/art/project-nexa.svg",
+    host: "wp-admin · Nexa AI",
   },
 ];
 

@@ -6,7 +6,8 @@ import { caseStudies } from "@/content/site";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import AuditCta from "@/components/AuditCta";
-import { breadcrumbs, person, abs } from "@/lib/seo";
+import BeforeAfter from "@/components/BeforeAfter";
+import { breadcrumbs, person, abs, share } from "@/lib/seo";
 import { getServicePage, serviceForKind } from "@/content/servicePages";
 
 type Params = { slug: string };
@@ -24,9 +25,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const path = `/work/${c.slug}/`;
   return {
     title: c.title,
-    description: c.overview,
+    description: c.seoDescription ?? c.overview,
     alternates: { canonical: path },
-    openGraph: { type: "article", url: path, title: c.title, description: c.overview },
+    ...share({
+      type: "article",
+      path,
+      title: c.title,
+      description: c.seoDescription ?? c.overview,
+      image: `/og/work-${c.slug}.png`,
+      alt: `${c.kind === "plugin" ? "WordPress plugin" : "Case study"}: ${c.title}`,
+    }),
   };
 }
 
@@ -126,6 +134,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           {c.results && (
             <section className="case-block case-wide">
               <h2>Verified results</h2>
+              <BeforeAfter results={c.results} />
               <div className="results">
                 {c.results.map((r) => {
                   const max = Math.max(r.beforeValue, r.afterValue);

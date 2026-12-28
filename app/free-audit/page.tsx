@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, platforms } from "@/content/site";
-import { abs, breadcrumbs, person } from "@/lib/seo";
+import { abs, breadcrumbs, person, share } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Footer from "@/components/Footer";
+import CalendlyEmbed from "@/components/CalendlyEmbed";
 
 const title = "Free Website Audit & SEO Audit: Speed, SEO, Tracking";
 const description =
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/free-audit/" },
-  openGraph: { url: "/free-audit/", title: `${title} | ${site.name}`, description },
+  ...share({ path: "/free-audit/", title: `${title} | ${site.name}`, description, image: "/og/free-audit.png", alt: "Free website audit by Saif Ali: speed, SEO and lead tracking" }),
 };
 
 const checks = [
@@ -144,13 +145,7 @@ export default function FreeAudit() {
               <a href={`mailto:${site.email}?subject=${encodeURIComponent("Free website audit")}`}>{site.email}</a>.
             </p>
           </header>
-          <div className="calendly-box" data-calendly={`${site.calendly}?hide_gdpr_banner=1&background_color=201a15&text_color=f1ebdf&primary_color=e9a650`}>
-            <p className="calendly-fallback">
-              <a className="btn" href={site.calendly} target="_blank" rel="noopener noreferrer">
-                Open the booking calendar
-              </a>
-            </p>
-          </div>
+          <CalendlyEmbed url={site.calendly} />
         </div>
       </section>
 
