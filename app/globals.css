@@ -3089,8 +3089,9 @@ html:not(.js) .theme-toggle {
 }
 
 .is-after .ba-tag {
-  position: absolute;
-  right: 24px;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
   background: var(--primary);
   border-color: var(--primary);
   color: var(--on-primary);
