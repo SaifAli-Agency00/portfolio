@@ -2556,7 +2556,7 @@ html:not(.js) .theme-toggle {
   min-height: 52px;
   padding: 0 18px 0 14px;
   border-radius: 999px;
-  background: #128c4a;
+  background: #0b6b38; /* WhatsApp green, darkened so white text passes 4.5:1 */
   color: #fff;
   font-weight: 650;
   text-decoration: none;
