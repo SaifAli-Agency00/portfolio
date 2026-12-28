@@ -172,7 +172,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     work: ["conversion-tracking-implementation", "user-behavior-analysis-ux-audit"],
-    posts: ["track-leads-with-ga4-and-google-tag-manager"],
+    posts: ["track-leads-with-ga4-and-google-tag-manager", "google-analytics-4-setup"],
   },
   {
     slug: "seo-expert-karachi",

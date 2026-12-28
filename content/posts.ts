@@ -29,6 +29,121 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "google-analytics-4-setup",
+    coverAlt: "Google Analytics 4 setup: an account, a property and a web data stream connected to a website, with the first visits arriving in the Realtime report",
+    title: "Google Analytics 4 setup: a step-by-step guide for small business websites",
+    description:
+      "A step-by-step Google Analytics 4 setup for small business websites: account, property, data stream, installing the tag, the settings to change on day one and how to test it.",
+    date: "2026-12-30",
+    minutes: 8,
+    tags: ["GA4", "Tracking"],
+    intro: [
+      "Google Analytics 4 (GA4) is free, and setting it up takes about half an hour. The part most sites get wrong isn't the install, it's the handful of settings nobody changes afterwards, which quietly throw away data or count your own visits as customers.",
+      "This is the GA4 setup I use on client sites, from an empty account to a property you can trust. Once it's in place, my guide to [tracking leads and conversions with Google Tag Manager](/blog/track-leads-with-ga4-and-google-tag-manager/) covers forms, calls and bookings.",
+    ],
+    sections: [
+      {
+        h: "Before you start",
+        blocks: [
+          {
+            ul: [
+              "A Google account you will keep. Use a business account rather than a developer's or an agency's personal one, and add others as users later.",
+              "Access to your website, or to Google Tag Manager if it's already installed.",
+              "Your business time zone and currency. GA4 uses them for every report.",
+            ],
+          },
+          { fig: "steps", w: 720, h: 400, alt: "Google Analytics 4 setup in five steps: create the account, create the property, add a web data stream, install the tag, then change the day-one settings and test", caption: "The whole setup in five steps." },
+        ],
+      },
+      {
+        h: "1. Create the account and property",
+        blocks: [
+          {
+            ol: [
+              "Go to analytics.google.com and open **Admin**, then **Create > Account**. Name it after your business.",
+              "Create a **property** inside it, usually one per website. Set the reporting time zone and currency carefully, because changing them later doesn't fix older data.",
+              "Answer the business details and objectives questions. They only change which reports GA4 shows you first.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "2. Add a web data stream",
+        blocks: [
+          "A data stream is where the data comes from. Choose **Web**, enter your website's address and give the stream a plain name.",
+          "Leave **enhanced measurement** switched on. It records page views, scrolls, outbound clicks, site search, video plays and file downloads without any extra work.",
+          "Copy the **Measurement ID**. It starts with `G-` and is what connects your site to this property.",
+        ],
+      },
+      {
+        h: "3. Install the Google tag, one way only",
+        blocks: [
+          "There are three common ways to put GA4 on a site. Pick one and only one:",
+          {
+            ul: [
+              "**Google Tag Manager:** the best choice if you'll track leads. Add a Google tag with your Measurement ID, firing on all pages, and publish.",
+              "**A WordPress plugin:** Google's Site Kit plugin connects GA4 without touching code.",
+              "**The code itself:** paste the Google tag snippet from the data stream into the `<head>` of every page, or your theme's header setting.",
+            ],
+          },
+          "The most common mistake I find in audits is two of these at once, for example a theme setting and Tag Manager. Every visit is then counted twice and the numbers look better than they are.",
+          { fig: "install", w: 720, h: 420, alt: "Three ways to install GA4: Google Tag Manager, a WordPress plugin such as Site Kit, or the Google tag code. Use one; two at once counts every visit twice.", caption: "One install method. Two means double counting." },
+        ],
+      },
+      {
+        h: "4. Change these settings on day one",
+        blocks: [
+          "These are under **Admin**. None of them is switched on by default, and most can't fix data that has already been collected:",
+          {
+            ol: [
+              "**Data retention:** under Data collection and modification, change it from 2 months to 14 months, so you can compare this year with last year in explorations.",
+              "**Internal traffic:** in your data stream, open Configure tag settings, then Define internal traffic, and add your office IP address. Then go to **Data filters** and change the Internal Traffic filter from Testing to **Active**.",
+              "**Unwanted referrals:** in the same tag settings, list payment pages such as PayPal or Stripe checkout, so customers who come back from paying aren't counted as new visits from those sites.",
+              "**Search Console link:** under Product links, link your Search Console property, so search queries sit next to your visits and leads.",
+              "**Google Ads link:** if you run ads, link the Ads account under Product links too.",
+            ],
+          },
+          { fig: "settings", w: 720, h: 440, alt: "GA4 settings to change on day one: data retention to 14 months, internal traffic filter active, unwanted referrals listed and Search Console linked", caption: "Four settings that GA4 leaves off." },
+          "If your visitors come from the EU or the UK, you also need a cookie banner that supports Google's Consent Mode, so GA4 respects each visitor's choice.",
+        ],
+      },
+      {
+        h: "5. Check that it works",
+        blocks: [
+          {
+            ol: [
+              "Open your site in another browser tab and check that the visit appears in GA4's **Realtime** report within a minute or two.",
+              "Use **Tag Assistant** to confirm the Google tag fires once per page, not twice.",
+              "Turn on debug mode in Tag Assistant and watch the events arrive in **DebugView**.",
+            ],
+          },
+          "If nothing shows up, the usual causes are the wrong Measurement ID, a cache plugin serving old pages without the tag, or a consent banner blocking GA4 until someone accepts.",
+        ],
+      },
+      {
+        h: "Next: track the actions that matter",
+        blocks: [
+          "Out of the box, GA4 tells you how many people visited. It doesn't tell you who became a lead. The next step is to send form submissions, phone and email clicks and bookings as events and mark them as key events, which my [GA4 and Google Tag Manager lead tracking guide](/blog/track-leads-with-ga4-and-google-tag-manager/) walks through.",
+          { tip: "I set up GA4 and Google Tag Manager for clients. If you'd like yours checked, start with a [free website audit](/free-audit/)." },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Google Analytics 4 free?",
+        a: "Yes. The standard version of GA4 is free. Google sells a paid version, Analytics 360, for large companies with very high traffic.",
+      },
+      {
+        q: "How long does GA4 take to show data?",
+        a: "The Realtime report shows visits within a minute or two. The standard reports can take up to a day or two to fill in for new data.",
+      },
+      {
+        q: "Should I install GA4 with Google Tag Manager or a plugin?",
+        a: "Use Google Tag Manager if you want to track forms, calls and bookings, because you will need it for those anyway. A plugin like Site Kit is fine for basic visit numbers. Don't use both at once.",
+      },
+    ],
+  },
+  {
     slug: "wordpress-seo-checklist",
     coverAlt: "WordPress SEO checklist: a WordPress settings screen with search visibility, permalinks and sitemap ticked, next to a search result",
     title: "WordPress SEO checklist: 12 settings to check on your site",
@@ -709,6 +824,7 @@ export const posts: Post[] = [
       {
         h: "Install GA4 through Google Tag Manager",
         blocks: [
+          "If GA4 isn't set up yet, start with my [Google Analytics 4 setup guide](/blog/google-analytics-4-setup/). If it is, here is the Tag Manager part:",
           {
             ol: [
               "Create a GA4 property and a web data stream, and copy the Measurement ID (it starts with G-).",
