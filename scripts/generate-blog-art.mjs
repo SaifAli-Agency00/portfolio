@@ -585,6 +585,71 @@ ${items
   };
 }
 
+// ======================================================================
+// 8. Google Analytics 4 setup
+// ======================================================================
+{
+  const slug = "google-analytics-4-setup";
+  const toggle = (x, y, on) =>
+    `${box(x, y, 52, 28, { fill: on ? C.neon : C.panel2, stroke: "none", r: 14 })}<circle cx="${on ? x + 38 : x + 14}" cy="${y + 14}" r="10" fill="${on ? C.bg : C.muted}"/>`;
+  posts[slug] = {
+    cover: cover({
+      title: "Google Analytics 4 setup: an account, a property and a web data stream connected to a website, with the first visits arriving in the Realtime report",
+      label: "GUIDE · GA4 SETUP",
+      accent: C.cyan,
+      glowAt: [600, 290],
+      body: `${[["Account", C.violet], ["Property", C.cyan], ["Data stream", C.neon]]
+  .map(([s, col], i) => `${box(110, 150 + i * 100, 250, 70, { fill: C.panel, stroke: col })}${t(235, 194 + i * 100, s, { size: 24, weight: 700, anchor: "middle" })}${i < 2 ? arrow(235, 222 + i * 100, 235, 246 + i * 100, col) : ""}`)
+  .join("")}
+${arrow(366, 385, 470, 310, C.neon)}
+${box(478, 250, 190, 110, { fill: C.panel2, stroke: C.text })}${t(573, 296, "G-XXXX", { size: 28, weight: 700, anchor: "middle", font: MONO })}${t(573, 328, "Google tag", { size: 17, anchor: "middle", fill: C.muted })}
+${arrow(674, 305, 740, 305, C.neon)}
+${box(748, 150, 330, 320, { fill: C.panel })}${t(774, 192, "Realtime", { size: 21, weight: 700, fill: C.neon, font: MONO })}
+${t(774, 262, "12", { size: 64, weight: 700 })}${t(860, 262, "users now", { size: 19, fill: C.muted })}
+${[40, 70, 55, 90, 75, 110, 130].map((v, i) => `${box(774 + i * 40, 440 - v, 26, v, { fill: i > 4 ? C.neon : C.panel2, stroke: "none", r: 5 })}`).join("")}`,
+    }),
+    figures: {
+      steps: figure({
+        title: "Google Analytics 4 setup in five steps: create the account, create the property, add a web data stream, install the tag, then change the day-one settings and test",
+        h: 400,
+        body: `${t(40, 56, "GA4 setup in five steps", { size: 24, weight: 700 })}
+${[["Account", "your business"], ["Property", "time zone, currency"], ["Data stream", "Web, Measurement ID"], ["Install tag", "one method only"], ["Settings + test", "retention, filters, Realtime"]]
+  .map(([a, b], i) => {
+    const y = 84 + i * 60;
+    const col = [C.violet, C.cyan, C.neon, C.amber, C.green][i];
+    return `<circle cx="64" cy="${y + 22}" r="20" fill="${col}"/>${t(64, y + 29, String(i + 1), { size: 19, weight: 700, anchor: "middle", fill: C.bg, font: MONO })}${t(100, y + 29, a, { size: 21, weight: 700 })}${t(680, y + 29, b, { size: 18, anchor: "end", fill: C.muted })}${i < 4 ? `<line x1="64" y1="${y + 44}" x2="64" y2="${y + 58}" stroke="${C.line}" stroke-width="2"/>` : ""}`;
+  })
+  .join("")}`,
+      }),
+      install: figure({
+        title: "Three ways to install GA4: Google Tag Manager, a WordPress plugin such as Site Kit, or the Google tag code. Use one; two at once counts every visit twice.",
+        h: 420,
+        body: `${t(40, 56, "Pick one way to install GA4", { size: 24, weight: 700 })}
+${[["Tag Manager", "best for lead tracking", C.neon], ["Site Kit plugin", "WordPress, no code", C.cyan], ["Google tag code", "pasted in the head", C.violet]]
+  .map(([a, b, col], i) => {
+    const x = 40 + i * 220;
+    return `${box(x, 90, 200, 150, { stroke: col })}${t(x + 100, 150, a, { size: 21, weight: 700, anchor: "middle" })}${t(x + 100, 182, b, { size: 16, anchor: "middle", fill: C.muted })}${check(x + 100, 214, col)}`;
+  })
+  .join("")}
+${box(40, 270, 640, 100, { fill: C.panel, stroke: C.red })}${cross(80, 320)}
+${t(110, 312, "Two at once", { size: 21, weight: 700, fill: C.red })}${t(110, 342, "every visit is counted twice", { size: 18, fill: C.muted })}`,
+      }),
+      settings: figure({
+        title: "GA4 settings to change on day one: data retention to 14 months, internal traffic filter active, unwanted referrals listed and Search Console linked",
+        h: 440,
+        body: `${t(40, 56, "Change these on day one", { size: 24, weight: 700 })}
+${[["Data retention", "2 months  >  14 months"], ["Internal traffic filter", "Testing  >  Active"], ["Unwanted referrals", "payment pages listed"], ["Search Console", "linked in Product links"]]
+  .map(([a, b], i) => {
+    const y = 84 + i * 82;
+    return `${box(40, y, 640, 66, { fill: C.panel })}${t(64, y + 30, a, { size: 20, weight: 700, font: MONO, fill: C.cyan })}${t(64, y + 54, b, { size: 17, fill: C.muted })}${toggle(604, y + 19, true)}`;
+  })
+  .join("")}
+${t(40, 420, "GA4 doesn't set these for you, and older data can't be fixed later.", { size: 18, fill: C.muted })}`,
+      }),
+    },
+  };
+}
+
 // ---------- write files ----------
 const min = (svg) => svg.replace(/\n\s*/g, "\n").trim() + "\n";
 for (const [slug, { cover: c, figures }] of Object.entries(posts)) {
@@ -605,6 +670,7 @@ const titles = {
   "speed-up-elementor-website": ["How to speed up Elementor", "8 fixes that work"],
   "localbusiness-schema-wordpress": ["Local business schema for WordPress", "a step-by-step guide"],
   "wordpress-seo-checklist": ["WordPress SEO checklist", "12 settings to check on your site"],
+  "google-analytics-4-setup": ["Google Analytics 4 setup", "a step-by-step guide"],
 };
 try {
   const { default: sharp } = await import("sharp");
