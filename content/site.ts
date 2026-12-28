@@ -14,7 +14,7 @@ export const site = {
   url: "https://saifali-webdev.vercel.app",
   // WhatsApp number with country code, digits only, like "923001234567".
   // Empty or not a number = every WhatsApp button stays hidden.
-  whatsapp: "PLACEHOLDER",
+  whatsapp: "923702464270",
   // Google Analytics 4 Measurement ID, like "G-ABC123XYZ". Empty = no analytics loaded.
   ga4Id: "G-W2NKEB0YM5",
   // Google Search Console "HTML tag" verification code (only the content="..." value).
@@ -27,18 +27,20 @@ export const auditPath = "/free-audit/";
 // Client testimonials. Only real words from real clients go here, with their OK.
 // The section on the home page stays hidden while this list is empty.
 export type Testimonial = { quote: string; name: string; role: string };
-export const testimonials: Testimonial[] = [
-  // PREVIEW PLACEHOLDERS. Replace with real client words (with their OK) before going live.
-  { quote: "[Client quote 1 goes here: one or two sentences in the client's own words.]", name: "[First name]", role: "[Role, type of business]" },
-  { quote: "[Client quote 2 goes here.]", name: "[First name]", role: "[Role, type of business]" },
-  { quote: "[Client quote 3 goes here.]", name: "[First name]", role: "[Role, type of business]" },
+export const testimonials: Testimonial[] = [];
+
+// Headline results on the home page. Each number comes from a case study's own results
+// (Google PageSpeed Insights, Dec 15 vs Dec 16, 2026). Keep them in step with the case studies.
+export const proofStats: { value: string; label: string; slug: string }[] = [
+  { value: "60 \u2192 95", label: "Mobile PageSpeed score on a property rental website", slug: "property-rental-website-speed" },
+  { value: "11.3 s \u2192 1.6 s", label: "Time until the main content shows on phones, same site", slug: "property-rental-website-speed" },
+  { value: "16.2 s \u2192 4.1 s", label: "Time for the homepage to fill in on phones, solar company website", slug: "website-performance-optimization" },
+  { value: "480 \u2192 150 ms", label: "Time scripts block the page on phones, rental store website", slug: "ecommerce-website-development" },
 ];
 
 /** wa.me link with a short hello filled in, or "" when no number is set. */
 export const whatsappHref = (text = "Hi Saif, I found your website and want to talk about my site.") =>
   /^\d{10,15}$/.test(site.whatsapp) ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : "";
-/** True on the preview while the real number is missing: the buttons show, but go nowhere. */
-export const whatsappPlaceholder = site.whatsapp === "PLACEHOLDER";
 
 /** Where "Book a call" goes: Calendly when set, otherwise an email. */
 export const bookCall = site.calendly
@@ -97,40 +99,40 @@ export const about = {
 export const services: { title: string; text: string; items: string[]; page?: string; from?: string }[] = [
   {
     title: "Website development",
-    from: "$[price]",
+    from: "$399",
     text: "Responsive, user-friendly business websites on modern CMS platforms and builders.",
     items: ["WordPress websites", "Elementor & Divi", "Landing pages", "Website redesign", "Website maintenance"],
   },
   {
     title: "E-commerce development",
-    from: "$[price]",
+    from: "$599",
     text: "Online stores focused on product presentation, usability and a clear path to purchase.",
     items: ["Shopify stores", "WooCommerce", "Product page design", "Checkout integration", "Store responsiveness"],
   },
   {
     title: "Technical SEO",
-    from: "$[price]",
+    from: "$199",
     page: "technical-seo",
     text: "Technical and on-page improvements that give a site a cleaner structure for search engines.",
     items: ["On-page SEO", "Technical SEO audits", "Metadata", "Site structure", "SEO landing pages"],
   },
   {
     title: "Performance optimization",
-    from: "$[price]",
+    from: "$149",
     page: "wordpress-speed-optimization",
     text: "Finding what slows a site down and fixing what can be fixed.",
     items: ["PageSpeed audits", "Image compression & WebP", "CSS optimization", "Script optimization", "Core Web Vitals"],
   },
   {
     title: "Analytics & conversion tracking",
-    from: "$[price]",
+    from: "$99",
     page: "ga4-conversion-tracking",
     text: "Tracking that measures the interactions that matter: leads, calls, emails and WhatsApp clicks.",
     items: ["Google Tag Manager", "GA4 events", "Form tracking", "Click tracking", "DataLayer", "Microsoft Clarity"],
   },
   {
     title: "Website troubleshooting",
-    from: "$[price]",
+    from: "$49",
     text: "Tracking down and fixing what breaks functionality, layouts and integrations.",
     items: ["WordPress bug fixes", "Responsive fixes", "Plugin conflicts", "CSS & JavaScript fixes", "Integration issues"],
   },

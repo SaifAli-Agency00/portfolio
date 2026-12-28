@@ -1,11 +1,9 @@
-import { site, whatsappHref, whatsappPlaceholder } from "@/content/site";
+import { site, whatsappHref } from "@/content/site";
 
 // WhatsApp contact. Shows only when content/site.ts has a number (wa.me link, no outside script).
-// On the preview, while the number is missing, it shows but goes nowhere.
 export function whatsappLink(text?: string) {
   const href = whatsappHref(text);
   if (href) return { href, target: "_blank", rel: "noopener noreferrer" };
-  if (whatsappPlaceholder) return { href: "#contact", title: "Preview: WhatsApp number still needed" };
   return null;
 }
 

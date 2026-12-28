@@ -14,6 +14,7 @@ import {
   site,
   skills,
   priceNote,
+  proofStats,
 } from "@/content/site";
 import WorkIndex from "@/components/WorkIndex";
 import Projects from "@/components/Projects";
@@ -151,6 +152,20 @@ export default function Home() {
             </p>
           </header>
           <WorkIndex items={caseStudies.filter((c) => c.kind !== "plugin")} />
+          <div className="proof-strip">
+            <h3 id="proof-title">Measured results from client sites</h3>
+            <ul>
+              {proofStats.map((p) => (
+                <li key={p.label}>
+                  <Link href={`/work/${p.slug}`}>
+                    <b>{p.value}</b>
+                    <span>{p.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p>Google PageSpeed Insights, before and after my work, December 2026. Client names are kept private.</p>
+          </div>
         </div>
       </section>
 
