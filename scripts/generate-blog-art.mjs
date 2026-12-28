@@ -2,7 +2,7 @@
 // plus a 1200x630 PNG per post for social sharing (public/art/blog/<slug>-og.png).
 // Every picture is made here from shapes, in the same palette as scripts/generate-art.mjs.
 // Run with: node scripts/generate-blog-art.mjs
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = join(process.cwd(), "public", "art", "blog");
@@ -609,6 +609,8 @@ const titles = {
 try {
   const { default: sharp } = await import("sharp");
   for (const [slug, { cover: c }] of Object.entries(posts)) {
+    // Posts with a screenshot cover (<slug>.webp) keep the share picture made with it.
+    if (existsSync(join(OUT, `${slug}.webp`))) continue;
     const [a, b] = titles[slug];
     const band = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 <rect y="470" width="1200" height="160" fill="${C.bg}" opacity=".92"/>
