@@ -3,6 +3,7 @@ import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "./globals.css";
 import { site } from "@/content/site";
 import Header from "@/components/Header";
+import WhatsAppFloat from "@/components/WhatsApp";
 import Analytics from "@/components/Analytics";
 
 export const metadata: Metadata = {
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Header />
         <main id="main">{children}</main>
+        <WhatsAppFloat />
       </body>
     </html>
   );

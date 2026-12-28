@@ -9,8 +9,9 @@ export default function WorkIndex({ items }: { items: CaseStudy[] }) {
         {items.map((c) => (
           <li key={c.slug}>
             <Link href={`/work/${c.slug}`} className="work-row">
-              <span className="work-inline" aria-hidden="true">
+              <span className="work-inline">
                 <img src={`/art/case-${c.kind}.svg`} alt="" width={640} height={400} loading="lazy" decoding="async" />
+                {c.headline && <span className="work-proof">{c.headline}</span>}
               </span>
               <span className="work-cat">{c.category}</span>
               <span className="work-title">{c.title}</span>

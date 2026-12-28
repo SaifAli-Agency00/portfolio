@@ -3,7 +3,7 @@ import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { servicePages, getServicePage } from "@/content/servicePages";
-import { caseStudies, site, auditPath } from "@/content/site";
+import { caseStudies, site, auditPath, services, priceNote } from "@/content/site";
 import { posts } from "@/content/posts";
 import { abs, breadcrumbs, person } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -79,6 +79,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <p className="kicker">Service</p>
           <h1 className="page-title">{s.h1}</h1>
           <p className="page-lede">{s.lede}</p>
+          {(() => {
+            const from = services.find((x) => x.page === s.slug)?.from;
+            return from ? (
+              <p className="page-price">
+                Starting from <b>{from}</b>
+                <span>{priceNote}</span>
+              </p>
+            ) : null;
+          })()}
           <div className="actions">
             <Link className="btn" href={auditPath} data-cta="audit">Get a free audit</Link>
             <a className="btn btn-quiet" href="#included">What&apos;s included</a>

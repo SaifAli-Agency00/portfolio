@@ -12,6 +12,9 @@ export const site = {
   github: "https://github.com/SaifAli-Agency00",
   linkedin: "https://www.linkedin.com/in/saifali-webdev",
   url: "https://saifali-webdev.vercel.app",
+  // WhatsApp number with country code, digits only, like "923001234567".
+  // Empty or not a number = every WhatsApp button stays hidden.
+  whatsapp: "PLACEHOLDER",
   // Google Analytics 4 Measurement ID, like "G-ABC123XYZ". Empty = no analytics loaded.
   ga4Id: "G-W2NKEB0YM5",
   // Google Search Console "HTML tag" verification code (only the content="..." value).
@@ -24,7 +27,18 @@ export const auditPath = "/free-audit/";
 // Client testimonials. Only real words from real clients go here, with their OK.
 // The section on the home page stays hidden while this list is empty.
 export type Testimonial = { quote: string; name: string; role: string };
-export const testimonials: Testimonial[] = [];
+export const testimonials: Testimonial[] = [
+  // PREVIEW PLACEHOLDERS. Replace with real client words (with their OK) before going live.
+  { quote: "[Client quote 1 goes here: one or two sentences in the client's own words.]", name: "[First name]", role: "[Role, type of business]" },
+  { quote: "[Client quote 2 goes here.]", name: "[First name]", role: "[Role, type of business]" },
+  { quote: "[Client quote 3 goes here.]", name: "[First name]", role: "[Role, type of business]" },
+];
+
+/** wa.me link with a short hello filled in, or "" when no number is set. */
+export const whatsappHref = (text = "Hi Saif, I found your website and want to talk about my site.") =>
+  /^\d{10,15}$/.test(site.whatsapp) ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : "";
+/** True on the preview while the real number is missing: the buttons show, but go nowhere. */
+export const whatsappPlaceholder = site.whatsapp === "PLACEHOLDER";
 
 /** Where "Book a call" goes: Calendly when set, otherwise an email. */
 export const bookCall = site.calendly
@@ -79,41 +93,51 @@ export const about = {
   ],
 };
 
-export const services: { title: string; text: string; items: string[]; page?: string }[] = [
+// "from" is the starting price shown on each service. Empty = no price shown.
+export const services: { title: string; text: string; items: string[]; page?: string; from?: string }[] = [
   {
     title: "Website development",
+    from: "$[price]",
     text: "Responsive, user-friendly business websites on modern CMS platforms and builders.",
     items: ["WordPress websites", "Elementor & Divi", "Landing pages", "Website redesign", "Website maintenance"],
   },
   {
     title: "E-commerce development",
+    from: "$[price]",
     text: "Online stores focused on product presentation, usability and a clear path to purchase.",
     items: ["Shopify stores", "WooCommerce", "Product page design", "Checkout integration", "Store responsiveness"],
   },
   {
     title: "Technical SEO",
+    from: "$[price]",
     page: "technical-seo",
     text: "Technical and on-page improvements that give a site a cleaner structure for search engines.",
     items: ["On-page SEO", "Technical SEO audits", "Metadata", "Site structure", "SEO landing pages"],
   },
   {
     title: "Performance optimization",
+    from: "$[price]",
     page: "wordpress-speed-optimization",
     text: "Finding what slows a site down and fixing what can be fixed.",
     items: ["PageSpeed audits", "Image compression & WebP", "CSS optimization", "Script optimization", "Core Web Vitals"],
   },
   {
     title: "Analytics & conversion tracking",
+    from: "$[price]",
     page: "ga4-conversion-tracking",
     text: "Tracking that measures the interactions that matter: leads, calls, emails and WhatsApp clicks.",
     items: ["Google Tag Manager", "GA4 events", "Form tracking", "Click tracking", "DataLayer", "Microsoft Clarity"],
   },
   {
     title: "Website troubleshooting",
+    from: "$[price]",
     text: "Tracking down and fixing what breaks functionality, layouts and integrations.",
     items: ["WordPress bug fixes", "Responsive fixes", "Plugin conflicts", "CSS & JavaScript fixes", "Integration issues"],
   },
 ];
+
+/** One line under the prices. */
+export const priceNote = "Every site is different, so I confirm the exact price after the free audit.";
 
 export type Kind = "build" | "speed" | "tracking" | "store" | "ux" | "landing" | "seo" | "plugin";
 
@@ -130,6 +154,10 @@ export type CaseStudy = {
   solutions: string[];
   solutionsHeading?: string;
   results?: { metric: string; before: string; after: string; beforeValue: number; afterValue: number; lowerIsBetter: boolean }[];
+  /** How and when the results were measured, shown under them. */
+  resultsNote?: string;
+  /** The one result shown on the case study's card on the home page. */
+  headline?: string;
   events?: string[];
   reviewed?: string[];
   outcome: string;
@@ -140,6 +168,45 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "property-rental-website-speed",
+    kind: "speed",
+    category: "Performance optimization",
+    title: "Property rental website: mobile PageSpeed from 60 to 95",
+    industry: "Property rentals",
+    platform: "WordPress",
+    tools: ["Elementor", "LiteSpeed Cache", "PageSpeed Insights"],
+    headline: "Mobile PageSpeed 60 \u2192 95",
+    overview:
+      "Sped up the homepage of a property rental website, where phones waited over 11 seconds for the main content, without changing its fonts, search or listings.",
+    challenges: [
+      "Low PageSpeed scores on both phone and desktop.",
+      "On phones, the main content took 11.3 seconds to show.",
+      "The headline and search bar faded in, so they waited for scripts before showing.",
+      "The page jumped around while loading on desktop.",
+      "A large hero video played on phones too.",
+    ],
+    solutions: [
+      "Backed up every cache setting before changing it.",
+      "Minified the style, script and HTML files and combined the style files.",
+      "Turned off WordPress emoji scripts.",
+      "Made the headline and search bar show as soon as the page loads.",
+      "Turned the hero video off on phones, which now show the hero photo.",
+      "Left the fonts exactly as they were, and checked search and the property list live after each change.",
+    ],
+    results: [
+      { metric: "Mobile PageSpeed score", before: "60", after: "95", beforeValue: 60, afterValue: 95, lowerIsBetter: false },
+      { metric: "Desktop PageSpeed score", before: "63", after: "95", beforeValue: 63, afterValue: 95, lowerIsBetter: false },
+      { metric: "Mobile main content shows (LCP)", before: "11.3 s", after: "1.6 s", beforeValue: 11.3, afterValue: 1.6, lowerIsBetter: true },
+      { metric: "Desktop main content shows (LCP)", before: "3.5 s", after: "0.4 s", beforeValue: 3.5, afterValue: 0.4, lowerIsBetter: true },
+      { metric: "Desktop layout shift (CLS)", before: "0.19", after: "0.003", beforeValue: 0.19, afterValue: 0.003, lowerIsBetter: true },
+    ],
+    resultsNote:
+      "Google PageSpeed Insights on the homepage, December 15 (before) and December 16, 2026 (after). After the hero video was turned off on phones the next day, a recheck scored 98 on mobile.",
+    outcome:
+      "The main content now shows on phones in 1.6 seconds instead of 11.3, with nothing removed from the page and no downtime.",
+    role: ["Performance audit", "Cache configuration", "Elementor changes", "Live testing"],
+  },
   {
     slug: "healthcare-website-redesign",
     kind: "build",
@@ -166,6 +233,7 @@ export const caseStudies: CaseStudy[] = [
       "Improved mobile and desktop responsiveness.",
       "Added a sticky Buy Now button on mobile.",
       "Moved the desktop call to action where buyers can see it.",
+      "Pointed 21 booking buttons on 16 pages to one booking popup that loads only when clicked.",
     ],
     outcome:
       "A more consistent product page experience, with better responsive behaviour and a clearer path to purchase.",
@@ -178,13 +246,15 @@ export const caseStudies: CaseStudy[] = [
     title: "Website performance optimization & technical audit",
     industry: "Renewable energy",
     platform: "WordPress",
-    tools: ["PageSpeed Insights", "WordPress", "CSS", "Cloudflare"],
+    tools: ["PageSpeed Insights", "WordPress", "LiteSpeed Cache", "CSS", "Cloudflare"],
+    headline: "Phone page fills in 4\u00d7 faster",
     overview:
       "Worked on the mobile performance of a business website through a technical audit, image optimization, script changes and fewer page requests.",
     challenges: [
       "Low mobile PageSpeed score.",
       "Slow Largest Contentful Paint.",
       "Too many requests per page.",
+      "A homepage slideshow, plus a hidden one that still loaded on every visit.",
       "Heavy images and third-party scripts slowing the load.",
       "Plugins and external widgets adding weight.",
     ],
@@ -192,20 +262,24 @@ export const caseStudies: CaseStudy[] = [
       "Reviewed installed plugins and found optimization opportunities.",
       "Optimized website images.",
       "Improved CSS loading.",
-      "Delayed non-critical tracking scripts.",
+      "Replaced the homepage slideshow with one static image in the same style.",
+      "Removed the hidden slideshow section, after a backup of the page.",
+      "Prepared tracking scripts to load on the visitor's first scroll or tap.",
       "Preloaded the hero image.",
       "Optimized the external reviews widget.",
-      "Cut unnecessary page requests.",
+      "Cut page requests from about 100 to 72.",
       "Reviewed possible performance and security risks.",
     ],
     results: [
-      { metric: "Mobile PageSpeed score", before: "58", after: "60", beforeValue: 58, afterValue: 60, lowerIsBetter: false },
-      { metric: "Largest Contentful Paint", before: "12.0 s", after: "9.1 s", beforeValue: 12.0, afterValue: 9.1, lowerIsBetter: true },
-      { metric: "First Contentful Paint", before: "2.0 s", after: "1.5 s", beforeValue: 2.0, afterValue: 1.5, lowerIsBetter: true },
+      { metric: "Mobile Speed Index", before: "16.2 s", after: "4.1 s", beforeValue: 16.2, afterValue: 4.1, lowerIsBetter: true },
+      { metric: "Mobile PageSpeed score", before: "60", after: "74", beforeValue: 60, afterValue: 74, lowerIsBetter: false },
+      { metric: "Desktop main content shows (LCP)", before: "1.5 s", after: "0.7 s", beforeValue: 1.5, afterValue: 0.7, lowerIsBetter: true },
       { metric: "Page requests", before: "~100", after: "72", beforeValue: 100, afterValue: 72, lowerIsBetter: true },
     ],
+    resultsNote:
+      "Google PageSpeed Insights on the homepage, December 15 (before) and December 16, 2026 (after). Lab scores move between runs: later mobile runs scored 65 to 74. Page requests are from the first round of work.",
     outcome:
-      "Fewer page requests and better recorded loading metrics. More work is still needed to bring LCP into the good range.",
+      "On phones the homepage now fills in about four times faster. Tracking scripts are the next thing holding the mobile score back.",
     role: ["Technical audit", "WordPress optimization", "Image optimization", "CSS improvements", "Performance troubleshooting"],
   },
   {
@@ -244,7 +318,8 @@ export const caseStudies: CaseStudy[] = [
     title: "E-commerce website development & improvements",
     industry: "Product rental & e-commerce",
     platform: "WordPress",
-    tools: ["Elementor", "WooCommerce", "CSS"],
+    tools: ["Elementor", "WooCommerce", "CSS", "LiteSpeed Cache"],
+    headline: "Desktop PageSpeed 80 \u2192 89",
     overview:
       "Developed and improved a product rental store, focusing on product presentation, booking, navigation and responsive usability.",
     challenges: [
@@ -253,6 +328,7 @@ export const caseStudies: CaseStudy[] = [
       "Add-to-cart behaviour needed troubleshooting.",
       "Navigation and service pages needed work.",
       "Booking and product information needed clearer organization.",
+      "Scripts blocked the page for almost half a second while loading on phones.",
     ],
     solutions: [
       "Developed and updated product pages.",
@@ -263,9 +339,16 @@ export const caseStudies: CaseStudy[] = [
       "Added website policy pages.",
       "Improved homepage content and navigation, with contact links in the menu.",
       "Fixed responsive layout issues.",
+      "Tuned caching: text shows while fonts load, early connections to Google Fonts and Tag Manager, minified HTML.",
     ],
+    results: [
+      { metric: "Mobile PageSpeed score", before: "68", after: "76", beforeValue: 68, afterValue: 76, lowerIsBetter: false },
+      { metric: "Desktop PageSpeed score", before: "80", after: "89", beforeValue: 80, afterValue: 89, lowerIsBetter: false },
+      { metric: "Mobile blocking time (TBT)", before: "480 ms", after: "150 ms", beforeValue: 480, afterValue: 150, lowerIsBetter: true },
+    ],
+    resultsNote: "Google PageSpeed Insights on the homepage, December 15 (before) and December 16, 2026 (after).",
     outcome:
-      "Better product presentation, navigation and functionality across the pages customers use most.",
+      "Better product presentation, navigation and functionality across the pages customers use most, and a page that blocks for about a third as long while loading.",
     role: ["E-commerce development", "WordPress implementation", "Product page design", "Troubleshooting", "Responsive improvements"],
   },
   {

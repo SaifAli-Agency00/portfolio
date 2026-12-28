@@ -58,6 +58,7 @@
     var where = a.closest("header") ? "header" : a.closest("footer") ? "footer" : a.closest(".hero") ? "hero" : a.closest("article") ? "article" : "page";
     if (href.indexOf("calendly.com") > -1) track("book_call_click", { link_url: href, cta_location: where });
     else if (href.indexOf("mailto:") === 0) track("email_click", { cta_location: where });
+    else if (href.indexOf("wa.me/") > -1) track("contact_whatsapp", { cta_location: a.classList.contains("wa-float") ? "float" : where });
     else if (a.hasAttribute("data-cta")) track("audit_cta_click", { cta_location: where, page_path: location.pathname });
   });
   // A booking finished inside the embedded Calendly calendar counts as a lead.

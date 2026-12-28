@@ -67,7 +67,7 @@ export const servicePages: ServicePage[] = [
         a: "Yes. I also improve speed on Shopify, Kajabi, Webflow and Squarespace sites, within what each platform allows.",
       },
     ],
-    work: ["website-performance-optimization", "smart-media-optimizer-plugin"],
+    work: ["property-rental-website-speed", "website-performance-optimization", "smart-media-optimizer-plugin"],
     posts: ["why-is-my-wordpress-site-slow", "speed-up-elementor-website", "core-web-vitals-explained"],
   },
   {

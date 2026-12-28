@@ -13,6 +13,7 @@ import {
   services,
   site,
   skills,
+  priceNote,
 } from "@/content/site";
 import WorkIndex from "@/components/WorkIndex";
 import Projects from "@/components/Projects";
@@ -192,13 +193,18 @@ export default function Home() {
         <div className="wrap">
           <header className="section-head">
             <h2 id="services-title">What I can do for you</h2>
-            <p>From a new site to the tracking and speed work behind an existing one.</p>
+            <p>From a new site to the tracking and speed work behind an existing one. {priceNote}</p>
           </header>
           <div className="services">
             {services.map((s) => (
               <article className="service" key={s.title}>
                 <h3>{s.page ? <Link href={`/services/${s.page}/`}>{s.title}</Link> : s.title}</h3>
                 <p>{s.text}</p>
+                {s.from && (
+                  <p className="service-price">
+                    Starting from <b>{s.from}</b>
+                  </p>
+                )}
                 <ul>
                   {s.items.map((it) => (
                     <li key={it}>{it}</li>

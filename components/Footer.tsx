@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { site, confidentiality, bookCall, auditPath } from "@/content/site";
 import { servicePages } from "@/content/servicePages";
+import { whatsappLink } from "@/components/WhatsApp";
 
 // Closing credits, on the curtain.
 export default function Footer() {
+  const wa = whatsappLink();
   return (
     <footer className="footer" id="contact">
       <div className="wrap credits">
@@ -16,6 +18,11 @@ export default function Footer() {
           <a className="btn" {...bookCall}>
             Book a call
           </a>
+          {wa && (
+            <a className="btn btn-quiet" {...wa}>
+              WhatsApp me
+            </a>
+          )}
           <a className="btn btn-quiet" href={`mailto:${site.email}`}>
             Email me
           </a>
@@ -25,6 +32,12 @@ export default function Footer() {
             <dt>Email</dt>
             <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
           </div>
+          {wa && (
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a {...wa}>Message me on WhatsApp</a></dd>
+            </div>
+          )}
           <div>
             <dt>Elsewhere</dt>
             <dd>

@@ -147,6 +147,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                   );
                 })}
               </div>
+              {c.resultsNote && <p className="results-note">{c.resultsNote}</p>}
             </section>
           )}
 
