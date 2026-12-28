@@ -21,6 +21,7 @@ export type Post = {
   intro: string[];
   coverAlt: string;
   sections: { h: string; blocks: Block[] }[];
+  faqs?: { q: string; a: string }[]; // shown as "Questions" at the end, with FAQPage schema
 };
 
 export const posts: Post[] = [
@@ -678,10 +679,11 @@ export const posts: Post[] = [
   {
     slug: "track-leads-with-ga4-and-google-tag-manager",
     coverAlt: "Lead tracking with GA4 and Google Tag Manager: form, phone, email and booking actions flowing into GA4 key events",
-    title: "How to track leads with GA4 and Google Tag Manager: forms, calls and bookings",
+    title: "How to track leads and conversions in GA4 with Google Tag Manager",
     description:
-      "Set up lead tracking in Google Analytics 4 with Google Tag Manager: form submissions, phone and email clicks, and booking tools like Calendly, marked as key events.",
+      "Track GA4 conversions with Google Tag Manager: form submissions, phone and email clicks and Calendly bookings, sent as GA4 events and marked as key events.",
     date: "2026-12-18",
+    updated: "2026-12-28",
     minutes: 8,
     tags: ["Tracking", "GA4"],
     intro: [
@@ -754,11 +756,51 @@ export const posts: Post[] = [
         ],
       },
       {
+        h: "GA4 conversions in Google Tag Manager: key events explained",
+        blocks: [
+          "In March 2024 Google renamed GA4 conversions to **key events**. Most guides and forum answers still say conversions, so here is how the two words fit together now:",
+          {
+            ul: [
+              "**Key event:** a GA4 event you have marked as important, such as `generate_lead`. This is what older guides call a GA4 conversion.",
+              "**Conversion:** now means a key event that Google Ads uses for bidding and reporting, after you import it or track it with an Ads conversion tag.",
+            ],
+          },
+          "Google Tag Manager never marks anything as a conversion by itself. GTM only sends events to GA4. You decide which of those events count:",
+          {
+            ol: [
+              "In GTM, add a **Google Analytics: GA4 Event** tag with the event name, for example `generate_lead`, and attach the trigger for that lead action.",
+              "Publish the container and send one test lead, so the event reaches GA4.",
+              "In GA4, go to **Admin > Data display > Events** and turn on **Mark as key event** for that event. If it isn't listed yet, create the key event by its exact name under **Key events**.",
+              "Choose the counting method: **once per session** suits most lead forms, so one person who sends the form twice in a visit counts as one lead.",
+            ],
+          },
+          "Use the same event name for every form, and tell them apart with a parameter such as `form_name`. One key event called `generate_lead` is much easier to report on than a different name per form.",
+        ],
+      },
+      {
         h: "Read the results",
         blocks: [
           "After a few weeks, the Traffic acquisition report with key events added shows which channels bring leads, and the Landing page report shows which pages turn visitors into enquiries. That is where to spend your time and budget.",
           { tip: "I set up this kind of tracking for clients. If you'd like yours checked, start with a [free website audit](/free-audit/)." },
         ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Are GA4 key events the same as conversions?",
+        a: "Yes, for GA4 itself. Google renamed GA4 conversions to key events in March 2024. The word conversion is now used for the key events that Google Ads uses.",
+      },
+      {
+        q: "Do I need Google Tag Manager to track conversions in GA4?",
+        a: "No, but it helps. GA4 can track some actions on its own, and you can add code to your site for the rest. Tag Manager lets you track forms, phone clicks and bookings without editing the site's code each time.",
+      },
+      {
+        q: "Why are my GA4 conversions not showing?",
+        a: "The usual reasons are that the event never fires (check GTM Preview mode), it reaches GA4 under a different name than the one you marked, or the standard reports haven't caught up yet. New data can take up to a day or two to appear outside the Realtime and DebugView reports.",
+      },
+      {
+        q: "Can I track Calendly bookings as a GA4 key event?",
+        a: "Yes. With Calendly embedded on your page, listen for its calendly.event_scheduled message and send a generate_lead event. If people book on Calendly's own site instead, track the click to Calendly and send people to a thank-you page after booking.",
       },
     ],
   },

@@ -95,6 +95,14 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             { name: "Blog", path: "/blog" },
             { name: p.title, path: `/blog/${p.slug}` },
           ]),
+          ...(p.faqs?.length
+            ? [
+                {
+                  "@type": "FAQPage",
+                  mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+                },
+              ]
+            : []),
         ]}
       />
       <article className="post">
@@ -128,6 +136,19 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               {s.blocks.map((b, i) => <Body b={b} slug={p.slug} key={i} />)}
             </section>
           ))}
+          {p.faqs?.length ? (
+            <section aria-labelledby="faq-title">
+              <h2 id="faq-title">Questions</h2>
+              <div className="faq">
+                {p.faqs.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <p className="post-author">
             Written by <Link href="/#about">{site.name}</Link>, a web developer and technical SEO specialist in {site.location}.
             {service && (

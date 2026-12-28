@@ -121,7 +121,7 @@ export const servicePages: ServicePage[] = [
     name: "GA4 & conversion tracking",
     title: "GA4 Setup & Google Tag Manager Setup Service",
     description:
-      "Google Analytics 4 setup and Google Tag Manager setup: track forms, calls, emails, WhatsApp clicks and bookings as GA4 key events, so you see where leads come from.",
+      "GA4 setup, Google Tag Manager setup and GA4 conversion tracking: forms, calls, emails, WhatsApp clicks and bookings counted as key events, so you see where leads come from.",
     h1: "GA4 setup and Google Tag Manager setup",
     lede:
       "If you cannot see where leads come from, you cannot grow them. I handle Google Analytics 4 setup and Google Tag Manager setup so they count the actions that matter to your business.",
@@ -157,6 +157,14 @@ export const servicePages: ServicePage[] = [
       {
         q: "Can you fix an existing setup instead of starting over?",
         a: "Yes. I often audit an existing GA4 and GTM setup first and only rebuild what is broken.",
+      },
+      {
+        q: "What is the difference between GA4 key events and conversions?",
+        a: "In GA4 they are the same thing: Google renamed conversions to key events in March 2024. Conversions now means the key events you use in Google Ads. I set up both, so your reports and your ads count the same leads.",
+      },
+      {
+        q: "How do you set up GA4 conversions with Google Tag Manager?",
+        a: "I send each lead action from Tag Manager to GA4 as an event, usually generate_lead, then mark it as a key event in GA4 and test it in DebugView. My guide to tracking leads with GA4 and Google Tag Manager shows every step.",
       },
     ],
     work: ["conversion-tracking-implementation", "user-behavior-analysis-ux-audit"],
