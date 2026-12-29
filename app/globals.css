@@ -2798,6 +2798,23 @@ html:not(.js) .theme-toggle {
   }
 }
 
+/* Night mode: the icons are white, as Saif asked (Dec 29) */
+[data-theme="dark"] .stage-icon,
+[data-theme="dark"] .stage-icon span {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .stage-icon {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .stage-icon,
+  :root:not([data-theme]) .stage-icon span {
+    color: #ffffff;
+  }
+}
+
 /* Where the score chips came from: a real test, with its date */
 .stage-note {
   position: absolute;
