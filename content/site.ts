@@ -106,7 +106,7 @@ export const hero = {
   h1Main: "WordPress speed optimization and technical SEO",
   // The text under the heading on the home page (growth audit, 29 Dec 2026).
   lead: "I help businesses fix slow pages, uncover technical SEO issues and track enquiries.",
-  leadNext: "Start with a free speed test or ask me to review your site.",
+  leadNext: "Book a free audit, or test your site's speed first.",
   detail:
     "With 2+ years of hands-on experience across WordPress, Shopify, Kajabi, Squarespace and Webflow.",
 };

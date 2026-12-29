@@ -21,7 +21,7 @@ export default function Header() {
         <nav aria-label="Main" id="site-nav">
           <ul>
             <li><Link href="/#work">Work</Link></li>
-            <li><Link href="/#projects">Projects</Link></li>
+            <li><Link href="/#speed-test">Speed test</Link></li>
             <li><Link href="/#services">Services</Link></li>
             <li><Link href="/#about">About</Link></li>
             <li><Link href="/blog/">Blog</Link></li>

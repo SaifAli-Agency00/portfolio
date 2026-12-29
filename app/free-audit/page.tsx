@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { site, platforms } from "@/content/site";
 import { abs, breadcrumbs, person, share } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -37,7 +36,7 @@ const checks = [
 ];
 
 const steps = [
-  { title: "Pick a time", text: "Choose a slot for a free 20-minute call in the calendar below and add your website address. Bring the page you care about most, and any PageSpeed report you already have." },
+  { title: "Pick a time", text: "Choose a slot for a free 20-minute call in the calendar above and add your website address. Bring the page you care about most, and any PageSpeed report you already have." },
   { title: "I review your site", text: "Before we talk, I go through your site as visitors and Google see it." },
   { title: "We go through it together", text: "On the call I show you what I found and which fixes will make the biggest difference." },
 ];
@@ -89,14 +88,23 @@ export default function FreeAudit() {
           <p className="kicker">Free, no obligation</p>
           <h1 className="page-title">Free website audit: find out what is holding your site back</h1>
           <p className="page-lede">
-            A free audit of your site&apos;s speed, technical SEO and lead tracking. You&apos;ll know what to fix first, and why.
+            A free audit of your site&apos;s speed, technical SEO and lead tracking. You&apos;ll know what to fix first, and why. No logins needed.
           </p>
-          <div className="actions">
-            <a className="btn" href="#book">Book my free audit</a>
-            <Link className="btn btn-quiet" href="/#work">See my work first</Link>
-          </div>
         </div>
       </header>
+
+      <section className="section book-first" id="book" aria-labelledby="book-title">
+        <div className="wrap">
+          <header className="section-head">
+            <h2 id="book-title">Book your free audit</h2>
+            <p>
+              Pick a time for a free 20-minute call. Times are shown in your own time zone. Prefer email? Write to{" "}
+              <a href={`mailto:${site.email}?subject=${encodeURIComponent("Free website audit")}`}>{site.email}</a>.
+            </p>
+          </header>
+          <CalendlyEmbed url={site.calendly} waitForVisitor />
+        </div>
+      </section>
 
       <section className="section" aria-labelledby="checks-title">
         <div className="wrap">
@@ -133,19 +141,6 @@ export default function FreeAudit() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="section" id="book" aria-labelledby="book-title">
-        <div className="wrap">
-          <header className="section-head">
-            <h2 id="book-title">Book your free audit</h2>
-            <p>
-              Times are shown in your own time zone. Prefer email? Write to{" "}
-              <a href={`mailto:${site.email}?subject=${encodeURIComponent("Free website audit")}`}>{site.email}</a>.
-            </p>
-          </header>
-          <CalendlyEmbed url={site.calendly} />
         </div>
       </section>
 

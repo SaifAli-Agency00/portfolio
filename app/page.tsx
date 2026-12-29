@@ -14,10 +14,8 @@ import {
   site,
   skills,
   priceNote,
-  proofStats,
   heroScores,
   heroProof,
-  perfpilotUrl,
 } from "@/content/site";
 
 // Icons that float around the photo: speed, search, analytics, code, plugins, Core Web Vitals.
@@ -32,7 +30,6 @@ const heroIcons = [
 import WorkIndex from "@/components/WorkIndex";
 import Projects from "@/components/Projects";
 import Footer from "@/components/Footer";
-import AuditCta from "@/components/AuditCta";
 import JsonLd from "@/components/JsonLd";
 import { posts } from "@/content/posts";
 import PostThumbList from "@/components/PostThumbList";
@@ -58,6 +55,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const clientWork = caseStudies.filter((c) => c.kind !== "plugin");
   return (
     <>
       <JsonLd
@@ -114,10 +112,11 @@ export default function Home() {
             </p>
             <div className="actions">
               <Link className="btn" href={auditPath} data-cta="audit">
-                Request a free review
+                Book a free audit
               </Link>
-              <a className="btn btn-quiet" href={perfpilotUrl("hero")} target="_blank" rel="noopener" data-cta="speed-test">
-                Run a free speed test
+              {/* Scrolls to the test box below, which opens the result in one step. */}
+              <a className="btn btn-quiet" href="#speed-test" data-cta="speed-test">
+                Test my site speed
               </a>
             </div>
           </div>
@@ -187,52 +186,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="platforms" aria-label="Platforms and tools I work with">
-        <div className="wrap platforms-inner">
-          <p className="platforms-lead">{hero.detail}</p>
-          <div className="marquee">
-            <ul className="platforms-list">
-              {platforms.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <ul className="platforms-list" aria-hidden="true">
-              {platforms.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="work" aria-labelledby="work-title">
-        <div className="wrap">
-          <header className="section-head">
-            <h2 id="work-title">Selected work</h2>
-            <p>
-              Client projects across healthcare, energy, real estate and e-commerce. Every client is
-              kept anonymous.
-            </p>
-          </header>
-          <WorkIndex items={caseStudies.filter((c) => c.kind !== "plugin")} />
-          <div className="proof-strip">
-            <h3 id="proof-title">Measured results from client sites</h3>
-            <ul>
-              {proofStats.map((p) => (
-                <li key={p.label}>
-                  <Link href={`/work/${p.slug}`}>
-                    <b>{p.value}</b>
-                    <span>{p.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p>Google PageSpeed Insights, before and after my work, December 2026. Client names are kept private.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* "How fast is your website?": runs PerfPilot, my own free speed test, on the visitor's page. */}
+      {/* "How fast is your website?": runs PerfPilot, my own free speed test, on the visitor's page.
+          Right under the proof card so the hero's second button lands on it in one scroll. */}
       <section className="speed-box" id="speed-test" aria-labelledby="speed-test-title">
         <div className="wrap">
           <div className="speed-box-inner">
@@ -246,6 +201,26 @@ export default function Home() {
           </div>
             <SpeedTestBox />
           </div>
+        </div>
+      </section>
+
+      {/* Four case studies show; the other four open with one tap. All links stay in the page for Google. */}
+      <section className="section" id="work" aria-labelledby="work-title">
+        <div className="wrap">
+          <header className="section-head">
+            <h2 id="work-title">Selected work</h2>
+            <p>
+              Client projects across healthcare, energy, real estate and e-commerce. Every client is
+              kept anonymous. Results measured with Google PageSpeed Insights, December 2026.
+            </p>
+          </header>
+          <WorkIndex items={clientWork.slice(0, 4)} />
+          {clientWork.length > 4 && (
+            <details className="more">
+              <summary>Show {clientWork.length - 4} more case studies</summary>
+              <WorkIndex items={clientWork.slice(4)} />
+            </details>
+          )}
         </div>
       </section>
 
@@ -272,23 +247,18 @@ export default function Home() {
         </section>
       )}
 
-      <AuditCta />
-
-      <section className="section" id="projects" aria-labelledby="projects-title">
-        <div className="wrap">
-          <header className="section-head">
-            <h2 id="projects-title">Things I build for myself</h2>
-            <p>My own tools and plugins, made outside client work.</p>
-          </header>
-          <Projects items={projects} />
-        </div>
-      </section>
-
       <section className="section" id="services" aria-labelledby="services-title">
         <div className="wrap">
           <header className="section-head">
             <h2 id="services-title">What I can do for you</h2>
-            <p>From a new site to the tracking and speed work behind an existing one. {priceNote}</p>
+            <p>
+              From a new site to the tracking and speed work behind an existing one. {priceNote}{" "}
+              Need a fixed price for speed work?{" "}
+              <Link href="/services/wordpress-speed-optimization/#quote" data-cta="quote">
+                Get a written quote
+              </Link>
+              .
+            </p>
           </header>
           <div className="services">
             {services.map((s) => (
@@ -316,13 +286,15 @@ export default function Home() {
         </div>
       </section>
 
+      {/* About, experience and skills in one section. The long parts open on a tap. */}
       <section className="section" id="about" aria-labelledby="about-title">
         <div className="wrap about">
           <div className="about-text">
             <h2 id="about-title">About me</h2>
-            {about.paragraphs.map((p) => (
+            {about.paragraphs.slice(0, 3).map((p) => (
               <p key={p}>{p}</p>
             ))}
+            <p className="about-platforms">{hero.detail} I work with {platforms.join(", ")}.</p>
           </div>
           <aside className="about-side">
             <figure className="still">
@@ -344,57 +316,56 @@ export default function Home() {
             </ul>
           </aside>
         </div>
-      </section>
-
-      <section className="section" aria-labelledby="exp-title">
         <div className="wrap">
-          <header className="section-head">
-            <h2 id="exp-title">Experience</h2>
-          </header>
-          <div className="timeline">
-            <article className="timeline-item">
-              <p className="timeline-when">Now</p>
-              <div>
-                <h3>
-                  {experience.title}
-                  <span>{experience.where}</span>
-                </h3>
-                <p>{experience.summary}</p>
-                <ul className="dashes">
-                  {experience.responsibilities.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-            <article className="timeline-item">
-              <p className="timeline-when">Studying</p>
-              <div>
-                <h3>
-                  {education.degree}
-                  <span>{education.school}</span>
-                </h3>
-                <p>{education.note}</p>
-                <p className="small">Academic projects: {education.projects.join(", ").toLowerCase()}.</p>
-              </div>
-            </article>
-          </div>
+          <details className="more">
+            <summary>Experience, education and skills</summary>
+            <div className="timeline">
+              <article className="timeline-item">
+                <p className="timeline-when">Now</p>
+                <div>
+                  <h3>
+                    {experience.title}
+                    <span>{experience.where}</span>
+                  </h3>
+                  <p>{experience.summary}</p>
+                  <ul className="dashes">
+                    {experience.responsibilities.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+              <article className="timeline-item">
+                <p className="timeline-when">Studying</p>
+                <div>
+                  <h3>
+                    {education.degree}
+                    <span>{education.school}</span>
+                  </h3>
+                  <p>{education.note}</p>
+                  <p className="small">Academic projects: {education.projects.join(", ").toLowerCase()}.</p>
+                </div>
+              </article>
+            </div>
+            <dl className="skills">
+              {skills.map((g) => (
+                <div className="skill-group" key={g.group}>
+                  <dt>{g.group}</dt>
+                  <dd>{g.items.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="skills-title">
+      <section className="section" id="projects" aria-labelledby="projects-title">
         <div className="wrap">
           <header className="section-head">
-            <h2 id="skills-title">Tools and skills</h2>
+            <h2 id="projects-title">Things I build for myself</h2>
+            <p>My own tools and plugins, made outside client work.</p>
           </header>
-          <dl className="skills">
-            {skills.map((g) => (
-              <div className="skill-group" key={g.group}>
-                <dt>{g.group}</dt>
-                <dd>{g.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
+          <Projects items={projects} />
         </div>
       </section>
 
@@ -406,7 +377,7 @@ export default function Home() {
               Guides on speed, SEO and tracking. <Link href="/blog/">All articles</Link>
             </p>
           </header>
-          <PostThumbList list={posts.slice(0, 4)} />
+          <PostThumbList list={posts.slice(0, 3)} />
         </div>
       </section>
 

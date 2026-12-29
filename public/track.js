@@ -89,6 +89,11 @@
     // FAQ question opened (counted before the browser opens it)
     var sum = t.closest("details > summary");
     if (sum) {
+      // "Show more" boxes on the home page (case studies, experience) are not FAQ questions.
+      if (sum.parentElement.classList.contains("more")) {
+        if (!sum.parentElement.open) track("button_click", { cta_text: clean(sum.textContent), cta_location: placement(sum) });
+        return;
+      }
       if (!sum.parentElement.open) track("faq_open", { faq_question: clean(sum.textContent, 100), cta_location: placement(sum) });
       return;
     }

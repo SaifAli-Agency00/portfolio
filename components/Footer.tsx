@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, confidentiality, bookCall, auditPath } from "@/content/site";
+import { site, confidentiality, auditPath } from "@/content/site";
 import { servicePages } from "@/content/servicePages";
 import { whatsappLink } from "@/components/WhatsApp";
 
@@ -12,20 +12,17 @@ export default function Footer() {
         <h2 className="credits-title">Let&apos;s build something useful.</h2>
         <p className="credits-text">
           A new website, an existing one that needs work, or a technical problem that needs tracking down.
-          Tell me what&apos;s going on and we&apos;ll work out the next step together.
+          Book a free audit and we&apos;ll work out the next step together, or send me a WhatsApp message.
         </p>
         <div className="actions">
-          <a className="btn" {...bookCall}>
-            Book a call
-          </a>
+          <Link className="btn" href={auditPath} data-cta="audit">
+            Book a free audit
+          </Link>
           {wa && (
             <a className="btn btn-quiet" {...wa}>
               WhatsApp me
             </a>
           )}
-          <a className="btn btn-quiet" href={`mailto:${site.email}`}>
-            Email me
-          </a>
         </div>
         <dl className="credits-roll">
           <div>

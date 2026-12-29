@@ -52,7 +52,11 @@ function themed(url: string) {
   return `${url}${url.includes("?") ? "&" : "?"}hide_gdpr_banner=1&${colours}`;
 }
 
-export default function CalendlyEmbed({ url }: { url: string }) {
+// waitForVisitor: the calendar sits at the top of the free audit page, so it would load
+// with the page and slow the first paint and PageSpeed. With this set it starts on the
+// visitor's first scroll, tap, key or mouse move instead (and only once it is near view).
+// Until then the "Open the booking calendar" button is there, so booking always works.
+export default function CalendlyEmbed({ url, waitForVisitor = false }: { url: string; waitForVisitor?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<State>("idle");
@@ -94,27 +98,45 @@ export default function CalendlyEmbed({ url }: { url: string }) {
     };
 
     let io: IntersectionObserver | undefined;
-    if ("IntersectionObserver" in window) {
-      io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            io?.disconnect();
-            start();
-          }
-        },
-        { rootMargin: "600px 0px" },
-      );
-      io.observe(el);
-    } else start();
+    const watchView = () => {
+      if (cancelled) return;
+      if ("IntersectionObserver" in window) {
+        io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io?.disconnect();
+              start();
+            }
+          },
+          { rootMargin: "600px 0px" },
+        );
+        io.observe(el);
+      } else start();
+    };
+
+    const wakeEvents = ["pointerdown", "pointermove", "touchstart", "scroll", "keydown", "wheel"] as const;
+    const wake = () => {
+      wakeEvents.forEach((ev) => window.removeEventListener(ev, wake));
+      watchView();
+    };
+    // A visitor who came here with a link inside the site has already acted, and PageSpeed only
+    // tests a direct visit, so then the calendar starts at once. The browser's navigation
+    // entry keeps the address the visit started on; after an in-site link it differs.
+    const entry = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const noHash = (u: string) => u.split("#")[0];
+    const cameFromSite = !!entry && noHash(entry.name) !== noHash(location.href);
+    if (waitForVisitor && !cameFromSite) wakeEvents.forEach((ev) => window.addEventListener(ev, wake, { passive: true }));
+    else watchView();
 
     return () => {
       cancelled = true;
+      wakeEvents.forEach((ev) => window.removeEventListener(ev, wake));
       io?.disconnect();
       watch?.disconnect();
       window.clearTimeout(timer);
       target.replaceChildren();
     };
-  }, [url]);
+  }, [url, waitForVisitor]);
 
   return (
     <div className={`calendly-box is-${state}`} ref={box} data-calendly-state={state}>

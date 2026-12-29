@@ -122,7 +122,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             ) : null;
           })()}
           <div className="actions">
-            <Link className="btn" href={auditPath} data-cta="audit">Get a free audit</Link>
+            <Link className="btn" href={auditPath} data-cta="audit">Book a free audit</Link>
             <a className="btn btn-quiet" href="#included">What&apos;s included</a>
           </div>
         </div>

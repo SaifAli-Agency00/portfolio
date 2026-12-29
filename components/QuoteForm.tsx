@@ -86,25 +86,42 @@ export default function QuoteForm() {
     .filter(Boolean)
     .join("\n");
 
-  function check(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = e.currentTarget;
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Checks the fields and returns the cleaned page address, or "" when something is missing.
+  function checkFields(f: HTMLFormElement) {
     // The form has noValidate so "example.com" is accepted: add https:// first, then let
     // the browser check every field and show its own messages.
     const urlInput = f.elements.namedItem("page") as HTMLInputElement;
     if (urlInput.value && !/^https?:\/\//i.test(urlInput.value.trim())) urlInput.value = cleanUrl(urlInput.value);
     setUrl(urlInput.value);
-    if (!f.reportValidity()) return;
+    if (!f.reportValidity()) return "";
+    // quote_preview keeps its name for GA4: it now means "the fields passed the check".
     track("quote_preview", { package: pkg });
-    setStep("check");
+    return cleanUrl(urlInput.value);
   }
 
-  async function sendForm() {
+  // One press sends the request. The old "Check your request" screen now shows only if
+  // sending fails, with email and WhatsApp as other ways to send it.
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const page = checkFields(e.currentTarget);
+    if (page) sendForm(page);
+  }
+
+  function sendOther(how: "email" | "whatsapp") {
+    const f = formRef.current;
+    if (!f) return;
+    const page = checkFields(f);
+    if (page) send(how, page);
+  }
+
+  async function sendForm(page = pageUrl) {
     if (sending) return;
     setSending(true);
     setFailed(false);
     const body = new URLSearchParams({
-      [ENTRY.page]: pageUrl,
+      [ENTRY.page]: page,
       [ENTRY.email]: email.trim(),
       [ENTRY.package]: pkgLabel,
       [ENTRY.slow]: slow.trim(),
@@ -121,21 +138,23 @@ export default function QuoteForm() {
       setStep("sent");
     } catch {
       setFailed(true);
+      setStep("check");
     } finally {
       setSending(false);
     }
   }
 
-  function send(how: "email" | "whatsapp") {
+  function send(how: "email" | "whatsapp", page = pageUrl) {
+    const req = request.replace(`Page: ${pageUrl}`, `Page: ${page}`);
     setMethod(how);
     track("quote_send", { method: how, package: pkg });
     if (how === "email") {
-      const subject = `Written quote request: ${pageUrl.replace(/^https?:\/\//i, "")}`;
+      const subject = `Written quote request: ${page.replace(/^https?:\/\//i, "")}`;
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-        `Hi Saif,\n\nPlease send me a written quote.\n\n${request}\n`,
+        `Hi Saif,\n\nPlease send me a written quote.\n\n${req}\n`,
       )}`;
     } else {
-      window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Saif, please send me a written quote.\n\n${request}`)}`, "_blank", "noopener");
+      window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Saif, please send me a written quote.\n\n${req}`)}`, "_blank", "noopener");
     }
     setStep("sent");
   }
@@ -174,7 +193,7 @@ export default function QuoteForm() {
           </p>
         )}
         <div className="actions">
-          <button type="button" className="btn" onClick={sendForm} disabled={sending}>
+          <button type="button" className="btn" onClick={() => sendForm()} disabled={sending}>
             {sending ? "Sending..." : "Send request"}
           </button>
           <button type="button" className="btn btn-quiet" onClick={() => send("email")}>
@@ -217,7 +236,7 @@ export default function QuoteForm() {
   }
 
   return (
-    <form className="quote-box quote-form" onSubmit={check} onFocus={start} noValidate>
+    <form className="quote-box quote-form" ref={formRef} onSubmit={submit} onFocus={start} noValidate>
       <div className="field">
         <label htmlFor="q-page">Page to speed up</label>
         <input
@@ -272,10 +291,25 @@ export default function QuoteForm() {
         />
       </div>
       <div className="actions">
-        <button type="submit" className="btn">
-          Check my request
+        <button type="submit" className="btn" disabled={sending}>
+          {sending ? "Sending..." : "Send my request"}
         </button>
       </div>
+      <p className="quote-hint">
+        It comes straight to me. Prefer your own app?{" "}
+        <button type="button" className="quote-edit" onClick={() => sendOther("email")}>
+          Send by email
+        </button>
+        {/^\d{10,15}$/.test(site.whatsapp) && (
+          <>
+            {" or "}
+            <button type="button" className="quote-edit" onClick={() => sendOther("whatsapp")}>
+              WhatsApp
+            </button>
+          </>
+        )}
+        .
+      </p>
     </form>
   );
 }
