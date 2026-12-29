@@ -31,6 +31,8 @@
   function track(name, params) {
     var info = pageInfo();
     var data = { page_type: info.type, content_id: info.id };
+    // GA4 DebugView needs debug_mode on each event (setting it once in config is not enough).
+    if (debug) data.debug_mode = true;
     for (var k in params || {}) if (params[k] !== undefined && params[k] !== "") data[k] = params[k];
     if (debug && window.console) console.log("[ga4]", name, data);
     if (typeof window.gtag === "function") window.gtag("event", name, data);

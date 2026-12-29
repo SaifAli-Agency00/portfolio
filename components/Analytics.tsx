@@ -15,6 +15,7 @@ export default function Analytics() {
     "var dbg=false;try{var q=new URLSearchParams(location.search).get('ga_debug');if(q==='1')sessionStorage.setItem('ga_debug','1');if(q==='0')sessionStorage.removeItem('ga_debug');dbg=sessionStorage.getItem('ga_debug')==='1'}catch(e){}",
     "gtag('js',new Date());",
     "gtag('set','user_properties',{theme_pref:document.documentElement.dataset.theme||'light'});",
+    "if(dbg)gtag('set',{debug_mode:true});",
     `gtag('config','${id}',dbg?{debug_mode:true}:{});`,
   ].join("");
   return (
