@@ -41,9 +41,9 @@ export const proofStats: { value: string; label: string; slug: string }[] = [
 // The scores on the home page photo, from a real test. Update them, and the date, after
 // each new Google PageSpeed Insights run on the home page.
 export const heroScores = {
-  performance: "99",
+  performance: "100",
   seo: "100",
-  note: "PageSpeed Insights, mobile, 28 Dec 2026",
+  note: "PageSpeed Insights, mobile, 29 Dec 2026",
 };
 
 /** wa.me link with a short hello filled in, or "" when no number is set. */
