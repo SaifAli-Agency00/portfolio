@@ -110,9 +110,11 @@ export default function QuoteForm() {
       [ENTRY.slow]: slow.trim(),
     });
     try {
-      // Google Forms doesn't allow reading its answer from another site ("no-cors"), so a
-      // request that leaves the browser without a network error counts as sent.
-      await fetch(GOOGLE_FORM, { method: "POST", mode: "no-cors", body });
+      // Google Forms doesn't let another site read its answer, so the request is sent as a
+      // beacon (queued by the browser, no answer to wait for). Waiting on a fetch's answer
+      // could hang for a long time even though the response had already arrived in the sheet.
+      const queued = typeof navigator.sendBeacon === "function" && navigator.sendBeacon(GOOGLE_FORM, body);
+      if (!queued) await fetch(GOOGLE_FORM, { method: "POST", mode: "no-cors", keepalive: true, body });
       setMethod("form");
       track("quote_send", { method: "form", package: pkg });
       track("generate_lead", { method: "quote_form", package: pkg, page_path: location.pathname });
