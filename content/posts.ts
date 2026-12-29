@@ -400,6 +400,7 @@ export const posts: Post[] = [
     description:
       "The usual reasons a WordPress site loads slowly, from hosting and caching to images, page builders and third-party scripts, and what to do about each one.",
     date: "2026-12-18",
+    updated: "2026-12-29",
     minutes: 8,
     tags: ["WordPress", "Speed"],
     intro: [
@@ -439,7 +440,7 @@ export const posts: Post[] = [
       {
         h: "4. The main image loads late",
         blocks: [
-          "The largest element visible on first load, often a hero image or heading, decides your **Largest Contentful Paint (LCP)**. If that image is lazy-loaded, set as a CSS background, or injected by a slider script, the browser finds it late.",
+          "The largest element visible on first load, often a hero image or heading, decides your **Largest Contentful Paint (LCP)**, one of the three [Core Web Vitals](/blog/core-web-vitals-explained/). If that image is lazy-loaded, set as a CSS background, or injected by a slider script, the browser finds it late.",
           "Load it as a normal image, give it `fetchpriority=\"high\"`, and preload it if your theme places it somewhere the browser can't discover early.",
         ],
       },
@@ -461,7 +462,7 @@ export const posts: Post[] = [
         h: "7. A heavy page builder layout",
         blocks: [
           "Page builders are fast to work with, but deeply nested sections and widgets create a very large page structure (DOM). That makes the browser work harder on every layout and every interaction.",
-          "Flatten sections where you can, avoid hidden duplicate mobile and desktop versions of the same content, and turn on the builder's own performance features.",
+          "Flatten sections where you can, avoid hidden duplicate mobile and desktop versions of the same content, and turn on the builder's own performance features. On Elementor, [these 8 fixes](/blog/speed-up-elementor-website/) go through it step by step.",
         ],
       },
       {
@@ -502,6 +503,7 @@ export const posts: Post[] = [
     description:
       "What Google's Core Web Vitals measure, the scores that count as good, why lab and field data disagree, and the fixes that usually move each metric.",
     date: "2026-12-18",
+    updated: "2026-12-29",
     minutes: 7,
     tags: ["Speed", "SEO"],
     intro: [
@@ -516,7 +518,7 @@ export const posts: Post[] = [
           { fig: "thresholds", w: 720, h: 400, alt: "Core Web Vitals thresholds: LCP good at 2.5 seconds or less, INP good at 200 milliseconds or less, CLS good at 0.1 or less", caption: "Good, needs improvement and poor ranges for all three Core Web Vitals." },
           {
             ul: [
-              "Speed up the server response with caching and better hosting.",
+              "Speed up the server response with caching and better hosting ([10 common reasons a WordPress site is slow](/blog/why-is-my-wordpress-site-slow/)).",
               "Make the LCP image small, in WebP or AVIF, and never lazy-loaded.",
               "Give the browser an early hint with `fetchpriority=\"high\"` or a preload.",
               "Cut render-blocking CSS and JavaScript in the page head.",
@@ -528,7 +530,7 @@ export const posts: Post[] = [
         h: "INP: how quickly the page responds",
         blocks: [
           "**Interaction to Next Paint** measures the delay between a tap, click or key press and the next visual update. It replaced First Input Delay (FID) as a Core Web Vital in March 2024. Good is **200 milliseconds or less**. Over 500 milliseconds is poor.",
-          "Poor INP almost always means too much JavaScript running on the main thread: heavy themes, page builder scripts, chat widgets and tracking tags.",
+          "Poor INP almost always means too much JavaScript running on the main thread: heavy themes, page builder scripts, chat widgets and tracking tags. On Elementor sites, [these Elementor speed fixes](/blog/speed-up-elementor-website/) cut most of it.",
           { ul: ["Remove or delay scripts you don't need on that page.", "Break up long tasks in custom code.", "Keep the page structure (DOM) smaller so updates are cheaper."] },
         ],
       },
@@ -589,6 +591,7 @@ export const posts: Post[] = [
     description:
       "A practical technical SEO checklist for small business sites: indexing, sitemaps, canonicals, titles, structured data, internal links and speed.",
     date: "2026-12-18",
+    updated: "2026-12-29",
     minutes: 8,
     tags: ["SEO"],
     intro: [
@@ -654,7 +657,7 @@ export const posts: Post[] = [
         h: "7. Structured data",
         blocks: [
           "Structured data (schema markup) describes your business in a format search engines read directly: your name, address, opening hours, services, reviews, articles and FAQs.",
-          "For a local business, `LocalBusiness` schema with the same name, address and phone as your Google Business Profile is a good start. Test it with Google's Rich Results Test.",
+          "For a local business, `LocalBusiness` schema with the same name, address and phone as your Google Business Profile is a good start ([how to add local business schema to a WordPress site](/blog/localbusiness-schema-wordpress/)). Test it with Google's Rich Results Test.",
         ],
       },
       {
@@ -672,7 +675,7 @@ export const posts: Post[] = [
       {
         h: "10. Keep watching in Search Console",
         blocks: [
-          "Technical SEO isn't a one-time job. Plugin updates, redesigns and new pages break things quietly. Check the Pages, Core Web Vitals and Performance reports in Search Console every month.",
+          "Technical SEO isn't a one-time job. Plugin updates, redesigns and new pages break things quietly. Check the Pages, Core Web Vitals and Performance reports in Search Console every month. On WordPress, my [WordPress SEO checklist](/blog/wordpress-seo-checklist/) covers the settings and plugins side, and my [technical SEO services](/services/technical-seo/) cover the work if you'd rather hand it over.",
           { fig: "checklist", w: 720, h: 420, alt: "Technical SEO checklist for small business websites: indexable pages, robots.txt, XML sitemap, one URL per page, titles and headings, internal links, structured data, no broken links, mobile and speed, Search Console", caption: "The whole checklist on one page." },
           { tip: "Not sure where your site stands? A [free website audit](/free-audit/) covers this checklist along with speed and tracking." },
         ],

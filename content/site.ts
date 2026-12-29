@@ -1,6 +1,9 @@
 // Everything the site says lives in this file.
 // Edit the text here; the pages and components read from it.
 
+/** Last real change to the home, audit, service and case study pages. Shown as lastmod in the sitemap: change it when you edit those pages. */
+export const pagesUpdated = "2026-12-29";
+
 export const site = {
   name: "Saif Ali",
   role: "Freelance WordPress Developer & Technical SEO Specialist",

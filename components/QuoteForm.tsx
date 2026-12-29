@@ -5,13 +5,21 @@ import Link from "next/link";
 import { auditPath, site, speedPackages } from "@/content/site";
 
 // "Prefer a written quote?" A short form for people who don't want to book a call.
-// The site has no server, so nothing is stored here: after a quick check of the request,
-// the visitor sends it to me from their own email app or WhatsApp, filled in for them.
+// The site has no server, so "Send request" posts the answers to my Google Form
+// ("Portfolio: written quote requests", in my Google Drive, linked to a Google Sheet, with
+// an email to me for each new response). Email and WhatsApp stay as other ways to send it.
 // Analytics: quote_start (first field used), quote_preview (request checked),
-// quote_send (email or WhatsApp opened). None of these is a confirmed lead, because the
-// page can't see whether the message was actually sent, so none is sent as generate_lead.
+// quote_send (any send button), and generate_lead (method quote_form) when the Google Form
+// accepts the request. Email and WhatsApp only open an app, so they are not counted as leads.
+// The form's address is allowed in vercel.json (connect-src https://docs.google.com).
 
 type Step = "form" | "check" | "sent";
+type Method = "form" | "email" | "whatsapp";
+
+// The Google Form's response address and the entry number of each question.
+// If a question is added or renamed in the form, check these numbers again.
+const GOOGLE_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScToSNEOCRYktWfCZ1NO2SqN-A_1Bp2AncGqNCVCnxx0Pp5pA/formResponse";
+const ENTRY = { page: "entry.1452398645", email: "entry.1565088828", package: "entry.1019478199", slow: "entry.597826106" };
 
 const NOT_SURE = "not-sure";
 const packageOptions = [
@@ -36,7 +44,9 @@ export default function QuoteForm() {
   const [email, setEmail] = useState("");
   const [pkg, setPkg] = useState(NOT_SURE);
   const [slow, setSlow] = useState("");
-  const [method, setMethod] = useState<"email" | "whatsapp">("email");
+  const [method, setMethod] = useState<Method>("form");
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const started = useRef(false);
   const headRef = useRef<HTMLHeadingElement>(null);
 
@@ -89,6 +99,31 @@ export default function QuoteForm() {
     setStep("check");
   }
 
+  async function sendForm() {
+    if (sending) return;
+    setSending(true);
+    setFailed(false);
+    const body = new URLSearchParams({
+      [ENTRY.page]: pageUrl,
+      [ENTRY.email]: email.trim(),
+      [ENTRY.package]: pkgLabel,
+      [ENTRY.slow]: slow.trim(),
+    });
+    try {
+      // Google Forms doesn't allow reading its answer from another site ("no-cors"), so a
+      // request that leaves the browser without a network error counts as sent.
+      await fetch(GOOGLE_FORM, { method: "POST", mode: "no-cors", body });
+      setMethod("form");
+      track("quote_send", { method: "form", package: pkg });
+      track("generate_lead", { method: "quote_form", package: pkg, page_path: location.pathname });
+      setStep("sent");
+    } catch {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
+  }
+
   function send(how: "email" | "whatsapp") {
     setMethod(how);
     track("quote_send", { method: how, package: pkg });
@@ -127,9 +162,20 @@ export default function QuoteForm() {
             </div>
           )}
         </dl>
-        <p className="quote-hint">Your email app opens with this request filled in. Press Send there to send it to me.</p>
+        <p className="quote-hint">
+          Send request delivers it straight to me through Google Forms. You can send it from your own email or WhatsApp
+          instead.
+        </p>
+        {failed && (
+          <p className="quote-hint" role="alert">
+            That didn&apos;t go through. Check your connection and try again, or send it by email.
+          </p>
+        )}
         <div className="actions">
-          <button type="button" className="btn" onClick={() => send("email")}>
+          <button type="button" className="btn" onClick={sendForm} disabled={sending}>
+            {sending ? "Sending..." : "Send request"}
+          </button>
+          <button type="button" className="btn btn-quiet" onClick={() => send("email")}>
             Send by email
           </button>
           {/^\d{10,15}$/.test(site.whatsapp) && (
@@ -150,16 +196,15 @@ export default function QuoteForm() {
       <div className="quote-box" aria-live="polite">
         <h3 ref={headRef} tabIndex={-1}>Thanks for your request</h3>
         <p>
-          {method === "email"
-            ? "If your email app opened, press Send there."
-            : "Press Send in WhatsApp."}{" "}
-          Once it reaches me, I will review the page and reply with the recommended scope and price.
+          {method === "form"
+            ? `Your request is with me. I will review the page and reply to ${email.trim()} with the recommended scope and price.`
+            : `${method === "email" ? "If your email app opened, press Send there." : "Press Send in WhatsApp."} Once it reaches me, I will review the page and reply with the recommended scope and price.`}
         </p>
         <p>
           You can also <Link href={`${auditPath}#book`}>book a free 20-minute call</Link>.
         </p>
         <p className="quote-hint">
-          Nothing opened? Email the same details to <a href={`mailto:${site.email}`}>{site.email}</a>, or{" "}
+          {method === "form" ? "No reply in two working days?" : "Nothing opened?"} Email the same details to <a href={`mailto:${site.email}`}>{site.email}</a>, or{" "}
           <button type="button" className="quote-edit" onClick={() => setStep("check")}>
             go back and try again
           </button>

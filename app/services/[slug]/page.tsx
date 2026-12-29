@@ -42,6 +42,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const path = `/services/${s.slug}`;
   // The speed page shows the two fixed-price packages and the written quote form.
   const isSpeed = s.slug === "wordpress-speed-optimization";
+  const fromPrice = services.find((x) => x.page === s.slug)?.from;
 
   return (
     <>
@@ -66,7 +67,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                     description: p.text,
                     price: String(p.amount),
                     priceCurrency: "USD",
-                    url: abs(path) + "/#pricing",
+                    url: abs(path) + "#pricing",
                     itemOffered: { "@type": "Service", name: `${p.name}: ${p.scope.toLowerCase()}` },
                   }))
                 : s.included.map((i) => ({
@@ -74,6 +75,16 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                     itemOffered: { "@type": "Service", name: i.title, description: i.text },
                   })),
             },
+            // Same starting price as the page shows ("Starting from $199"), so the two can't drift apart.
+            ...(!isSpeed && fromPrice
+              ? {
+                  offers: {
+                    "@type": "Offer",
+                    url: abs(path),
+                    priceSpecification: { "@type": "PriceSpecification", minPrice: fromPrice.replace(/[^0-9.]/g, ""), priceCurrency: "USD" },
+                  },
+                }
+              : {}),
           },
           {
             "@type": "FAQPage",
@@ -102,7 +113,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               </span>
             </p>
           ) : (() => {
-            const from = services.find((x) => x.page === s.slug)?.from;
+            const from = fromPrice;
             return from ? (
               <p className="page-price">
                 Starting from <b>{from}</b>
