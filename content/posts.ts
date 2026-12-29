@@ -488,7 +488,7 @@ export const posts: Post[] = [
       {
         h: "Where to start",
         blocks: [
-          "Measure first, then fix in order of impact. Run your key pages through PageSpeed Insights, or through [PerfPilot](https://perfpilot-eight.vercel.app/), the free tool I built that explains each fix and where it lives on WordPress.",
+          "Measure first, then fix in order of impact. Run your key pages through PageSpeed Insights, or [test your WordPress site on mobile](https://perfpilot-tool.vercel.app/speed-test/wordpress) with PerfPilot, the free tool I built that explains each fix and where it lives on WordPress.",
           { fig: "order", w: 720, h: 400, alt: "Order to fix a slow WordPress site: measure, server and caching, images and LCP, scripts and plugins, then measure again", caption: "Work from the biggest wins down, and measure the same pages before and after." },
           { tip: "If you'd rather have someone look at it with you, I offer a [free website audit](/free-audit/) covering speed, SEO and tracking." },
         ],

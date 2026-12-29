@@ -46,6 +46,44 @@ export const heroScores = {
   note: "PageSpeed Insights, mobile, 29 Dec 2026",
 };
 
+// The strongest case study, shown right under the home page hero. Same numbers as the case study.
+export const heroProof = {
+  slug: "property-rental-website-speed",
+  label: "Property rental website, WordPress",
+  stats: [
+    { value: "60 \u2192 95", label: "Mobile PageSpeed score" },
+    { value: "11.3 s \u2192 1.6 s", label: "Main content on phones" },
+  ],
+  change: "We replaced the mobile hero video with a photo and removed delayed content reveals.",
+};
+
+/** PerfPilot, my free speed test. The utm tags show in its analytics which link sent the visitor. */
+export const perfpilotUrl = (medium: string, path = "/") =>
+  `https://perfpilot-tool.vercel.app${path}?utm_source=saifali-webdev&utm_medium=${medium}`;
+
+// Speed optimization packages. Same packages and prices as PerfPilot's pricing page,
+// so a visitor who sees both sites sees one offer. Change both together.
+export const speedPackages = [
+  {
+    id: "quick-fix",
+    name: "Quick Fix",
+    price: "$79",
+    amount: 79,
+    scope: "One page",
+    text: "One slow page, usually the home or main sales page: the top fixes, images, caching, scripts and fonts, with a before and after report.",
+  },
+  {
+    id: "full",
+    name: "Full Speed Optimization",
+    price: "$199",
+    amount: 199,
+    scope: "Up to 10 key pages or templates",
+    text: "A whole small business site or store on phone and desktop: everything in Quick Fix across up to 10 key pages or templates, plus Core Web Vitals work.",
+  },
+];
+/** The one line that sums up the speed prices, used wherever the speed price shows. */
+export const speedPriceLine = "One page from $79. Up to 10 key pages or templates for $199. Custom work quoted after review.";
+
 /** wa.me link with a short hello filled in, or "" when no number is set. */
 export const whatsappHref = (text = "Hi Saif, I found your website and want to talk about my site.") =>
   /^\d{10,15}$/.test(site.whatsapp) ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : "";
@@ -61,8 +99,11 @@ export const hero = {
   lines: ["Building websites.", "Improving performance.", "Solving technical problems."],
   intro:
     "I develop responsive, user-friendly websites and the technical work behind them: speed, SEO structure and conversion tracking.",
-  // The one line under the heading on the home page. Kept short on purpose.
-  lead: "I make WordPress, Shopify and Kajabi sites load fast, rank on Google and track every lead.",
+  // The home page heading, read as one line: "WordPress speed optimization and technical SEO by Saif Ali".
+  h1Main: "WordPress speed optimization and technical SEO",
+  // The text under the heading on the home page (growth audit, 29 Dec 2026).
+  lead: "I help businesses fix slow pages, uncover technical SEO issues and track enquiries.",
+  leadNext: "Start with a free speed test or ask me to review your site.",
   detail:
     "With 2+ years of hands-on experience across WordPress, Shopify, Kajabi, Squarespace and Webflow.",
 };
@@ -126,7 +167,7 @@ export const services: { title: string; text: string; items: string[]; page?: st
   },
   {
     title: "Performance optimization",
-    from: "$149",
+    from: "$79",
     page: "wordpress-speed-optimization",
     text: "Finding what slows a site down and fixing what can be fixed.",
     items: ["PageSpeed audits", "Image compression & WebP", "CSS optimization", "Script optimization", "Core Web Vitals"],
@@ -177,6 +218,8 @@ export type CaseStudy = {
   // Real before/after screenshots (e.g. PageSpeed reports), saved in public/proof/.
   // Blur or crop out anything that names the client. Hidden while empty.
   screenshots?: { before: string; after: string; caption: string }[];
+  /** Links to closely related work or guides, shown under the outcome. */
+  related?: { href: string; text: string }[];
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -221,6 +264,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "healthcare-website-redesign",
+    related: [{ href: "/work/healthcare-landing-pages/", text: "Healthcare landing pages: a clinic's service pages and booking calls to action" }],
     kind: "build",
     category: "Website development",
     title: "Healthcare website redesign & optimization",
@@ -296,6 +340,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "conversion-tracking-implementation",
+    related: [{ href: "/blog/track-leads-with-ga4-and-google-tag-manager/", text: "Guide: how to track leads and conversions in GA4 with Google Tag Manager" }],
     kind: "tracking",
     category: "Analytics & tracking",
     title: "Website conversion tracking implementation",
@@ -367,6 +412,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "user-behavior-analysis-ux-audit",
+    related: [{ href: "/work/ecommerce-website-development/", text: "E-commerce website development: product pages, booking and navigation on a rental store" }],
     kind: "ux",
     category: "Analytics & UX research",
     title: "User behavior analysis & UX audit",
@@ -398,6 +444,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "healthcare-landing-pages",
+    related: [{ href: "/work/healthcare-website-redesign/", text: "Healthcare website redesign: product pages and the purchase path on a wellness site" }],
     kind: "landing",
     category: "Landing page development",
     title: "Healthcare landing pages & responsive improvements",

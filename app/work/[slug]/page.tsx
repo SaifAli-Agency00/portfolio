@@ -217,6 +217,18 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           </section>
         </div>
 
+        {c.related && c.related.length > 0 && (
+          <div className="wrap case-related">
+            <h2>Related</h2>
+            <ul className="post-list post-list-small">
+              {c.related.map((r) => (
+                <li key={r.href}>
+                  <Link href={r.href}>{r.text}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {service && (
           <p className="wrap case-service">
             Need this on your site? See my <Link href={`/services/${service.slug}/`}>{midSentence(service.name)} service</Link>.

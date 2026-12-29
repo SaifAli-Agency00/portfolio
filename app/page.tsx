@@ -16,6 +16,8 @@ import {
   priceNote,
   proofStats,
   heroScores,
+  heroProof,
+  perfpilotUrl,
 } from "@/content/site";
 
 // Icons that float around the photo: speed, search, analytics, code, plugins, Core Web Vitals.
@@ -99,22 +101,24 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="hero-frame">
             <h1 className="hero-title" id="hero-title">
-              <span className="hero-name">{site.name}</span>
-              <span className="hero-role">{hero.h1Role}</span>
+              <span className="hero-role">{hero.h1Main}</span>{" "}
+              <span className="hero-name">by {site.name}</span>
             </h1>
-            <p className="hero-lead">{hero.lead}</p>
+            <p className="hero-lead">
+              {hero.lead}{" "}
+              <span className="hero-lead-more">
+                Based in <Link href="/services/seo-expert-karachi/">Karachi</Link>, I work with clients worldwide.{" "}
+                {hero.leadNext}
+              </span>
+            </p>
             <div className="actions">
               <Link className="btn" href={auditPath} data-cta="audit">
-                Get a free audit
+                Request a free review
               </Link>
-              <Link className="btn btn-quiet" href="#work">
-                See my work
-              </Link>
+              <a className="btn btn-quiet" href={perfpilotUrl("hero")} target="_blank" rel="noopener" data-cta="speed-test">
+                Run a free speed test
+              </a>
             </div>
-            <p className="hero-where">
-              <span className="pulse" aria-hidden="true" />
-              Based in <Link href="/services/seo-expert-karachi/">{site.location}</Link> · clients worldwide
-            </p>
           </div>
 
           <div className="stage">
@@ -159,6 +163,26 @@ export default function Home() {
             </p>
             <p className="stage-note">{heroScores.note}</p>
           </div>
+        </div>
+      </section>
+
+      {/* The strongest case study, right under the hero: two numbers, one change, the proof. */}
+      <section className="hero-proof" aria-labelledby="hero-proof-title">
+        <div className="wrap">
+          <Link className="hero-proof-card" href={`/work/${heroProof.slug}/`}>
+            <p className="kicker" id="hero-proof-title">{heroProof.label}</p>
+            <ul>
+              {heroProof.stats.map((st) => (
+                <li key={st.label}>
+                  <b>{st.value}</b>
+                  <span>{st.label}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="hero-proof-change">
+              {heroProof.change} <span className="hero-proof-link">Read the case study</span>
+            </p>
+          </Link>
         </div>
       </section>
 

@@ -3,7 +3,8 @@ import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { servicePages, getServicePage } from "@/content/servicePages";
-import { caseStudies, site, auditPath, services, priceNote } from "@/content/site";
+import { caseStudies, site, auditPath, services, priceNote, speedPackages, perfpilotUrl } from "@/content/site";
+import QuoteForm from "@/components/QuoteForm";
 import { posts } from "@/content/posts";
 import { abs, breadcrumbs, person, share } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -39,6 +40,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const reading = s.posts.map((p) => posts.find((x) => x.slug === p)).filter((p) => p !== undefined);
   const others = servicePages.filter((x) => x.slug !== s.slug);
   const path = `/services/${s.slug}`;
+  // The speed page shows the two fixed-price packages and the written quote form.
+  const isSpeed = s.slug === "wordpress-speed-optimization";
 
   return (
     <>
@@ -56,10 +59,20 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: s.name,
-              itemListElement: s.included.map((i) => ({
-                "@type": "Offer",
-                itemOffered: { "@type": "Service", name: i.title, description: i.text },
-              })),
+              itemListElement: isSpeed
+                ? speedPackages.map((p) => ({
+                    "@type": "Offer",
+                    name: p.name,
+                    description: p.text,
+                    price: String(p.amount),
+                    priceCurrency: "USD",
+                    url: abs(path) + "/#pricing",
+                    itemOffered: { "@type": "Service", name: `${p.name}: ${p.scope.toLowerCase()}` },
+                  }))
+                : s.included.map((i) => ({
+                    "@type": "Offer",
+                    itemOffered: { "@type": "Service", name: i.title, description: i.text },
+                  })),
             },
           },
           {
@@ -79,7 +92,16 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <p className="kicker">Service</p>
           <h1 className="page-title">{s.h1}</h1>
           <p className="page-lede">{s.lede}</p>
-          {(() => {
+          {isSpeed ? (
+            <p className="page-price">
+              <span className="page-price-line">
+                One page from <b>$79</b>. Up to 10 key pages or templates for <b>$199</b>.
+              </span>
+              <span>
+                Custom work quoted after review. <a href="#quote">Prefer a written quote?</a>
+              </span>
+            </p>
+          ) : (() => {
             const from = services.find((x) => x.page === s.slug)?.from;
             return from ? (
               <p className="page-price">
@@ -123,6 +145,62 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           </div>
         </div>
       </section>
+
+      {isSpeed && (
+        <section className="section" id="pricing" aria-labelledby="pricing-title">
+          <div className="wrap">
+            <header className="section-head">
+              <h2 id="pricing-title">Prices</h2>
+              <p>Fixed prices in US dollars, the same as on PerfPilot. Custom work is quoted after I review your site.</p>
+            </header>
+            <div className="services packages">
+              {speedPackages.map((p) => (
+                <article className="service package" key={p.id}>
+                  <p className="package-scope">{p.scope}</p>
+                  <h3>{p.name}</h3>
+                  <p className="package-price">
+                    <b>{p.price}</b> one-off
+                  </p>
+                  <p>{p.text}</p>
+                  <p className="service-more">
+                    <a href="#quote" data-package={p.id}>Get a written quote</a>
+                  </p>
+                </article>
+              ))}
+              <article className="service package">
+                <p className="package-scope">Bigger sites and custom work</p>
+                <h3>Custom</h3>
+                <p className="package-price">
+                  <b>Quoted</b> after review
+                </p>
+                <p>More than 10 templates, a store with many apps, or speed work mixed with other fixes. I look first, then send a fixed quote.</p>
+                <p className="service-more">
+                  <a href="#quote" data-package="not-sure">Ask for a quote</a>
+                </p>
+              </article>
+            </div>
+            <p className="packages-test">
+              Want to see what slows your page down first?{" "}
+              <a href={perfpilotUrl("speed-service", "/speed-test/wordpress")} target="_blank" rel="noopener">
+                Test your WordPress site on mobile
+              </a>{" "}
+              with PerfPilot, my free speed test.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {isSpeed && (
+        <section className="section quote-section" id="quote" aria-labelledby="quote-title">
+          <div className="wrap quote-grid">
+            <header className="section-head">
+              <h2 id="quote-title">Prefer a written quote?</h2>
+              <p>Send me the page and I&apos;ll reply by email with the scope and price I recommend. No call needed.</p>
+            </header>
+            <QuoteForm />
+          </div>
+        </section>
+      )}
 
       <section className="section" aria-labelledby="how-title">
         <div className="wrap">

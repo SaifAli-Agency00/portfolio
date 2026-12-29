@@ -59,6 +59,10 @@ export const servicePages: ServicePage[] = [
         a: "No, and nobody honestly can. Scores depend on your theme, plugins, hosting and third-party scripts. I tell you up front what is realistic for your site and then measure the result.",
       },
       {
+        q: "How much does speed optimization cost?",
+        a: "One page from $79. Up to 10 key pages or templates for $199. Custom work quoted after review. You can ask for a written quote on this page or book a free call first.",
+      },
+      {
         q: "Will speed work break my site?",
         a: "Changes are tested page by page, and on a staging copy where your host offers one, so problems are caught before visitors see them.",
       },
