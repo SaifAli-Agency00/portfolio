@@ -134,15 +134,18 @@
     if (a.hasAttribute("data-package")) {
       return track("package_select", merge(common, { package: a.getAttribute("data-package") }));
     }
+    if (a.closest("header.header nav, footer")) return track("nav_click", merge(common, { link_url: target + url.hash }));
     var card = a.closest(".work-row, .project, .post-card, .post-thumb-list li, .service");
     if (card || /^\/(work|blog|services)\/[^/]+/.test(target)) {
+      // A card's words are long: send its heading instead.
+      var head = (card || a).querySelector("h2, h3");
+      if (head) common.cta_text = clean(head.textContent);
       var kind = /^\/work\//.test(target) ? "case_study" : /^\/blog\//.test(target) ? "blog_post" : /^\/services\//.test(target) ? "service" : "page";
       if (kind !== "page" || card) {
         var slug = target.replace(/\/+$/, "").split("/").pop();
         return track("select_content", merge(common, { content_type: kind, item_id: slug, link_url: target }));
       }
     }
-    if (a.closest("header.header nav, footer")) return track("nav_click", merge(common, { link_url: target + url.hash }));
     if (a.classList.contains("btn") || a.hasAttribute("data-cta")) return track("cta_click", merge(common, { link_url: target + url.hash }));
   });
 
@@ -154,12 +157,11 @@
   }
 
   // ---- Calendly (the booking calendar on the free audit page) ----
-  var calSeen = {};
   window.addEventListener("message", function (e) {
     if (e.origin !== "https://calendly.com" || !e.data || typeof e.data.event !== "string") return;
     var ev = e.data.event;
-    if (ev === "calendly.event_type_viewed" && !calSeen[location.pathname]) {
-      calSeen[location.pathname] = true;
+    if (ev === "calendly.event_type_viewed" && !current().calendly) {
+      current().calendly = true;
       track("calendly_view", { method: "calendly" });
     }
     if (ev === "calendly.date_and_time_selected") track("booking_time_selected", { method: "calendly" });
@@ -168,12 +170,11 @@
   });
 
   // ---- Before / after slider on case studies (first use on each page) ----
-  var sliderUsed = "";
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (!t || !t.classList || !t.classList.contains("ba-range")) return;
-    if (sliderUsed === location.pathname) return;
-    sliderUsed = location.pathname;
+    if (current().slider) return;
+    current().slider = true;
     track("before_after_use", {});
   });
 
@@ -191,7 +192,7 @@
   var timeMarks = [30, 60, 120, 300];
   var state = null;
   function fresh() {
-    state = { path: location.pathname, scroll: {}, time: {}, seconds: 0, endSeen: false, read: false };
+    state = { path: location.pathname, scroll: {}, time: {}, seconds: 0, endSeen: false, read: false, calendly: false };
   }
   function current() {
     if (!state || state.path !== location.pathname) fresh();
