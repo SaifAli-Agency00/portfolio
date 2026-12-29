@@ -25,8 +25,8 @@ User property: `theme_pref` (`light` / `dark`).
 
 | Event | When | Extra parameters |
 |---|---|---|
-| `generate_lead` | A Calendly booking is finished | `method`, `lead_source` |
-| `quote_send` | The written quote request is opened in the visitor's email or WhatsApp | `method`, `package`, `form_name` |
+| `generate_lead` | A Calendly booking is finished (`method: calendly`), or the written quote form was sent to the Google Form (`method: quote_form`) | `method`, `lead_source`, `package` |
+| `quote_send` | The written quote request was sent (`method`: `form`, `email` or `whatsapp`) | `method`, `package`, `form_name` |
 | `contact_whatsapp` | Any WhatsApp link or the floating button | |
 | `email_click` | Any `mailto:` link | |
 
