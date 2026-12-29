@@ -103,3 +103,13 @@ console as `[ga4] event_name {...}`. `?ga_debug=0` turns it off.
 - Footer main button is now "Book a free audit" to `/free-audit/` (`audit_cta_click`), not a direct Calendly link (`book_call_click`). Direct Calendly links remain only as the calendar's fallback button.
 - "Show more" boxes on the home page (more case studies; experience, education and skills) send `button_click` with their label, not `faq_open`.
 - Free audit page: the calendar now sits under the heading. On a direct visit it starts loading on the first scroll, tap, key or mouse move; after an in-site link it starts at once.
+
+## Cookie consent (Consent Mode v2, since 29 Dec 2026)
+
+`public/consent.js` shows the cookie banner; `components/Analytics.tsx` sets the defaults before GA4 starts.
+
+- EEA, UK and Switzerland: `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` start **denied**. Everywhere else they start granted.
+- A saved choice (localStorage `cookie_consent`, 12 months) overrides the default on every page.
+- While denied, GA4 still gets cookieless pings for every event above (modelled counts, no user detail).
+- `cookie_consent` event: sent when the visitor presses Accept or Reject (`consent_choice`: `granted` / `denied`). Banner buttons and the footer "cookie settings" button are left out of `button_click`.
+- Any element with `data-consent-open` reopens the banner (footer, /privacy/).
