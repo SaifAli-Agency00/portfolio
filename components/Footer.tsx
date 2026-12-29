@@ -67,6 +67,16 @@ export default function Footer() {
             </dd>
           </div>
           <div>
+            <dt>Privacy</dt>
+            <dd>
+              <Link href="/privacy/">Privacy and cookies</Link>
+              {" and "}
+              <button type="button" className="linkish" data-consent-open>
+                cookie settings
+              </button>
+            </dd>
+          </div>
+          <div>
             <dt>Designed and built by</dt>
             <dd>{site.name}, {site.location}</dd>
           </div>

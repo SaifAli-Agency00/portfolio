@@ -102,7 +102,7 @@
     var btn = a ? null : t.closest("button");
     if (btn) {
       // Plain buttons (quote form steps are counted by the form itself)
-      if (btn.closest(".quote-box, .speed-box-form")) return;
+      if (btn.closest(".quote-box, .speed-box-form, .cc") || btn.hasAttribute("data-consent-open")) return;
       track("button_click", { cta_text: clean(btn.textContent || btn.getAttribute("aria-label")), cta_location: placement(btn) });
       return;
     }

@@ -3862,3 +3862,144 @@ details.more .skills {
     align-content: start;
   }
 }
+
+/* ---------- Cookie banner (public/consent.js) ----------
+   Fixed to the bottom left, so it never pushes the page (no layout shift) and never
+   covers the WhatsApp button on the right. */
+.cc {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 45;
+  width: min(400px, calc(100vw - 36px));
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 0.2s var(--ease), translate 0.2s var(--ease);
+}
+
+.cc.cc-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.cc-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.cc-text a {
+  color: var(--primary-text);
+  font-weight: 500;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.cc-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cc-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cc-btn:hover {
+  background: var(--primary-soft);
+}
+
+.cc-btn-main {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.cc-btn-main:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.cc-btn:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Footer "Cookie settings": a button that reads like the links around it */
+.linkish {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(34, 211, 238, 0.6);
+  cursor: pointer;
+}
+
+.linkish:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 680px) {
+  /* Leaves room on the right for the round WhatsApp button (52px + 14px) */
+  .cc {
+    left: 12px;
+    bottom: 14px;
+    width: calc(100vw - 12px - 78px);
+    padding: 14px;
+  }
+
+  .cc-text {
+    font-size: 0.85rem;
+  }
+
+  .cc-actions {
+    gap: 8px;
+  }
+
+  .cc-btn {
+    padding: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc {
+    transition: none;
+    translate: none;
+  }
+}
+
+@media print {
+  .cc {
+    display: none;
+  }
+}
+
+.cc-inline {
+  color: var(--primary-text);
+  font-weight: 500;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+
+.cc-inline:hover {
+  color: var(--primary-hover);
+}
