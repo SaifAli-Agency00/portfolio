@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { auditPath, site, speedPackages } from "@/content/site";
+import { sendEvent } from "@/components/TrackEvent";
 
 // "Prefer a written quote?" A short form for people who don't want to book a call.
 // The site has no server, so "Send request" posts the answers to my Google Form
@@ -28,8 +29,7 @@ const packageOptions = [
 ];
 
 function track(name: string, params: Record<string, string> = {}) {
-  const w = window as unknown as { gtag?: (...a: unknown[]) => void };
-  if (typeof w.gtag === "function") w.gtag("event", name, { form_name: "written_quote", ...params });
+  sendEvent(name, { form_name: "written_quote", ...params });
 }
 
 function cleanUrl(raw: string) {

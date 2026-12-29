@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { sendEvent } from "@/components/TrackEvent";
 
 // The Calendly booking calendar on the free audit page.
 // It used to be started by public/fx.js, which runs only once, on the first page of a
@@ -55,6 +56,11 @@ export default function CalendlyEmbed({ url }: { url: string }) {
   const box = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<State>("idle");
+
+  // Analytics: the calendar couldn't load (blocked or slow), so the visitor only sees the link.
+  useEffect(() => {
+    if (state === "failed") sendEvent("calendly_load_failed", { method: "calendly" });
+  }, [state]);
 
   useEffect(() => {
     const el = box.current;

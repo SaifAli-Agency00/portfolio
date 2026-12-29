@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import Header from "@/components/Header";
 import WhatsAppFloat from "@/components/WhatsApp";
 import Analytics from "@/components/Analytics";
+import WebVitals from "@/components/WebVitals";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <WhatsAppFloat />
+        <WebVitals />
       </body>
     </html>
   );
