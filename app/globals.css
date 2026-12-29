@@ -3843,3 +3843,22 @@ details.more .skills {
 .book-first {
   padding-top: clamp(40px, 6vw, 72px);
 }
+
+/* Home on phones: the short version of each card. The full lists are one tap away
+   (each service and project has its own page or link) and stay in the HTML. */
+@media (max-width: 680px) {
+  #services .service ul,
+  #projects .project .checks,
+  #projects .project-stack,
+  #about .about-side .checks,
+  #about .about-side h3 {
+    display: none;
+  }
+  /* The cards line up on a shared grid; without the lists they size to their own content. */
+  #services .services > .service,
+  #projects .projects > .project {
+    grid-row: auto;
+    grid-template-rows: none;
+    align-content: start;
+  }
+}

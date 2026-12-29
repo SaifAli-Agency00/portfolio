@@ -40,7 +40,7 @@ User property: `theme_pref` (`light` / `dark`).
 | `booking_time_selected` | A date and time was picked in Calendly |
 | `calendly_load_failed` | The calendar couldn't load; only the fallback link showed |
 | `package_select` | "Get a written quote" on a price card (`package`) |
-| `quote_start` / `quote_preview` | First field used / request checked |
+| `quote_start` / `quote_preview` | First field used / fields passed the check (since 29 Dec 2026 the same press also sends the request) |
 | `phone_click` | A `tel:` link (none on the site yet) |
 | `speed_test_click` | A link to PerfPilot (`link_url`, `link_domain`), or the home page test box "How fast is your website?" (`cta_location: speed_test_box`, `device: mobile/desktop`; the typed address is not sent) |
 
@@ -96,3 +96,10 @@ The portfolio's own links to PerfPilot already use `utm_source=saifali-webdev&ut
 
 Open any page with `?ga_debug=1`: the events show in GA4 Admin > DebugView, and in the browser
 console as `[ga4] event_name {...}`. `?ga_debug=0` turns it off.
+
+## Changes on 29 Dec 2026 (simpler visitor journey)
+
+- Home hero second button "Test my site speed" now scrolls to the test box on the same page, so it sends `cta_click` (`link_url: /#speed-test`). The box's own button still sends `speed_test_click` (`cta_location: speed_test_box`).
+- Footer main button is now "Book a free audit" to `/free-audit/` (`audit_cta_click`), not a direct Calendly link (`book_call_click`). Direct Calendly links remain only as the calendar's fallback button.
+- "Show more" boxes on the home page (more case studies; experience, education and skills) send `button_click` with their label, not `faq_open`.
+- Free audit page: the calendar now sits under the heading. On a direct visit it starts loading on the first scroll, tap, key or mouse move; after an in-site link it starts at once.
