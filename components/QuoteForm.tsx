@@ -79,7 +79,8 @@ export default function QuoteForm() {
   function check(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = e.currentTarget;
-    // Accept "example.com" too: add https:// before the browser checks the address.
+    // The form has noValidate so "example.com" is accepted: add https:// first, then let
+    // the browser check every field and show its own messages.
     const urlInput = f.elements.namedItem("page") as HTMLInputElement;
     if (urlInput.value && !/^https?:\/\//i.test(urlInput.value.trim())) urlInput.value = cleanUrl(urlInput.value);
     setUrl(urlInput.value);
@@ -169,7 +170,7 @@ export default function QuoteForm() {
   }
 
   return (
-    <form className="quote-box quote-form" onSubmit={check} onFocus={start}>
+    <form className="quote-box quote-form" onSubmit={check} onFocus={start} noValidate>
       <div className="field">
         <label htmlFor="q-page">Page to speed up</label>
         <input
@@ -182,6 +183,7 @@ export default function QuoteForm() {
           autoComplete="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
+          onBlur={(e) => setUrl(cleanUrl(e.target.value))}
         />
         <small>The public address of the page. I never need a password for this.</small>
       </div>
