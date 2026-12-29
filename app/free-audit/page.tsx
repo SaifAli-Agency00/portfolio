@@ -37,7 +37,7 @@ const checks = [
 ];
 
 const steps = [
-  { title: "Pick a time", text: "Choose a slot that suits you in the calendar below and add your website address." },
+  { title: "Pick a time", text: "Choose a slot for a free 20-minute call in the calendar below and add your website address. Bring the page you care about most, and any PageSpeed report you already have." },
   { title: "I review your site", text: "Before we talk, I go through your site as visitors and Google see it." },
   { title: "We go through it together", text: "On the call I show you what I found and which fixes will make the biggest difference." },
 ];

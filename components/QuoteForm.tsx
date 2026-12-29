@@ -155,7 +155,7 @@ export default function QuoteForm() {
           Once it reaches me, I will review the page and reply with the recommended scope and price.
         </p>
         <p>
-          You can also <Link href={`${auditPath}#book`}>book a free call</Link>.
+          You can also <Link href={`${auditPath}#book`}>book a free 20-minute call</Link>.
         </p>
         <p className="quote-hint">
           Nothing opened? Email the same details to <a href={`mailto:${site.email}`}>{site.email}</a>, or{" "}
