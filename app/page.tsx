@@ -38,6 +38,7 @@ import { posts } from "@/content/posts";
 import PostThumbList from "@/components/PostThumbList";
 import HeroScene from "@/components/HeroScene";
 import HeroFx from "@/components/HeroFx";
+import SpeedTestBox from "@/components/SpeedTestBox";
 import { abs, person, share } from "@/lib/seo";
 
 const homeDescription =
@@ -227,6 +228,23 @@ export default function Home() {
               ))}
             </ul>
             <p>Google PageSpeed Insights, before and after my work, December 2026. Client names are kept private.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* "How fast is your website?": runs PerfPilot, my own free speed test, on the visitor's page. */}
+      <section className="speed-box" id="speed-test" aria-labelledby="speed-test-title">
+        <div className="wrap">
+          <div className="speed-box-inner">
+          <div className="speed-box-text">
+            <p className="kicker">Free speed test</p>
+            <h2 id="speed-test-title">How fast is your website?</h2>
+            <p>
+              Test any page with PerfPilot, a free speed tool I built. It runs Google&apos;s Lighthouse test and
+              explains, in plain words, what slows the page down and what to fix first.
+            </p>
+          </div>
+            <SpeedTestBox />
           </div>
         </div>
       </section>

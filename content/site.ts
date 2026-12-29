@@ -214,6 +214,9 @@ export type CaseStudy = {
   resultsNote?: string;
   /** The one result shown on the case study's card on the home page. */
   headline?: string;
+  /** How long the work took, only where the dates are on record (e.g. the dated speed report).
+   *  Shown as "Time taken" in the case's facts. Leave it out rather than guess. */
+  duration?: string;
   events?: string[];
   reviewed?: string[];
   outcome: string;
@@ -235,6 +238,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "WordPress",
     tools: ["Elementor", "LiteSpeed Cache", "PageSpeed Insights"],
     headline: "Mobile PageSpeed 60 \u2192 95",
+    duration: "3 days, December 15 to 17, 2026",
     overview:
       "Sped up the homepage of a property rental website, where phones waited over 11 seconds for the main content, without changing its fonts, search or listings.",
     challenges: [
@@ -307,6 +311,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "WordPress",
     tools: ["PageSpeed Insights", "WordPress", "LiteSpeed Cache", "CSS", "Cloudflare"],
     headline: "Phone page fills in 4\u00d7 faster",
+    duration: "2 days for the latest speed round, December 15 to 16, 2026",
     overview:
       "Worked on the mobile performance of a business website through a technical audit, image optimization, script changes and fewer page requests.",
     challenges: [
@@ -382,6 +387,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "WordPress",
     tools: ["Elementor", "WooCommerce", "CSS", "LiteSpeed Cache"],
     headline: "Desktop PageSpeed 80 \u2192 89",
+    duration: "2 days for the speed work, December 15 to 16, 2026",
     overview:
       "Developed and improved a product rental store, focusing on product presentation, booking, navigation and responsive usability.",
     challenges: [

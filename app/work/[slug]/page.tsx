@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseStudies } from "@/content/site";
+import { auditPath, caseStudies } from "@/content/site";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import AuditCta from "@/components/AuditCta";
@@ -97,7 +97,27 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                   <dt>Tools</dt>
                   <dd>{c.tools.join(", ")}</dd>
                 </div>
+                {c.duration && (
+                  <div>
+                    <dt>Time taken</dt>
+                    <dd>{c.duration}</dd>
+                  </div>
+                )}
               </dl>
+              {c.kind !== "plugin" && (
+                // "Start a similar project": the free audit, plus the written quote for speed work.
+                // The id gives the clicks cta_location "similar_project" in GA4 (public/track.js).
+                <aside className="case-start" id="similar-project" aria-label="Start a similar project">
+                  <Link className="btn" href={auditPath} data-cta="audit">
+                    Start a similar project
+                  </Link>
+                  {c.kind === "speed" && (
+                    <Link className="btn btn-quiet" href="/services/wordpress-speed-optimization/#quote" data-cta="quote">
+                      Get a written quote
+                    </Link>
+                  )}
+                </aside>
+              )}
             </div>
             <div className="case-visual">
               <img

@@ -16,7 +16,7 @@ through Google's own `gtag.js`, so the CSP in `vercel.json` stays the same.
 |---|---|---|
 | `page_type` | `home`, `service`, `case_study`, `blog_post`, `blog_index`, `free_audit`, `not_found` | Kind of page |
 | `content_id` | `wordpress-speed-optimization` | The page's slug |
-| `cta_location` | `header`, `hero`, `footer`, `float`, `pricing`, `quote`, `work`, `audit_band` | Where the link or button sits |
+| `cta_location` | `header`, `hero`, `footer`, `float`, `pricing`, `quote`, `work`, `audit_band`, `speed_test_box`, `similar_project` (the "Start a similar project" buttons on case studies) | Where the link or button sits |
 | `cta_text` | `Get my free audit` | The link or button's words |
 
 User property: `theme_pref` (`light` / `dark`).
@@ -42,7 +42,7 @@ User property: `theme_pref` (`light` / `dark`).
 | `package_select` | "Get a written quote" on a price card (`package`) |
 | `quote_start` / `quote_preview` | First field used / request checked |
 | `phone_click` | A `tel:` link (none on the site yet) |
-| `speed_test_click` | A link to PerfPilot (`link_url`, `link_domain`) |
+| `speed_test_click` | A link to PerfPilot (`link_url`, `link_domain`), or the home page test box "How fast is your website?" (`cta_location: speed_test_box`, `device: mobile/desktop`; the typed address is not sent) |
 
 ## Engagement
 
