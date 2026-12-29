@@ -105,7 +105,7 @@ export const hero = {
   // The home page heading, read as one line: "WordPress speed optimization and technical SEO by Saif Ali".
   h1Main: "WordPress speed optimization and technical SEO",
   // The text under the heading on the home page (growth audit, 29 Dec 2026).
-  lead: "I help businesses fix slow pages, uncover technical SEO issues and track enquiries.",
+  lead: "I help businesses fix slow WordPress pages, uncover technical SEO issues and track every enquiry in GA4.",
   leadNext: "Book a free audit, or test your site's speed first.",
   detail:
     "With 2+ years of hands-on experience across WordPress, Shopify, Kajabi, Squarespace and Webflow.",

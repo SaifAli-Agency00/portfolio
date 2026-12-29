@@ -38,16 +38,19 @@ import HeroFx from "@/components/HeroFx";
 import SpeedTestBox from "@/components/SpeedTestBox";
 import { abs, person, share } from "@/lib/seo";
 
+// Title follows the page's H1 ("WordPress speed optimization and technical SEO by Saif Ali");
+// the description keeps the "freelance WordPress developer" and Karachi searches (keyword map, Dec 23).
+const homeTitle = `${site.name} | WordPress Speed Optimization & Technical SEO`;
 const homeDescription =
-  "Freelance WordPress developer and technical SEO specialist in Karachi. Website speed optimization, technical SEO audits and GA4 setup, with a free website audit.";
+  "Freelance WordPress developer and technical SEO specialist in Karachi. Website speed optimization, technical SEO audits and GA4 tracking. Start with a free website audit.";
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name} | Freelance WordPress Developer & Technical SEO Specialist` },
+  title: { absolute: homeTitle },
   description: homeDescription,
   alternates: { canonical: "/" },
   ...share({
     path: "/",
-    title: `${site.name} | Freelance WordPress Developer & Technical SEO Specialist`,
+    title: homeTitle,
     description: homeDescription,
     image: "/og.png",
     alt: "Saif Ali, freelance WordPress developer and technical SEO specialist",
@@ -81,6 +84,18 @@ export default function Home() {
             address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
             areaServed: ["Karachi", "Pakistan", "Worldwide"],
             knowsAbout: ["Website speed optimization", "Technical SEO", "Technical SEO audit", "Google Analytics 4 setup", "Google Tag Manager setup", "WordPress development"],
+            // The same services the page lists, each pointing at its own service page.
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Services",
+              itemListElement: services
+                .filter((s) => s.page)
+                .map((s) => ({
+                  "@type": "Offer",
+                  url: abs(`/services/${s.page}/`),
+                  itemOffered: { "@type": "Service", name: s.title, url: abs(`/services/${s.page}/`) },
+                })),
+            },
           },
           {
             "@type": "ProfilePage",
@@ -250,7 +265,7 @@ export default function Home() {
       <section className="section" id="services" aria-labelledby="services-title">
         <div className="wrap">
           <header className="section-head">
-            <h2 id="services-title">What I can do for you</h2>
+            <h2 id="services-title">Speed, technical SEO and GA4 services</h2>
             <p>
               From a new site to the tracking and speed work behind an existing one. {priceNote}{" "}
               Need a fixed price for speed work?{" "}
@@ -372,9 +387,9 @@ export default function Home() {
       <section className="section" id="writing" aria-labelledby="writing-title">
         <div className="wrap">
           <header className="section-head">
-            <h2 id="writing-title">From the blog</h2>
+            <h2 id="writing-title">Guides on WordPress speed and SEO</h2>
             <p>
-              Guides on speed, SEO and tracking. <Link href="/blog/">All articles</Link>
+              Practical guides on speed, SEO and tracking, from the work I do on client sites. <Link href="/blog/">All articles</Link>
             </p>
           </header>
           <PostThumbList list={posts.slice(0, 3)} />
