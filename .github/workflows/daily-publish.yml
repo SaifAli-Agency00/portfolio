@@ -1,0 +1,37 @@
+# Publishes scheduled blog posts. A post with a future date (content/posts.ts) is left out
+# of the site until a build runs on or after that date in Karachi time. This job runs every
+# day at 11:40 Karachi time and, only on a day when a post is due, starts a new production
+# build on Vercel by pushing an empty commit to main (Vercel deploys every push to main).
+name: Daily publish
+
+on:
+  schedule:
+    - cron: "40 6 * * *" # 06:40 UTC = 11:40 PKT
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is a post due today?
+        id: due
+        run: |
+          today=$(TZ=Asia/Karachi date +%F)
+          if grep -q "date: \"$today\"" content/posts.ts; then
+            echo "due=yes" >> "$GITHUB_OUTPUT"
+            echo "A post is scheduled for $today."
+          else
+            echo "due=no" >> "$GITHUB_OUTPUT"
+            echo "Nothing scheduled for $today."
+          fi
+      - name: Start a new Vercel build
+        if: steps.due.outputs.due == 'yes' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Publish scheduled post for $(TZ=Asia/Karachi date +%F)"
+          git push origin HEAD:main

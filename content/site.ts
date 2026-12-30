@@ -304,6 +304,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "website-performance-optimization",
+    related: [{ href: "/blog/what-a-website-audit-includes/", text: "Guide: what a website audit should include" }],
     kind: "speed",
     category: "Performance optimization",
     title: "Website performance optimization & technical audit",
@@ -348,7 +349,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "conversion-tracking-implementation",
-    related: [{ href: "/blog/track-leads-with-ga4-and-google-tag-manager/", text: "Guide: how to track leads and conversions in GA4 with Google Tag Manager" }],
+    related: [{ href: "/blog/track-leads-with-ga4-and-google-tag-manager/", text: "Guide: how to track leads and conversions in GA4 with Google Tag Manager" }, { href: "/blog/google-tag-manager-wordpress/", text: "Guide: how to set up Google Tag Manager on WordPress" }],
     kind: "tracking",
     category: "Analytics & tracking",
     title: "Website conversion tracking implementation",
@@ -380,6 +381,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ecommerce-website-development",
+    related: [{ href: "/blog/woocommerce-seo/", text: "Guide: WooCommerce SEO, 10 fixes for product and category pages" }],
     kind: "store",
     category: "E-commerce development",
     title: "E-commerce website development & improvements",
@@ -485,6 +487,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "technical-seo-website-structure",
+    related: [{ href: "/blog/discovered-currently-not-indexed/", text: "Guide: Discovered – currently not indexed, and how to fix it" }, { href: "/blog/wordpress-301-redirects/", text: "Guide: 301 redirects in WordPress without redirect chains" }],
     kind: "seo",
     category: "Technical SEO",
     title: "Technical SEO & website structure improvements",

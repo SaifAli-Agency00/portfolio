@@ -31,7 +31,7 @@ import WorkIndex from "@/components/WorkIndex";
 import Projects from "@/components/Projects";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { posts } from "@/content/posts";
+import { publishedPosts as posts } from "@/content/posts";
 import PostThumbList from "@/components/PostThumbList";
 import HeroScene from "@/components/HeroScene";
 import HeroFx from "@/components/HeroFx";

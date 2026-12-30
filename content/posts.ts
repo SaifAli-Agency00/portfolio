@@ -29,6 +29,779 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "wordpress-301-redirects",
+    coverAlt: "301 redirects in WordPress: an old URL pointing straight to a new URL, next to a redirect chain with three hops",
+    title: "301 redirects in WordPress: when to use them and how to avoid redirect chains",
+    description: "When a WordPress page needs a 301 redirect, how to add one with a plugin or your server, and how to find and fix redirect chains and loops.",
+    date: "2027-01-06",
+    minutes: 7,
+    tags: [
+      "SEO",
+      "WordPress",
+    ],
+    intro: [
+      "Every time a URL changes, people and search engines still arrive at the old one: from bookmarks, links on other sites and Google's index. A 301 redirect sends them to the new address and passes the old page's ranking signals along.",
+      "Getting redirects wrong is one of the quietest ways to lose traffic after a redesign. Here is when you need one, how to add it in WordPress, and how to keep them clean.",
+    ],
+    sections: [
+      {
+        h: "301, 302 and the others",
+        blocks: [
+          {
+            ul: [
+              "**301 (moved permanently):** the page has a new home for good. Use this for almost every SEO redirect.",
+              "**302 or 307 (temporary):** the page will come back, such as during a short maintenance window. Google keeps the old URL in its index.",
+              "**308:** a permanent redirect like 301; some hosts use it by default. Search engines treat it the same way.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "When a WordPress page needs a redirect",
+        blocks: [
+          {
+            ul: [
+              "You change a page or post slug, such as `/services-old/` to `/services/`.",
+              "You merge two similar posts into one stronger post.",
+              "You delete a page that had links or traffic, and a close replacement exists.",
+              "You move to a new domain, from http to https, or change your permalink structure.",
+              "A product is gone for good and has a replacement; my [WooCommerce SEO guide](/blog/woocommerce-seo/) covers stores.",
+            ],
+          },
+          "You don't need a redirect for a page that never had traffic or links. Let it return a 404.",
+        ],
+      },
+      {
+        h: "How to add a redirect in WordPress",
+        blocks: [
+          "Pick one place to manage redirects, so you always know where to look:",
+          {
+            ul: [
+              "**An SEO plugin:** Rank Math and Yoast Premium have a redirect manager, and many offer to add a redirect when you change a slug.",
+              "**The Redirection plugin:** free, logs 404 errors, and good for sites without a premium SEO plugin.",
+              "**The server:** `.htaccess` on Apache and LiteSpeed, or your host's redirect settings. Fastest, but easy to break, so test carefully.",
+            ],
+          },
+          "Redirect each old URL to the most relevant new page, not everything to the home page. Google treats mass redirects to the home page much like 404s.",
+        ],
+      },
+      {
+        h: "Redirect chains and loops",
+        blocks: [
+          "A **chain** is a redirect that leads to another redirect: `/a/` to `/b/` to `/c/`. Each extra step slows visitors down and can weaken the signal that reaches the final page. They build up quietly over years of redesigns.",
+          "A **loop** is a chain that comes back to the start, so the page never loads. It usually happens when two plugins, or a plugin and the server, both add redirects.",
+          {
+            fig: "chain",
+            w: 720,
+            h: 380,
+            alt: "A redirect chain from an old URL through two more redirects before the final page, compared with a single 301 redirect straight to the final page",
+            caption: "Point every old URL straight at the final page.",
+          },
+          "To fix a chain, update the first redirect so it points straight to the final URL, then update internal links so they go to the final URL directly, with no redirect at all.",
+        ],
+      },
+      {
+        h: "How to find redirect problems",
+        blocks: [
+          {
+            ol: [
+              "In Google Search Console's **Pages** report, open **Page with redirect** to see redirected URLs Google knows about. These are normal, as long as they aren't pages you meant to be indexed.",
+              "Crawl the site with a tool such as Screaming Frog (free up to 500 URLs) and filter for 3xx responses and redirect chains.",
+              "Check that your XML sitemap lists only final URLs, never redirects.",
+              "Search your content for links to old URLs and update them.",
+            ],
+          },
+          "Redirects are part of every technical SEO review I do; the [technical SEO case study](/work/technical-seo-website-structure/) shows the kind of structure clean-up that goes with them. For the full checklist, see my [technical SEO audit checklist](/blog/technical-seo-checklist-small-business/).",
+          {
+            tip: "Redesigning or moving your site and worried about losing traffic? My [technical SEO service](/services/technical-seo/) includes a redirect map, or start with a [free website audit](/free-audit/).",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do 301 redirects hurt SEO?",
+        a: "No. A 301 redirect to a relevant page passes the old page's ranking signals to the new one. Problems come from chains, loops and redirecting many pages to the home page.",
+      },
+      { q: "How long should I keep a 301 redirect?", a: "At least a year, and ideally for good, especially if other sites link to the old URL. Redirects cost almost nothing to keep." },
+      { q: "Should I redirect 404 pages to the home page?", a: "No. Redirect a 404 only when there's a closely related page. Otherwise let it return a 404, ideally with a helpful not-found page." },
+    ],
+  },
+  {
+    slug: "google-search-console-setup-wordpress",
+    coverAlt: "Google Search Console setup for WordPress: a verified property with a submitted sitemap and the Pages and Performance reports",
+    title: "How to set up Google Search Console for a WordPress site",
+    description: "Google Search Console setup for WordPress: choose a property type, verify the site, submit your sitemap, link GA4 and read the reports that matter.",
+    date: "2027-01-05",
+    minutes: 7,
+    tags: [
+      "SEO",
+      "Search Console",
+      "WordPress",
+    ],
+    intro: [
+      "Google Search Console is free, and it's the only place Google tells you directly which of your pages are indexed, which searches show your site, and what's broken. Every WordPress site should have it.",
+      "Setting it up takes about fifteen minutes. Here is how, plus the four reports worth checking every month.",
+    ],
+    sections: [
+      {
+        h: "1. Choose the property type",
+        blocks: [
+          "When you add a site, Search Console offers two kinds of property:",
+          {
+            ul: [
+              "**Domain property:** covers every version of your domain, with and without www, http and https, and all subdomains. You verify it with a DNS record at your domain provider. This is the best choice if you can edit DNS.",
+              "**URL-prefix property:** covers one exact address, such as `https://example.com/`. You can verify it with an HTML tag or file, which is easier on hosted platforms.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "2. Verify that you own the site",
+        blocks: [
+          "For a domain property, copy the TXT record Search Console gives you and add it in your domain provider's DNS settings. It can take a few minutes to an hour to work.",
+          "For a URL-prefix property on WordPress, the simplest options are:",
+          {
+            ul: [
+              "Paste the verification code into your SEO plugin. Rank Math, Yoast and All in One SEO all have a Webmaster Tools field for it.",
+              "Use Google's Site Kit plugin, which verifies the site for you.",
+              "If GA4 is already installed with the same Google account, choose **Google Analytics** as the verification method.",
+            ],
+          },
+          "Keep whatever you used in place. Removing the tag later removes your verification.",
+        ],
+      },
+      {
+        h: "3. Submit your sitemap",
+        blocks: [
+          "Your SEO plugin creates an XML sitemap, usually at `/sitemap_index.xml` (Yoast, Rank Math) or `/sitemap.xml`. Open it in a browser to check it loads, then go to **Sitemaps** in Search Console, enter the address and submit.",
+          "Check back a day later. The status should say **Success** with a sensible number of discovered pages. If it lists far more pages than your site has, it's probably including tag archives or other thin pages; my [WordPress SEO checklist](/blog/wordpress-seo-checklist/) covers what to keep out.",
+        ],
+      },
+      {
+        h: "4. Link Search Console to GA4",
+        blocks: [
+          "In GA4, go to **Admin > Product links > Search Console links** and connect the property. Search queries and landing pages then appear next to your visits and leads. My [GA4 setup guide](/blog/google-analytics-4-setup/) covers the other settings to change on day one.",
+        ],
+      },
+      {
+        h: "5. The four reports to check every month",
+        blocks: [
+          {
+            ol: [
+              "**Pages (indexing):** which URLs are indexed and why the others aren't. If key pages are stuck, see my guide to [Discovered – currently not indexed](/blog/discovered-currently-not-indexed/).",
+              "**Performance:** clicks, impressions, average position and the searches that show your site. Sort by impressions to find pages Google already likes but people don't click, often fixed with a better title.",
+              "**Core Web Vitals:** real-visitor speed data, grouped by similar pages. See [Core Web Vitals explained](/blog/core-web-vitals-explained/).",
+              "**Links:** which of your pages get the most internal and external links. Important pages with few internal links are an easy win.",
+            ],
+          },
+          "Search Console also emails you about new problems. Make sure those emails go to someone who reads them.",
+        ],
+      },
+      {
+        h: "6. Use URL Inspection for single pages",
+        blocks: [
+          "Paste any URL of your site into the search bar at the top. It shows whether the page is indexed, which canonical Google chose, and when it was last crawled. After publishing an important new page, use **Request indexing** there. There's a daily limit, so save it for pages that matter.",
+          {
+            tip: "Want Search Console, GA4 and your sitemap set up and checked properly? That's part of my [technical SEO service](/services/technical-seo/), and a [free website audit](/free-audit/) includes a Search Console check.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is Google Search Console free?", a: "Yes. Google Search Console is completely free for any site owner." },
+      {
+        q: "Domain or URL-prefix property: which should I choose?",
+        a: "Choose a domain property if you can add a DNS record, because it covers every version of your site. Choose URL-prefix if you can't edit DNS; you can verify it with your SEO plugin.",
+      },
+      {
+        q: "How long until Search Console shows data?",
+        a: "Verification is instant once the record or tag is found. Performance data starts filling in within a few days, and indexing reports update every few days.",
+      },
+    ],
+  },
+  {
+    slug: "what-a-website-audit-includes",
+    coverAlt: "A website audit report with sections for speed, technical SEO, tracking and conversions, each marked with a priority",
+    title: "What a website audit should include, and what you should get back",
+    description: "What a proper website audit covers: speed and Core Web Vitals, technical SEO, tracking, mobile usability and conversions, plus what the report you get back should look like.",
+    date: "2027-01-04",
+    minutes: 7,
+    tags: [
+      "SEO",
+      "Speed",
+      "Audit",
+    ],
+    intro: [
+      "\"Website audit\" can mean anything from an automated score emailed in seconds to a week of expert review. Both are called audits, and only one tells you what to do next.",
+      "This is what I think a useful audit covers for a small business site, and what you should expect to receive at the end. Use it to judge any audit you're offered, free or paid, including mine.",
+    ],
+    sections: [
+      {
+        h: "1. Speed and Core Web Vitals",
+        blocks: [
+          "A good audit tests your key pages, not just the home page, on mobile and desktop, and separates two kinds of data:",
+          {
+            ul: [
+              "**Lab data** from a test run such as PageSpeed Insights, useful for finding causes.",
+              "**Field data** from real Chrome visitors, shown in Search Console's Core Web Vitals report, which is what Google uses.",
+            ],
+          },
+          "Each problem should come with its cause, such as an oversized hero image, a slow server or a heavy plugin, not just a red number. My [Core Web Vitals guide](/blog/core-web-vitals-explained/) explains the three metrics.",
+        ],
+      },
+      {
+        h: "2. Technical SEO",
+        blocks: [
+          "This is the part automated tools get half right. A proper check covers:",
+          {
+            ul: [
+              "Which pages are indexed in Search Console, which aren't and why.",
+              "robots.txt, the XML sitemap, canonical tags and redirects.",
+              "Titles, meta descriptions and headings on the pages that matter.",
+              "Structured data, broken links and duplicate pages.",
+            ],
+          },
+          "My [technical SEO audit checklist](/blog/technical-seo-checklist-small-business/) is the full list I work through.",
+        ],
+      },
+      {
+        h: "3. Tracking and analytics",
+        blocks: [
+          "Most audits skip this, and it's often the biggest gap. If GA4 is installed twice, or forms and phone taps aren't tracked, you can't tell which pages or channels bring in work.",
+          {
+            ul: [
+              "Is GA4 installed once, with the right settings?",
+              "Are form submissions, calls, emails and bookings tracked as events, and marked as key events?",
+              "Is Search Console linked to GA4?",
+            ],
+          },
+          "See [how to set up GA4](/blog/google-analytics-4-setup/) and [how to track leads with GA4 and Tag Manager](/blog/track-leads-with-ga4-and-google-tag-manager/) for what good looks like.",
+        ],
+      },
+      {
+        h: "4. Mobile usability and conversions",
+        blocks: [
+          "Speed and SEO bring people in; the page still has to turn them into enquiries. Look at the key pages on a phone:",
+          {
+            ul: [
+              "Is it clear within a few seconds what the business does and what to do next?",
+              "Is there one obvious main action, such as call, book or request a quote?",
+              "Do forms work, and are they short?",
+              "Do buttons and menus work with a thumb?",
+            ],
+          },
+        ],
+      },
+      {
+        h: "5. Security and maintenance basics",
+        blocks: [
+          "Not a full security review, but the obvious checks: WordPress, theme and plugins up to date, no abandoned plugins, backups running, HTTPS everywhere and sensible security headers.",
+        ],
+      },
+      {
+        h: "What you should get back",
+        blocks: [
+          "The report matters as much as the checks. A useful one has:",
+          {
+            ol: [
+              "**A short summary first:** the three to five things that matter most, in plain words.",
+              "**Priorities:** each issue marked by impact and effort, so you know what to fix first.",
+              "**Evidence:** screenshots or numbers for each finding, so anyone can check it.",
+              "**A clear next step:** what you can fix yourself, and what needs a developer.",
+            ],
+          },
+          "Be wary of a 60-page PDF of automated warnings with no priorities. It looks thorough and tells you nothing about what to do on Monday.",
+          {
+            fig: "report",
+            w: 720,
+            h: 420,
+            alt: "What a useful website audit report includes: a short summary, issues ranked by impact and effort, evidence for each finding and a clear next step",
+            caption: "Four parts make an audit useful: summary, priorities, evidence, next step.",
+          },
+        ],
+      },
+      {
+        h: "Free or paid?",
+        blocks: [
+          "A free audit is usually a focused first look: the biggest problems on your key pages, so you can decide what's worth doing. A paid audit goes deeper across the whole site and usually comes with a written plan. Both are worth having if they end in clear priorities.",
+          "My own audits follow this structure. The [technical SEO case study](/work/technical-seo-website-structure/) shows what the fixes look like afterwards.",
+          { tip: "Want this done for your site? Book a [free website audit](/free-audit/): I check speed, technical SEO and tracking on your key pages and tell you what to fix first." },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How long does a website audit take?",
+        a: "An automated scan takes minutes. A useful expert review of a small business site takes a few hours to a couple of days, depending on the number of pages and how deep it goes.",
+      },
+      {
+        q: "What tools are used in a website audit?",
+        a: "Usually Google PageSpeed Insights and Lighthouse for speed, Google Search Console for indexing and Core Web Vitals field data, a crawler for technical SEO, and GA4 and Tag Manager for tracking.",
+      },
+      { q: "How often should I audit my website?", a: "Once a year, and after any redesign, theme change or migration. Check Search Console's Pages and Core Web Vitals reports every month in between." },
+    ],
+  },
+  {
+    slug: "hire-wordpress-developer",
+    coverAlt: "Hiring a freelance WordPress developer: a checklist of questions next to a WordPress site with speed, SEO and security marked",
+    title: "How to hire a freelance WordPress developer: 12 questions to ask",
+    description: "Hiring a freelance WordPress developer? The questions to ask about experience, speed, SEO, backups, access and handover, plus the red flags to watch for.",
+    date: "2027-01-03",
+    minutes: 7,
+    tags: [
+      "WordPress",
+      "Hiring",
+    ],
+    intro: [
+      "Hiring a freelance WordPress developer is easy. Hiring one who leaves your site faster, safer and easier to manage than they found it is harder, and you often only find out which kind you hired months later.",
+      "I'm a freelance WordPress developer myself, so take this with that in mind. These are the questions I'd ask if I were the one hiring, and the answers I'd want to hear.",
+    ],
+    sections: [
+      {
+        h: "Before you contact anyone",
+        blocks: [
+          "Write down, in a few lines, what you need: a new site, changes to an existing one, a speed or SEO fix, or ongoing care. Note which pages matter most to your business and what a good result would look like, such as more enquiries or a faster checkout. A clear brief gets you clearer quotes.",
+        ],
+      },
+      {
+        h: "Questions about their work",
+        blocks: [
+          {
+            ol: [
+              "**Can I see sites you've worked on, and what you did on each?** Look for specifics: \"rebuilt the service pages\", \"cut mobile load time from 6 to 2 seconds\", not just a list of logos.",
+              "**Have you worked with my page builder or theme?** Elementor, Divi, Oxygen and the block editor each have their own quirks.",
+              "**How do you make sure the site is fast?** A good answer mentions testing with PageSpeed Insights before and after, image sizes, caching and not adding heavy plugins. My [Core Web Vitals guide](/blog/core-web-vitals-explained/) explains what to look for.",
+              "**What do you do for SEO during a build?** At minimum: clean URLs, titles and descriptions, headings, redirects from old pages, a sitemap and Search Console. The [WordPress SEO checklist](/blog/wordpress-seo-checklist/) is a fair benchmark.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Questions about how they work",
+        blocks: [
+          {
+            ol: [
+              "**Will you work on a staging copy?** Changes to a live business site should be tested somewhere safe first.",
+              "**What backups do you take, and how would you restore one?** \"The host does it\" is fine only if they've checked how.",
+              "**Which plugins will you add, and why?** Fewer is better. Each plugin is something to update and a possible security risk.",
+              "**How do you track whether the site brings in leads?** Ask whether they set up GA4 and form tracking, or leave you guessing. See [how to track leads in GA4](/blog/track-leads-with-ga4-and-google-tag-manager/).",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Questions about money, access and handover",
+        blocks: [
+          {
+            ol: [
+              "**What exactly is included in the price, and what costs extra?** Get it in writing, including how many rounds of changes.",
+              "**How do you want access?** A good developer asks for their own user account, not your password, and removes it afterwards.",
+              "**Who owns the site, the domain and the licences?** You should. Domains, hosting and premium plugin licences should be in your name.",
+              "**What will I get when the work is done?** Logins, a short note of what changed, and how to keep it updated.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Red flags",
+        blocks: [
+          {
+            ul: [
+              "They promise first place on Google, or a guaranteed PageSpeed score.",
+              "They want the domain or hosting registered in their name.",
+              "They ask for your main admin password by email or chat.",
+              "Every problem is solved with another plugin.",
+              "No staging, no backups, and \"it'll be fine\".",
+            ],
+          },
+        ],
+      },
+      {
+        h: "A small first job",
+        blocks: [
+          "If you're unsure, start with something small and measurable: a speed fix on your key pages, or a technical SEO check. You'll see how they communicate, test and report before you trust them with a full build. My [WordPress speed optimization](/services/wordpress-speed-optimization/) work starts at one page for exactly this reason, and every job ends with a before-and-after report like the ones in my [case studies](/work/website-performance-optimization/).",
+          { tip: "Looking for a WordPress developer for speed, SEO or tracking work? Book a [free website audit](/free-audit/) and you'll get a clear list of what I'd fix first, with no obligation." },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How much does a freelance WordPress developer cost?",
+        a: "It depends on the job and the developer's experience. Small fixes are often priced per task, larger builds per project. Compare what's included, such as testing, backups, SEO basics and handover, not just the headline price.",
+      },
+      {
+        q: "Should I hire a freelancer or an agency?",
+        a: "A freelancer is usually more direct and less expensive for small and medium jobs. An agency suits large projects that need design, development and marketing teams working together.",
+      },
+      {
+        q: "What should I give a WordPress developer access to?",
+        a: "Their own WordPress user account with the role they need, plus hosting or staging access if the job requires it. Never share your own main admin password, and remove their access when the work is done.",
+      },
+    ],
+  },
+  {
+    slug: "discovered-currently-not-indexed",
+    coverAlt: "Google Search Console page indexing report with pages marked Discovered currently not indexed moving into the Indexed column",
+    title: "Discovered – currently not indexed: what it means and how to fix it",
+    description: "What \"Discovered – currently not indexed\" and \"Crawled – currently not indexed\" mean in Google Search Console, why they happen and the fixes that get pages indexed.",
+    date: "2027-01-02",
+    minutes: 8,
+    tags: [
+      "SEO",
+      "Search Console",
+    ],
+    intro: [
+      "You publish a page, check Google Search Console a week later, and find it listed under **Discovered – currently not indexed**. Google knows the page exists but hasn't visited it yet. Its neighbour, **Crawled – currently not indexed**, means Google did visit and decided not to add it, for now.",
+      "Both are common on new sites, including my own portfolio while I was writing this. Here is what each status means and what actually moves pages into the index.",
+    ],
+    sections: [
+      {
+        h: "The two statuses, in plain words",
+        blocks: [
+          {
+            ul: [
+              "**Discovered – currently not indexed:** Google found the URL, usually in your sitemap or a link, but hasn't crawled it. It's in a queue.",
+              "**Crawled – currently not indexed:** Google fetched the page and chose not to index it yet. This is usually about the page itself: thin, too similar to another page, or not clearly important.",
+            ],
+          },
+          "Neither is an error you can fix with one setting. They are Google telling you it doesn't see enough reason to spend more effort on those URLs yet.",
+          {
+            fig: "statuses",
+            w: 720,
+            h: 400,
+            alt: "How a URL moves through Google: discovered from a sitemap or link, crawled, then indexed, with Discovered currently not indexed and Crawled currently not indexed as the two waiting points",
+            caption: "Discovered waits before the crawl; Crawled waits after it.",
+          },
+        ],
+      },
+      {
+        h: "First, check it's not something else",
+        blocks: [
+          "Open the URL in Search Console's **URL Inspection** tool and look at the details:",
+          {
+            ul: [
+              "The page returns a 200 status, not a redirect or a 404.",
+              "There's no `noindex` tag on it, and robots.txt doesn't block it.",
+              "The canonical tag points to the page itself, not to another URL.",
+            ],
+          },
+          "If any of those is wrong, the page is excluded for that reason, and fixing it comes first. My [technical SEO audit checklist](/blog/technical-seo-checklist-small-business/) walks through each check.",
+        ],
+      },
+      {
+        h: "Fixes for Discovered – currently not indexed",
+        blocks: [
+          "On a new or small site, the usual cause is that Google hasn't decided the site is worth crawling often yet. You help by making each page easier to find and clearly important:",
+          {
+            ol: [
+              "**Link to the page from pages Google already indexes.** A link from your home page, a service page or a popular post is the strongest signal you control. A page that is only in the sitemap, with no internal links, often waits longest.",
+              "**Keep the sitemap clean.** It should list only real, indexable pages with a 200 status. A sitemap full of redirects, tag archives and filter URLs teaches Google that your sitemap isn't worth trusting.",
+              "**Request indexing for your most important pages** in URL Inspection. There's a daily limit, which is easy to hit, so use it for new key pages, not for every URL.",
+              "**Make the server fast.** If pages are slow to respond, Google crawls fewer of them. Slow hosting and heavy pages hold back crawling as well as visitors; see [why a WordPress site is slow](/blog/why-is-my-wordpress-site-slow/).",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Fixes for Crawled – currently not indexed",
+        blocks: [
+          "Here Google has seen the page and wasn't convinced. Look at the page with fresh eyes:",
+          {
+            ul: [
+              "**Is it thin?** A page with a heading and two sentences, or a tag archive with one post, rarely gets indexed. Add real content or noindex it.",
+              "**Is it a near-copy of another page?** Two pages targeting the same search, or location pages that differ only in the town name, compete with each other. Merge them, or make each one genuinely different.",
+              "**Does it answer something?** A page that clearly answers one question or serves one need gets indexed faster than a page that covers everything vaguely.",
+            ],
+          },
+          "After improving it, request indexing again. Then give it a week or two.",
+        ],
+      },
+      {
+        h: "What not to do",
+        blocks: [
+          {
+            ul: [
+              "Don't request indexing for the same URL every day. It doesn't speed anything up.",
+              "Don't submit hundreds of low-value URLs in the hope some stick. It makes the problem worse.",
+              "Don't buy \"instant indexing\" services. Google's Indexing API is meant only for job postings and live streams.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "How long it takes",
+        blocks: [
+          "On new sites, a few days to a few weeks is normal. Search Console's reports also lag by several days, so a page can be indexed before the report says so; URL Inspection shows the current state.",
+          "If pages stay excluded for more than a month after you've fixed internal links and content, look at the site as a whole: how many pages are thin, how fast the server responds, and whether other sites link to you at all. A properly set up Search Console helps here; my guide to [setting up Google Search Console for WordPress](/blog/google-search-console-setup-wordpress/) covers it.",
+          { tip: "Pages stuck outside Google's index? My [technical SEO service](/services/technical-seo/) starts with exactly this report. Or ask for a [free website audit](/free-audit/)." },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Discovered – currently not indexed bad?",
+        a: "It isn't an error. It means Google found the page but hasn't crawled it yet. It becomes a problem when important pages stay there for weeks, which usually points to weak internal links, a messy sitemap or a slow server.",
+      },
+      {
+        q: "How do I force Google to index my page?",
+        a: "You can't force it. Request indexing in Search Console's URL Inspection tool, link to the page from pages that are already indexed, and make sure the page is useful and not a copy of another page.",
+      },
+      {
+        q: "Should I remove pages that are Crawled – currently not indexed?",
+        a: "Only if they have no value, such as thin tag archives or test pages. Noindex or remove those. Improve the pages you want in Google, then request indexing again.",
+      },
+    ],
+  },
+  {
+    slug: "google-tag-manager-wordpress",
+    coverAlt: "Google Tag Manager on WordPress: a container with tags, triggers and variables connected to a WordPress site and Google Analytics",
+    title: "How to set up Google Tag Manager on WordPress, step by step",
+    description: "Google Tag Manager setup for WordPress: create the container, add the code with a plugin or your theme, connect GA4, publish and test it in Preview mode.",
+    date: "2027-01-01",
+    minutes: 7,
+    tags: [
+      "Tracking",
+      "GTM",
+      "WordPress",
+    ],
+    intro: [
+      "Google Tag Manager (GTM) is a free tool that holds all your tracking codes in one place: Google Analytics, ads pixels, conversion tags. Once it's installed, you can add or change tracking without editing your WordPress theme again.",
+      "This guide covers the install itself. If you haven't set up Google Analytics yet, do that first with my [GA4 setup guide](/blog/google-analytics-4-setup/). Once GTM is in place, my guide to [tracking leads with GA4 and Tag Manager](/blog/track-leads-with-ga4-and-google-tag-manager/) shows what to track.",
+    ],
+    sections: [
+      {
+        h: "Tags, triggers and variables in one minute",
+        blocks: [
+          {
+            ul: [
+              "**Tag:** the code that sends data somewhere, such as a GA4 event.",
+              "**Trigger:** the rule for when a tag fires, such as \"on every page\" or \"when the thank-you message appears\".",
+              "**Variable:** a value a tag or trigger reads, such as the page URL or the text of a clicked button.",
+            ],
+          },
+          "Everything you do in GTM is a combination of these three.",
+        ],
+      },
+      {
+        h: "1. Create an account and a container",
+        blocks: [
+          {
+            ol: [
+              "Go to tagmanager.google.com and sign in with the business Google account that owns your GA4 property.",
+              "Create an account named after the business, then a container named after the website. Choose **Web** as the platform.",
+              "GTM shows two pieces of code. Keep that window open; the container ID starts with `GTM-`.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "2. Add the GTM code to WordPress",
+        blocks: [
+          "GTM needs one snippet in the `<head>` of every page and a second one just after the opening `<body>` tag. Choose one way to add them:",
+          {
+            ul: [
+              "**A plugin (easiest):** plugins such as GTM4WP or Site Kit ask only for your container ID and place both snippets for you.",
+              "**A header and footer plugin:** paste the first snippet into the head box and the second into the body box.",
+              "**Your theme:** many themes have a header scripts setting. If you edit theme files instead, use a child theme so an update doesn't remove the code.",
+            ],
+          },
+          "Use one method only. Two copies of the container load every tag twice.",
+        ],
+      },
+      {
+        h: "3. Move GA4 into Tag Manager",
+        blocks: [
+          "If GA4 was already installed directly, through Site Kit, a theme setting or pasted code, remove that copy before you publish GTM. Otherwise every visit is counted twice, the most common problem I find in tracking audits.",
+          {
+            ol: [
+              "In GTM, create a new tag of type **Google tag** and enter your GA4 Measurement ID, which starts with `G-`.",
+              "Set the trigger to **Initialization – All Pages** (or All Pages).",
+              "Save it with a clear name, such as \"GA4 – Google tag\".",
+            ],
+          },
+        ],
+      },
+      {
+        h: "4. Test with Preview mode",
+        blocks: [
+          "Click **Preview** in GTM and enter your site's address. Your site opens with Tag Assistant connected, and the Tag Assistant tab lists every tag that fired on each page.",
+          {
+            ul: [
+              "Check that the Google tag fired once on page load, not twice.",
+              "Click around a few pages and check it fires on each one.",
+              "In GA4, open **Realtime** or **DebugView** and check your visit appears.",
+            ],
+          },
+          "If nothing fires, the usual causes are a caching plugin serving old pages without the snippet, or the snippet being placed in the footer instead of the head. Clear the cache and test again.",
+        ],
+      },
+      {
+        h: "5. Publish, and name versions",
+        blocks: [
+          "Nothing goes live until you click **Submit** and publish a version. Give each version a short name, such as \"GA4 installed\" or \"Form tracking added\". If a change ever breaks something, you can go back to the previous version in two clicks.",
+        ],
+      },
+      {
+        h: "6. Keep the container tidy",
+        blocks: [
+          {
+            ul: [
+              "Name tags, triggers and variables so someone else could understand them: \"GA4 – generate_lead – contact form\" beats \"Tag 7\".",
+              "Add only the people who need access, and give agencies Publish rights only while they're working on it.",
+              "If you have visitors from the EU or UK, set up a cookie banner with Google's Consent Mode so tags respect each visitor's choice.",
+            ],
+          },
+          "This is how I set up tracking on client sites; the [conversion tracking case study](/work/conversion-tracking-implementation/) shows a real setup with form, call, email and WhatsApp events.",
+          {
+            tip: "Want GTM and GA4 set up properly, with lead tracking tested? See my [GA4 and Google Tag Manager setup service](/services/ga4-conversion-tracking/), or start with a [free website audit](/free-audit/).",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I need Google Tag Manager if I have GA4?",
+        a: "Not for basic visit numbers. You need it, or code changes, to track leads such as form submissions, phone taps and bookings. GTM lets you add that tracking without editing your theme each time.",
+      },
+      {
+        q: "Does Google Tag Manager slow down WordPress?",
+        a: "The container itself is small. What slows a site is what you put inside it: many marketing pixels, chat tools and heatmaps. Keep only the tags you use.",
+      },
+      { q: "Is Google Tag Manager free?", a: "Yes. Google Tag Manager is free. There is a paid version, Tag Manager 360, for large companies." },
+    ],
+  },
+  {
+    slug: "woocommerce-seo",
+    coverAlt: "WooCommerce SEO: a product page and a category page connected to a search result with price and stock details",
+    title: "WooCommerce SEO: 10 fixes for product and category pages",
+    description: "A practical WooCommerce SEO checklist: product titles, category pages, duplicate URLs, filters, out-of-stock products, product schema, images and speed.",
+    date: "2026-12-31",
+    minutes: 8,
+    tags: [
+      "WooCommerce",
+      "SEO",
+    ],
+    intro: [
+      "A WooCommerce store has the same SEO basics as any WordPress site, plus a few problems of its own: hundreds of near-identical product pages, filter URLs that multiply, and products that go out of stock and come back.",
+      "These are the fixes I check first on WooCommerce stores, in roughly the order they matter. If you haven't covered the WordPress basics yet, start with my [WordPress SEO checklist](/blog/wordpress-seo-checklist/), then come back here.",
+    ],
+    sections: [
+      {
+        h: "1. Give category pages real content",
+        blocks: [
+          "On most stores, category pages are the ones that can rank for the searches that bring buyers, like \"women's running shoes\" or \"party tent rental\". Product pages usually rank for exact product names.",
+          "Add a short, useful introduction above or below the product grid: what's in the range, how to choose, sizes or delivery details. Two or three paragraphs written for shoppers is enough. Keep the products as the main thing on the page.",
+        ],
+      },
+      {
+        h: "2. Write product titles people search for",
+        blocks: [
+          "Use the words a buyer types, not your internal product code. Include the type of product, the brand if people search for it, and the detail that tells similar products apart, such as size, material or capacity.",
+          {
+            ul: [
+              "Good: \"Folding party tent 3x6 m, waterproof, white\".",
+              "Weak: \"Model PT-36W\".",
+              "Keep the SEO title near 60 characters so it isn't cut off; the product name on the page can be longer.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "3. Replace manufacturer descriptions",
+        blocks: [
+          "If you copied the supplier's description, so did every other shop selling that product. Google then has no reason to show your page over theirs.",
+          "Start with your best sellers and your most profitable products. Rewrite the first paragraph in your own words, add what customers actually ask about, and keep the technical specifications in a table below.",
+        ],
+      },
+      {
+        h: "4. Control duplicate and filter URLs",
+        blocks: [
+          "Sorting, filtering and tracking parameters can turn one category into thousands of URLs, such as `?orderby=price` or `?filter_color=red`. Google spends its crawl time on those instead of your real pages.",
+          {
+            ul: [
+              "Make sure each product and category has a canonical tag pointing to its clean URL. Most SEO plugins do this by default; check it on a filtered page.",
+              "Keep filtered pages out of the sitemap.",
+              "If a filter combination has real search demand, such as a colour plus a product type, give it a proper category or landing page instead of relying on the filter URL.",
+            ],
+          },
+          "If Search Console shows a long list of these URLs under \"Discovered – currently not indexed\", my guide to [fixing Discovered – currently not indexed](/blog/discovered-currently-not-indexed/) explains what to do.",
+        ],
+      },
+      {
+        h: "5. Decide what happens to out-of-stock products",
+        blocks: [
+          "Deleting a product page throws away any links and rankings it has earned. Use this rule of thumb:",
+          {
+            ul: [
+              "**Back soon:** keep the page live, show the stock status clearly and offer a back-in-stock email.",
+              "**Gone for good, with a replacement:** redirect the old URL to the replacement product with a 301 redirect.",
+              "**Gone for good, no replacement:** redirect to the closest category, or let it return a 404 if nothing fits.",
+            ],
+          },
+          "My guide to [301 redirects in WordPress](/blog/wordpress-301-redirects/) shows how to set these up without creating redirect chains.",
+        ],
+      },
+      {
+        h: "6. Tidy up product tags and attributes",
+        blocks: [
+          "WooCommerce creates an archive page for every product tag. A store with 300 tags, each holding two products, has 300 thin pages competing with the real categories.",
+          "Use tags sparingly, and set tag archives to noindex in your SEO plugin unless a tag page is genuinely useful to shoppers. Attribute archives deserve the same check.",
+        ],
+      },
+      {
+        h: "7. Add product schema and keep it accurate",
+        blocks: [
+          "Product structured data lets Google show price, stock and review stars in search results. WooCommerce adds basic product schema, and SEO plugins such as Rank Math or Yoast's WooCommerce add-on extend it.",
+          "Test a product page in Google's Rich Results Test. The price and stock status in the schema must match what the page shows; a mismatch is a common reason rich results disappear. For stores with a physical shop, my post on [local business schema for WordPress](/blog/localbusiness-schema-wordpress/) covers the shop details.",
+        ],
+      },
+      {
+        h: "8. Name and compress product images",
+        blocks: [
+          "Product photos are often the heaviest part of a store, and image search can bring real buyers.",
+          {
+            ul: [
+              "Upload images at the size they are shown, in WebP, and let WooCommerce create the smaller versions.",
+              "Give each image a short alt text that describes the product, such as \"white folding party tent, side view\".",
+              "Keep the main product image eager-loaded; lazy-load the gallery thumbnails below it.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "9. Make the store fast on phones",
+        blocks: [
+          "Stores carry more plugins than most sites: payment gateways, reviews, wishlists, filters, live chat. Each one adds scripts to every page.",
+          "Check which plugins load on product and category pages and remove what isn't needed there. Cart fragments, sliders and chat widgets are the usual suspects. On one rental store I worked on, scripts were blocking the page for almost half a second on phones before we cleaned them up; the [e-commerce case study](/work/ecommerce-website-development/) shows what changed. For the wider list of causes, see [why a WordPress site is slow](/blog/why-is-my-wordpress-site-slow/).",
+        ],
+      },
+      {
+        h: "10. Link products and categories to each other",
+        blocks: [
+          "Internal links tell Google which pages matter. Link from category introductions to your key products, from blog posts to the categories they're about, and from product pages to related products and their parent category. Breadcrumbs, which most themes and SEO plugins can add, give every product a link back to its category for free.",
+          {
+            tip: "Running a WooCommerce store and not sure where it's losing traffic? My [technical SEO service](/services/technical-seo/) covers stores, and a [free website audit](/free-audit/) is a good place to start.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is WooCommerce good for SEO?",
+        a: "Yes. WooCommerce runs on WordPress, so you control titles, URLs, content and structured data. Most WooCommerce SEO problems come from setup: duplicate filter URLs, thin tag pages, copied descriptions and slow plugins.",
+      },
+      {
+        q: "Which SEO plugin is best for WooCommerce?",
+        a: "Rank Math and Yoast (with its WooCommerce add-on) both handle product titles, canonicals, sitemaps and product schema well. Pick one and use only one.",
+      },
+      {
+        q: "Should I delete out-of-stock products?",
+        a: "Not if they'll be back. Keep the page and show the stock status. If a product is gone for good, redirect its URL to a replacement or the closest category with a 301 redirect.",
+      },
+    ],
+  },
+  {
     slug: "google-analytics-4-setup",
     coverAlt: "Google Analytics 4 setup: an account, a property and a web data stream connected to a website, with the first visits arriving in the Realtime report",
     title: "Google Analytics 4 setup: a step-by-step guide for small business websites",
@@ -82,7 +855,7 @@ export const posts: Post[] = [
           "There are three common ways to put GA4 on a site. Pick one and only one:",
           {
             ul: [
-              "**Google Tag Manager:** the best choice if you'll track leads. Add a Google tag with your Measurement ID, firing on all pages, and publish.",
+              "**Google Tag Manager:** the best choice if you'll track leads. Add a Google tag with your Measurement ID, firing on all pages, and publish. My guide to [setting up Google Tag Manager on WordPress](/blog/google-tag-manager-wordpress/) covers the install.",
               "**A WordPress plugin:** Google's Site Kit plugin connects GA4 without touching code.",
               "**The code itself:** paste the Google tag snippet from the data stream into the `<head>` of every page, or your theme's header setting.",
             ],
@@ -99,7 +872,7 @@ export const posts: Post[] = [
               "**Data retention:** under Data collection and modification, change **Event data** retention from 2 months to 14 months, so you can compare this year with last year in explorations.",
               "**Internal traffic:** in your data stream, open Configure tag settings, then Define internal traffic, and add your office IP address. Then go to **Data filters** and change the Internal Traffic filter from Testing to **Active**.",
               "**Unwanted referrals:** in the same tag settings, list payment pages such as PayPal or Stripe checkout, so customers who come back from paying aren't counted as new visits from those sites.",
-              "**Search Console link:** under Product links, link your Search Console property, so search queries sit next to your visits and leads.",
+              "**Search Console link:** under Product links, link your Search Console property, so search queries sit next to your visits and leads. No Search Console yet? See [how to set up Google Search Console for WordPress](/blog/google-search-console-setup-wordpress/).",
               "**Google Ads link:** if you run ads, link the Ads account under Product links too.",
             ],
           },
@@ -245,7 +1018,7 @@ export const posts: Post[] = [
         h: "Then keep an eye on Search Console",
         blocks: [
           { fig: "checklist", w: 720, h: 420, alt: "The 12-point WordPress SEO checklist: search visibility, permalinks, one SEO plugin, sitemap, titles, thin archives, headings, image alt text, internal links, schema, speed and redirects", caption: "The whole WordPress SEO checklist on one page." },
-          "Plugin updates and redesigns can undo any of these settings, so check the Pages report in Search Console every month. If you'd like this done for you, see my [technical SEO services](/services/technical-seo/).",
+          "Plugin updates and redesigns can undo any of these settings, so check the Pages report in Search Console every month. If Search Console isn't set up yet, follow [how to set up Google Search Console for a WordPress site](/blog/google-search-console-setup-wordpress/). Running a shop? The [WooCommerce SEO fixes](/blog/woocommerce-seo/) cover product and category pages. If you'd like this done for you, see my [technical SEO services](/services/technical-seo/).",
           { tip: "Want me to run this checklist on your site? Start with a [free website audit](/free-audit/)." },
         ],
       },
@@ -366,7 +1139,7 @@ export const posts: Post[] = [
               "Run the page through Google's **Rich Results Test** and fix any errors it reports.",
               "Check it in the **Schema Markup Validator** at validator.schema.org, which checks against the full schema.org vocabulary.",
               "Compare every value with your Google Business Profile.",
-              "In Search Console, use URL Inspection to confirm Google can crawl the page.",
+              "In Search Console, use URL Inspection to confirm Google can crawl the page. If Search Console isn't set up, [here is how to set it up on WordPress](/blog/google-search-console-setup-wordpress/).",
             ],
           },
         ],
@@ -690,7 +1463,7 @@ export const posts: Post[] = [
         blocks: [
           {
             ol: [
-              "Open the Core Web Vitals report in Google Search Console to see which groups of pages need work.",
+              "Open the Core Web Vitals report in Google Search Console to see which groups of pages need work ([how to set up Search Console on WordPress](/blog/google-search-console-setup-wordpress/)).",
               "Test a few of those pages in PageSpeed Insights, on mobile first.",
               "Fix the biggest problem on your most important template, then measure again.",
             ],
@@ -722,7 +1495,7 @@ export const posts: Post[] = [
             ul: [
               "In WordPress, check that **Settings > Reading > Discourage search engines** is off. It is often left on after a site launch.",
               "Look for `noindex` tags on pages that should rank. SEO plugins can add them to whole post types by mistake.",
-              "Use the **Pages** report in Google Search Console to see which URLs are indexed and why others are not.",
+              "Use the **Pages** report in Google Search Console to see which URLs are indexed and why others are not. If key pages sit under Discovered – currently not indexed, see [how to fix Discovered – currently not indexed](/blog/discovered-currently-not-indexed/).",
             ],
           },
         ],
@@ -745,7 +1518,7 @@ export const posts: Post[] = [
       {
         h: "4. One version of every page",
         blocks: [
-          "Your site should answer on one address only: https, with or without www, but not all four combinations. The others should redirect with a 301.",
+          "Your site should answer on one address only: https, with or without www, but not all four combinations. The others should redirect with a 301; my guide to [301 redirects in WordPress](/blog/wordpress-301-redirects/) shows how to avoid redirect chains.",
           "Each page should have a canonical tag pointing to its own preferred URL. This stops duplicate versions, such as URLs with tracking parameters, from competing with each other.",
           { fig: "canonical", w: 720, h: 420, alt: "Canonical URLs: http and www versions redirect with a 301 to one https address, and the canonical tag handles URLs with tracking parameters", caption: "Every page should answer on one address only." },
         ],
@@ -791,7 +1564,7 @@ export const posts: Post[] = [
       {
         h: "10. Keep watching in Search Console",
         blocks: [
-          "Technical SEO isn't a one-time job. Plugin updates, redesigns and new pages break things quietly. Check the Pages, Core Web Vitals and Performance reports in Search Console every month. On WordPress, my [WordPress SEO checklist](/blog/wordpress-seo-checklist/) covers the settings and plugins side, and my [technical SEO services](/services/technical-seo/) cover the work if you'd rather hand it over.",
+          "Technical SEO isn't a one-time job. Plugin updates, redesigns and new pages break things quietly. Check the Pages, Core Web Vitals and Performance reports in Search Console every month. On WordPress, my [WordPress SEO checklist](/blog/wordpress-seo-checklist/) covers the settings and plugins side, [what a website audit should include](/blog/what-a-website-audit-includes/) covers what to expect from an outside review, and my [technical SEO services](/services/technical-seo/) cover the work if you'd rather hand it over.",
           { fig: "checklist", w: 720, h: 420, alt: "Technical SEO checklist for small business websites: indexable pages, robots.txt, XML sitemap, one URL per page, titles and headings, internal links, structured data, no broken links, mobile and speed, Search Console", caption: "The whole checklist on one page." },
           { tip: "Not sure where your site stands? A [free website audit](/free-audit/) covers this checklist along with speed and tracking." },
         ],
@@ -825,7 +1598,7 @@ export const posts: Post[] = [
       {
         h: "Install GA4 through Google Tag Manager",
         blocks: [
-          "If GA4 isn't set up yet, start with my [Google Analytics 4 setup guide](/blog/google-analytics-4-setup/). If it is, here is the Tag Manager part:",
+          "If GA4 isn't set up yet, start with my [Google Analytics 4 setup guide](/blog/google-analytics-4-setup/). If Tag Manager isn't on your site yet, [set up Google Tag Manager on WordPress](/blog/google-tag-manager-wordpress/) first. Then here is the Tag Manager part:",
           {
             ol: [
               "Create a GA4 property and a web data stream, and copy the Measurement ID (it starts with G-).",
@@ -930,6 +1703,16 @@ export const posts: Post[] = [
   },
 ];
 
+// Scheduled posts: a post with a future date stays out of the site (blog list, sitemap,
+// related lists, its own page) until a build runs on or after that date in Karachi time.
+// A daily rebuild (.github/workflows/daily-publish.yml) makes each one appear on its day.
+// Links to a post that isn't out yet render as plain text (components/Rich.tsx).
+export const buildDay = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+export const isOut = (p: Pick<Post, "date">) => p.date <= buildDay;
+export const publishedPosts = posts.filter(isOut);
+const outSlugs = new Set(publishedPosts.map((p) => p.slug));
+export const isPublishedSlug = (slug: string) => outSlugs.has(slug);
+
 export function getPost(slug: string) {
-  return posts.find((p) => p.slug === slug);
+  return publishedPosts.find((p) => p.slug === slug);
 }

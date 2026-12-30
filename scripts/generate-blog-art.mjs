@@ -585,6 +585,133 @@ ${items
   };
 }
 
+
+// ======================================================================
+// 8-14. Week of 31 Dec 2026 to 6 Jan 2027 (scheduled posts)
+// ======================================================================
+{
+  // A simple list panel used on several covers: a window with rows, each with a mark and a label.
+  const listWin = (x, y, w, head, rows) =>
+    `${win(x, y, w, 70 + rows.length * 50)}${t(x + 30, y + 66, head, { size: 22, weight: 700, font: MONO })}` +
+    rows.map(([label, ok], i) => `${ok === true ? check(x + 44, y + 104 + i * 50) : ok === false ? cross(x + 44, y + 104 + i * 50) : `<circle cx="${x + 44}" cy="${y + 104 + i * 50}" r="13" fill="${C.amber}"/>`}${t(x + 70, y + 111 + i * 50, label, { size: 20 })}`).join("");
+  const serp = (x, y) =>
+    `${box(x, y, 300, 190, { fill: C.panel })}${box(x + 24, y + 28, 170, 14, { fill: C.cyan, stroke: "none", r: 7 })}${box(x + 24, y + 56, 240, 10, { fill: C.muted, stroke: "none", r: 5 })}${box(x + 24, y + 76, 200, 10, { fill: C.muted, stroke: "none", r: 5 })}`;
+
+  posts["woocommerce-seo"] = {
+    cover: cover({
+      title: "WooCommerce SEO: a product page and a category page connected to a search result with price and stock details",
+      label: "GUIDE · WOOCOMMERCE SEO",
+      accent: C.neon,
+      body: `${listWin(110, 120, 560, "Store SEO", [["Category intros", true], ["Product titles", true], ["Own descriptions", true], ["Filter URLs canonical", true], ["Product schema", true]])}
+${arrow(690, 300, 770, 300, C.neon)}${serp(790, 200)}${t(814, 330, "$49 · In stock", { size: 20, fill: C.neon, font: MONO, weight: 700 })}${t(814, 362, "★★★★★", { size: 20, fill: C.amber })}`,
+    }),
+    figures: {},
+  };
+
+  posts["google-tag-manager-wordpress"] = {
+    cover: cover({
+      title: "Google Tag Manager on WordPress: a container with tags, triggers and variables connected to a WordPress site and Google Analytics",
+      label: "GUIDE · GOOGLE TAG MANAGER",
+      accent: C.cyan,
+      body: `${box(110, 170, 250, 230, { fill: C.panel })}${t(235, 230, "WordPress", { size: 26, weight: 700, anchor: "middle" })}${t(235, 270, "<head>", { size: 20, fill: C.muted, font: MONO, anchor: "middle" })}${box(150, 300, 170, 40, { fill: C.cyan, stroke: "none", r: 10 })}${t(235, 327, "GTM-XXXX", { size: 18, weight: 700, fill: C.bg, font: MONO, anchor: "middle" })}
+${arrow(380, 285, 450, 285, C.cyan)}
+${box(470, 150, 300, 270, { stroke: C.cyan })}${t(620, 196, "Container", { size: 22, weight: 700, anchor: "middle", font: MONO })}${pill(500, 220, 240, "Tags", C.neon)}${pill(500, 270, 240, "Triggers", C.cyan)}${pill(500, 320, 240, "Variables", C.violet)}
+${arrow(790, 285, 860, 285, C.cyan)}
+${box(880, 200, 220, 170, { fill: C.panel })}${t(990, 255, "GA4", { size: 30, weight: 700, anchor: "middle", fill: C.neon })}${t(990, 295, "events", { size: 20, anchor: "middle", fill: C.muted })}${t(990, 330, "key events", { size: 20, anchor: "middle", fill: C.muted })}`,
+    }),
+    figures: {},
+  };
+
+  posts["discovered-currently-not-indexed"] = {
+    cover: cover({
+      title: "Google Search Console page indexing report with pages marked Discovered currently not indexed moving into the Indexed column",
+      label: "GUIDE · SEARCH CONSOLE",
+      accent: C.neon,
+      body: `${box(110, 150, 440, 270, { fill: C.panel })}${t(140, 200, "Not indexed", { size: 22, weight: 700, font: MONO, fill: C.amber })}
+${["Discovered", "Crawled", "Discovered"].map((a, i) => `${box(140, 225 + i * 58, 380, 42, { fill: C.panel2, stroke: "none", r: 10 })}${t(160, 253 + i * 58, a + " – not indexed", { size: 18, fill: C.text })}`).join("")}
+${arrow(570, 285, 650, 285, C.neon)}
+${box(670, 150, 420, 270, { fill: C.panel, stroke: C.neon })}${t(700, 200, "Indexed", { size: 22, weight: 700, font: MONO, fill: C.neon })}
+${["/services/", "/blog/guide/", "/work/case/"].map((a, i) => `${check(714, 246 + i * 58)}${t(740, 253 + i * 58, a, { size: 20, font: MONO })}`).join("")}`,
+    }),
+    figures: {
+      statuses: figure({
+        title: "How a URL moves through Google: discovered from a sitemap or link, crawled, then indexed, with Discovered currently not indexed and Crawled currently not indexed as the two waiting points",
+        h: 400,
+        body: `${t(40, 56, "From sitemap to search results", { size: 24, weight: 700 })}
+${[["Discovered", "sitemap, links", C.muted], ["Crawled", "Googlebot visits", C.cyan], ["Indexed", "can show in Google", C.neon]].map(([a, b, col], i) => `${box(40 + i * 230, 110, 190, 96, { stroke: col })}${t(135 + i * 230, 152, a, { size: 22, weight: 700, anchor: "middle", fill: col })}${t(135 + i * 230, 184, b, { size: 17, anchor: "middle", fill: C.muted })}${i < 2 ? arrow(232 + i * 230, 158, 268 + i * 230, 158) : ""}`).join("")}
+${box(40, 250, 300, 110, { fill: C.panel2, stroke: C.amber, dash: "6 6" })}${t(60, 286, "Discovered – not indexed", { size: 18, weight: 700, fill: C.amber })}${t(60, 316, "waiting for a crawl:", { size: 17, fill: C.muted })}${t(60, 340, "links, clean sitemap, speed", { size: 17, fill: C.muted })}
+${box(380, 250, 300, 110, { fill: C.panel2, stroke: C.amber, dash: "6 6" })}${t(400, 286, "Crawled – not indexed", { size: 18, weight: 700, fill: C.amber })}${t(400, 316, "seen, not convinced:", { size: 17, fill: C.muted })}${t(400, 340, "thin, duplicate, unclear", { size: 17, fill: C.muted })}`,
+      }),
+    },
+  };
+
+  posts["hire-wordpress-developer"] = {
+    cover: cover({
+      title: "Hiring a freelance WordPress developer: a checklist of questions next to a WordPress site with speed, SEO and security marked",
+      label: "GUIDE · HIRING",
+      accent: C.cyan,
+      body: `${listWin(110, 120, 520, "Questions to ask", [["Work you've done?", true], ["Staging and backups?", true], ["Speed and SEO?", true], ["Who owns the domain?", true], ["Promises a #1 ranking", false]])}
+${box(700, 170, 380, 260, { fill: C.panel })}${t(890, 230, "WordPress site", { size: 24, weight: 700, anchor: "middle" })}
+${[["Speed", C.neon], ["SEO", C.cyan], ["Backups", C.violet]].map(([a, col], i) => `${pill(740 + i * 112, 280, 100, a, col)}`).join("")}
+${t(890, 380, "handed over, in your name", { size: 19, anchor: "middle", fill: C.muted })}`,
+    }),
+    figures: {},
+  };
+
+  posts["what-a-website-audit-includes"] = {
+    cover: cover({
+      title: "A website audit report with sections for speed, technical SEO, tracking and conversions, each marked with a priority",
+      label: "GUIDE · WEBSITE AUDIT",
+      accent: C.neon,
+      body: `${win(160, 110, 880, 370)}${t(200, 180, "Audit report", { size: 26, weight: 700, font: MONO })}
+${[["Speed & Core Web Vitals", "HIGH", C.red], ["Technical SEO", "HIGH", C.red], ["Tracking & GA4", "MEDIUM", C.amber], ["Mobile & conversions", "MEDIUM", C.amber], ["Security basics", "LOW", C.neon]].map(([a, p, col], i) => `${t(200, 232 + i * 50, a, { size: 21 })}${pill(860, 210 + i * 50, 140, p, col)}`).join("")}`,
+    }),
+    figures: {
+      report: figure({
+        title: "What a useful website audit report includes: a short summary, issues ranked by impact and effort, evidence for each finding and a clear next step",
+        h: 420,
+        body: `${t(40, 56, "What a useful audit gives you", { size: 24, weight: 700 })}
+${[["1", "Short summary", "the 3 to 5 things that matter"], ["2", "Priorities", "impact and effort for each issue"], ["3", "Evidence", "numbers and screenshots"], ["4", "Next step", "what you fix, what a developer fixes"]].map(([n, a, b], i) => `<circle cx="70" cy="${118 + i * 76}" r="20" fill="${C.panel2}" stroke="${C.neon}" stroke-width="2"/>${t(70, 125 + i * 76, n, { size: 18, weight: 700, anchor: "middle", fill: C.neon, font: MONO })}${t(110, 116 + i * 76, a, { size: 22, weight: 700 })}${t(110, 142 + i * 76, b, { size: 18, fill: C.muted })}`).join("")}`,
+      }),
+    },
+  };
+
+  posts["google-search-console-setup-wordpress"] = {
+    cover: cover({
+      title: "Google Search Console setup for WordPress: a verified property with a submitted sitemap and the Pages and Performance reports",
+      label: "GUIDE · SEARCH CONSOLE",
+      accent: C.cyan,
+      body: `${listWin(110, 120, 520, "Search Console setup", [["Add property", true], ["Verify ownership", true], ["Submit sitemap", true], ["Link to GA4", true], ["Check monthly", true]])}
+${box(700, 160, 390, 290, { fill: C.panel })}${t(730, 205, "Performance", { size: 22, weight: 700, font: MONO })}
+<polyline points="730,400 790,380 850,390 910,340 970,320 1030,270 1060,250" fill="none" stroke="${C.cyan}" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="730,420 790,415 850,410 910,400 970,392 1030,380 1060,372" fill="none" stroke="${C.neon}" stroke-width="3" stroke-linejoin="round"/>
+${t(730, 245, "impressions", { size: 17, fill: C.cyan })}${t(870, 245, "clicks", { size: 17, fill: C.neon })}`,
+    }),
+    figures: {},
+  };
+
+  posts["wordpress-301-redirects"] = {
+    cover: cover({
+      title: "301 redirects in WordPress: an old URL pointing straight to a new URL, next to a redirect chain with three hops",
+      label: "GUIDE · REDIRECTS",
+      accent: C.neon,
+      body: `${box(120, 170, 260, 64, { fill: C.panel })}${t(250, 210, "/old-page/", { size: 22, font: MONO, anchor: "middle" })}${arrow(390, 202, 560, 202, C.neon)}${pill(420, 160, 110, "301", C.neon)}${box(580, 170, 260, 64, { fill: C.panel, stroke: C.neon })}${t(710, 210, "/new-page/", { size: 22, font: MONO, anchor: "middle" })}${check(880, 202)}
+${["/a/", "/b/", "/c/", "/d/"].map((a, i) => `${box(120 + i * 230, 330, 160, 56, { fill: C.panel2 })}${t(200 + i * 230, 366, a, { size: 20, font: MONO, anchor: "middle", fill: C.muted })}${i < 3 ? arrow(286 + i * 230, 358, 344 + i * 230, 358, C.red) : ""}`).join("")}${t(120, 430, "chain: 3 hops", { size: 20, fill: C.red, font: MONO })}`,
+    }),
+    figures: {
+      chain: figure({
+        title: "A redirect chain from an old URL through two more redirects before the final page, compared with a single 301 redirect straight to the final page",
+        h: 380,
+        body: `${t(40, 56, "Redirect chain vs one redirect", { size: 24, weight: 700 })}
+${t(40, 110, "Chain", { size: 18, weight: 700, fill: C.red, font: MONO })}
+${["/old/", "/old-2/", "/new/", "/final/"].map((a, i) => `${box(40 + i * 170, 130, 130, 52, { fill: C.panel2 })}${t(105 + i * 170, 163, a, { size: 18, font: MONO, anchor: "middle" })}${i < 3 ? arrow(174 + i * 170, 156, 206 + i * 170, 156, C.red) : ""}`).join("")}
+${t(40, 250, "Fixed", { size: 18, weight: 700, fill: C.neon, font: MONO })}
+${box(40, 270, 130, 52, { fill: C.panel2 })}${t(105, 303, "/old/", { size: 18, font: MONO, anchor: "middle" })}${arrow(174, 296, 546, 296, C.neon)}${pill(300, 262, 100, "301", C.neon)}${box(550, 270, 130, 52, { fill: C.panel2, stroke: C.neon })}${t(615, 303, "/final/", { size: 18, font: MONO, anchor: "middle" })}`,
+      }),
+    },
+  };
+}
+
 // ---------- write files ----------
 const min = (svg) => svg.replace(/\n\s*/g, "\n").trim() + "\n";
 for (const [slug, { cover: c, figures }] of Object.entries(posts)) {
@@ -605,6 +732,13 @@ const titles = {
   "speed-up-elementor-website": ["How to speed up Elementor", "8 fixes that work"],
   "localbusiness-schema-wordpress": ["Local business schema for WordPress", "a step-by-step guide"],
   "wordpress-seo-checklist": ["WordPress SEO checklist", "12 settings to check on your site"],
+  "woocommerce-seo": ["WooCommerce SEO", "10 fixes for product and category pages"],
+  "google-tag-manager-wordpress": ["Google Tag Manager on WordPress", "a step-by-step setup"],
+  "discovered-currently-not-indexed": ["Discovered – not indexed?", "what it means and how to fix it"],
+  "hire-wordpress-developer": ["Hiring a WordPress developer?", "12 questions to ask first"],
+  "what-a-website-audit-includes": ["What a website audit includes", "and what you should get back"],
+  "google-search-console-setup-wordpress": ["Google Search Console setup", "for WordPress sites"],
+  "wordpress-301-redirects": ["301 redirects in WordPress", "without redirect chains"],
 };
 try {
   const { default: sharp } = await import("sharp");

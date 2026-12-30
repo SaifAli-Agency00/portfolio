@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { coverOf, posts } from "@/content/posts";
+import { coverOf, publishedPosts as posts } from "@/content/posts";
 import { site } from "@/content/site";
 import { abs, breadcrumbs, person, share } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";

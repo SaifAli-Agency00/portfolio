@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { servicePages, getServicePage } from "@/content/servicePages";
 import { caseStudies, site, auditPath, services, priceNote, speedPackages, perfpilotUrl } from "@/content/site";
 import QuoteForm from "@/components/QuoteForm";
-import { posts } from "@/content/posts";
+import { publishedPosts as posts } from "@/content/posts";
 import { abs, breadcrumbs, person, share } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import AuditCta from "@/components/AuditCta";

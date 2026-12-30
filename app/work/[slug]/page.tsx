@@ -9,6 +9,7 @@ import AuditCta from "@/components/AuditCta";
 import BeforeAfter from "@/components/BeforeAfter";
 import { breadcrumbs, person, abs, share } from "@/lib/seo";
 import { getServicePage, serviceForKind } from "@/content/servicePages";
+import { isPublishedSlug } from "@/content/posts";
 
 type Params = { slug: string };
 
@@ -45,6 +46,11 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
   const c = caseStudies[index];
   const next = caseStudies[(index + 1) % caseStudies.length];
   const service = getServicePage(serviceForKind[c.kind]);
+  // Guides that aren't out yet (scheduled posts) stay hidden until their day.
+  const related = (c.related ?? []).filter((r) => {
+    const slug = /^\/blog\/([^/#?]+)/.exec(r.href)?.[1];
+    return !slug || isPublishedSlug(slug);
+  });
 
   return (
     <>
@@ -237,11 +243,11 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           </section>
         </div>
 
-        {c.related && c.related.length > 0 && (
+        {related.length > 0 && (
           <div className="wrap case-related">
             <h2>Related</h2>
             <ul className="post-list post-list-small">
-              {c.related.map((r) => (
+              {related.map((r) => (
                 <li key={r.href}>
                   <Link href={r.href}>{r.text}</Link>
                 </li>

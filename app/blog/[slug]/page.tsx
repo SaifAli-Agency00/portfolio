@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { midSentence } from "@/lib/text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { coverOf, figSrc, getPost, ogOf, posts, type Block } from "@/content/posts";
+import { coverOf, figSrc, getPost, ogOf, publishedPosts as posts, type Block } from "@/content/posts";
 import PostThumbList from "@/components/PostThumbList";
 import { site } from "@/content/site";
 import { abs, breadcrumbs, person } from "@/lib/seo";

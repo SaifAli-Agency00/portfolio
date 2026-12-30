@@ -72,7 +72,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     work: ["property-rental-website-speed", "website-performance-optimization", "smart-media-optimizer-plugin"],
-    posts: ["why-is-my-wordpress-site-slow", "speed-up-elementor-website", "core-web-vitals-explained"],
+    posts: ["why-is-my-wordpress-site-slow", "speed-up-elementor-website", "core-web-vitals-explained", "what-a-website-audit-includes"],
   },
   {
     slug: "technical-seo",
@@ -118,7 +118,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     work: ["technical-seo-website-structure", "healthcare-landing-pages"],
-    posts: ["technical-seo-checklist-small-business", "wordpress-seo-checklist", "localbusiness-schema-wordpress"],
+    posts: ["technical-seo-checklist-small-business", "wordpress-seo-checklist", "discovered-currently-not-indexed", "woocommerce-seo", "wordpress-301-redirects", "google-search-console-setup-wordpress", "localbusiness-schema-wordpress"],
   },
   {
     slug: "ga4-conversion-tracking",
@@ -172,7 +172,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     work: ["conversion-tracking-implementation", "user-behavior-analysis-ux-audit"],
-    posts: ["track-leads-with-ga4-and-google-tag-manager", "google-analytics-4-setup"],
+    posts: ["track-leads-with-ga4-and-google-tag-manager", "google-analytics-4-setup", "google-tag-manager-wordpress"],
   },
   {
     slug: "seo-expert-karachi",
@@ -218,7 +218,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     work: ["technical-seo-website-structure", "website-performance-optimization", "conversion-tracking-implementation"],
-    posts: ["localbusiness-schema-wordpress", "technical-seo-checklist-small-business", "why-is-my-wordpress-site-slow"],
+    posts: ["localbusiness-schema-wordpress", "technical-seo-checklist-small-business", "google-search-console-setup-wordpress", "hire-wordpress-developer", "why-is-my-wordpress-site-slow"],
   },
 ];
 

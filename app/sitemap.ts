@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { caseStudies, pagesUpdated } from "@/content/site";
-import { posts } from "@/content/posts";
+import { publishedPosts as posts } from "@/content/posts";
 import { servicePages } from "@/content/servicePages";
 import { abs } from "@/lib/seo";
 
