@@ -31,7 +31,6 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "wordpress-301-redirects",
-    hold: true,
     coverAlt: "301 redirects in WordPress: an old URL pointing straight to a new URL, next to a redirect chain with three hops",
     title: "301 redirects in WordPress: when to use them and how to avoid redirect chains",
     description: "When a WordPress page needs a 301 redirect, how to add one with a plugin or your server, and how to find and fix redirect chains and loops.",
@@ -131,7 +130,6 @@ export const posts: Post[] = [
   },
   {
     slug: "google-search-console-setup-wordpress",
-    hold: true,
     coverAlt: "Google Search Console setup for WordPress: a verified property with a submitted sitemap and the Pages and Performance reports",
     title: "How to set up Google Search Console for a WordPress site",
     description: "Google Search Console setup for WordPress: choose a property type, verify the site, submit your sitemap, link GA4 and read the reports that matter.",
@@ -225,7 +223,6 @@ export const posts: Post[] = [
   },
   {
     slug: "what-a-website-audit-includes",
-    hold: true,
     coverAlt: "A website audit report with sections for speed, technical SEO, tracking and conversions, each marked with a priority",
     title: "What a website audit should include, and what you should get back",
     description: "What a proper website audit covers: speed and Core Web Vitals, technical SEO, tracking, mobile usability and conversions, plus what the report you get back should look like.",
@@ -348,7 +345,6 @@ export const posts: Post[] = [
   },
   {
     slug: "hire-wordpress-developer",
-    hold: true,
     coverAlt: "Hiring a freelance WordPress developer: a checklist of questions next to a WordPress site with speed, SEO and security marked",
     title: "How to hire a freelance WordPress developer: 12 questions to ask",
     description: "Hiring a freelance WordPress developer? The questions to ask about experience, speed, SEO, backups, access and handover, plus the red flags to watch for.",
@@ -447,7 +443,6 @@ export const posts: Post[] = [
   },
   {
     slug: "discovered-currently-not-indexed",
-    hold: true,
     coverAlt: "Google Search Console page indexing report with pages marked Discovered currently not indexed moving into the Indexed column",
     title: "Discovered – currently not indexed: what it means and how to fix it",
     description: "What \"Discovered – currently not indexed\" and \"Crawled – currently not indexed\" mean in Google Search Console, why they happen and the fixes that get pages indexed.",
@@ -561,7 +556,6 @@ export const posts: Post[] = [
   },
   {
     slug: "google-tag-manager-wordpress",
-    hold: true,
     coverAlt: "Google Tag Manager on WordPress: a container with tags, triggers and variables connected to a WordPress site and Google Analytics",
     title: "How to set up Google Tag Manager on WordPress, step by step",
     description: "Google Tag Manager setup for WordPress: create the container, add the code with a plugin or your theme, connect GA4, publish and test it in Preview mode.",
@@ -680,7 +674,6 @@ export const posts: Post[] = [
   },
   {
     slug: "woocommerce-seo",
-    hold: true,
     coverAlt: "WooCommerce SEO: a product page and a category page connected to a search result with price and stock details",
     title: "WooCommerce SEO: 10 fixes for product and category pages",
     description: "A practical WooCommerce SEO checklist: product titles, category pages, duplicate URLs, filters, out-of-stock products, product schema, images and speed.",
