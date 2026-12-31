@@ -1,12 +1,17 @@
 # Publishes scheduled blog posts. A post with a future date (content/posts.ts) is left out
-# of the site until a build runs on or after that date in Karachi time. This job runs every
-# day at 11:40 Karachi time and, only on a day when a post is due, starts a new production
+# of the site until a build runs on or after that date in Karachi time. This job runs a few
+# times a day from 11:40 Karachi time and, once on each day a post is due, starts a new production
 # build on Vercel by pushing an empty commit to main (Vercel deploys every push to main).
 name: Daily publish
 
 on:
   schedule:
-    - cron: "40 6 * * *" # 06:40 UTC = 11:40 PKT
+    # GitHub can start scheduled runs hours late or skip one, so the job runs several
+    # times a day and pushes only once per day (see "Already published today?").
+    - cron: "40 6 * * *" # 11:40 PKT
+    - cron: "40 8 * * *" # 13:40 PKT
+    - cron: "40 11 * * *" # 16:40 PKT
+    - cron: "40 15 * * *" # 20:40 PKT
   workflow_dispatch: {}
 
 permissions:
@@ -17,11 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
       - name: Is a post due today?
         id: due
         run: |
           today=$(TZ=Asia/Karachi date +%F)
-          if grep -q "date: \"$today\"" content/posts.ts; then
+          if git log -50 --format=%s | grep -qx "Publish scheduled post for $today"; then
+            echo "due=no" >> "$GITHUB_OUTPUT"
+            echo "Already published today."
+          elif grep -q "date: \"$today\"" content/posts.ts; then
             echo "due=yes" >> "$GITHUB_OUTPUT"
             echo "A post is scheduled for $today."
           else
